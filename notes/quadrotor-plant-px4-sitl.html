@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checking a quadrotor plant against PX4 SITL | Robotics Portfolio</title>
+<meta name="description" content="A rendered flight is the endpoint of a chain of checks, not the check itself.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <a href="../notes/index.html" aria-current="page">Notes</a>
+      <a href="../electronics.html">Electronics</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note</p>
+<h1>Checking a quadrotor plant against PX4 SITL</h1><p class="lede">A rendered flight is the endpoint of a chain of checks, not the check itself.</p></header><section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#note-1">Keep the plant independent</a><a href="#note-2">Check simple physics first</a><a href="#note-3">Treat SITL as a separate source</a><a href="#note-4">Add the motor path</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="244">
+<header class="reading-header"><h2>Checking a quadrotor plant against PX4 SITL</h2>
+<p class="reading-meta"><!-- [COMPUTED] -->244 words <span aria-hidden="true">·</span> 2 min read</p>
+<!-- [FROM FILE: px4-flight-verification/units/px1_plant/README.md] --><p class="reading-intro">A rendered flight is the endpoint of a chain of checks, not the check itself.</p></header>
+<section id="note-1" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/units/px1_plant/README.md] -->
+<h2><a class="anchor" href="#note-1" aria-label="Link to Keep the plant independent">#</a>Keep the plant independent</h2>
+<p class="source-note">Source note: px4-flight-verification/units/px1_plant/README.md</p>
+<p>The PX4 unit describes a deterministic rigid-body plant with explicit world and body axes. Its PID demonstration generates the motion, and MuJoCo renders the saved CSV afterward. That arrangement prevents the renderer from becoming a hidden second integrator and makes the square-flight error a property of the supplied plant replay.</p>
+</section><section id="note-2" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/units/px1_plant/README.md] -->
+<h2><a class="anchor" href="#note-2" aria-label="Link to Check simple physics first">#</a>Check simple physics first</h2>
+<p class="source-note">Source note: px4-flight-verification/units/px1_plant/README.md</p>
+<p>Hover force, a roll-step crossing and square closure are easier to inspect than a movie. The project keeps those checks near the plant code and documents the rise criterion used by the demo. Simple checks do not prove that every parameter matches a vehicle, but they make sign, unit and integration mistakes easier to catch before a larger replay is trusted.</p>
+</section><section id="note-3" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/units/px1_plant/README.md] -->
+<h2><a class="anchor" href="#note-3" aria-label="Link to Treat SITL as a separate source">#</a>Treat SITL as a separate source</h2>
+<p class="source-note">Source note: px4-flight-verification/units/px1_plant/README.md</p>
+<p>The archived PX4 SIH log is valuable replay material, but it is not the same thing as a fresh Gazebo run or a proof that the independent plant matches PX4. The snapshot explicitly leaves pinned SDF correspondence and cross-simulator parity unverified. That limitation should travel with the clip and the plot.</p>
+</section><section id="note-4" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/units/px1_plant/README.md] -->
+<h2><a class="anchor" href="#note-4" aria-label="Link to Add the motor path">#</a>Add the motor path</h2>
+<p class="source-note">Source note: px4-flight-verification/units/px1_plant/README.md</p>
+<p>The sampled ESC unit models latching, quantization, dead time, lag, faults and battery sag using assumed inputs. Once that path is inserted, the command-to-thrust timing can be checked separately from the rigid-body plant. The result is a layered test plan in which each mismatch has a smaller search space.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

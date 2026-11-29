@@ -1,11 +1,11 @@
 (() => {
   const root = document.documentElement;
   const theme = document.getElementById('theme');
-  theme.value = root.dataset.theme || 'system';
+  theme.value = root.dataset.theme || 'dark';
   theme.parentElement.hidden = false;
   theme.addEventListener('change', () => {
-    if (theme.value === 'system') delete root.dataset.theme;
-    else root.dataset.theme = theme.value;
+    if (theme.value === 'dark') delete root.dataset.theme;
+    else root.dataset.theme = 'light';
     try { localStorage.setItem('portfolio-theme', theme.value); } catch (error) {}
   });
 
@@ -99,7 +99,6 @@
   }
 
   theme.addEventListener('change', recolorCharts);
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolorCharts);
   for (const button of document.querySelectorAll('.chart-button')) {
     button.hidden = false;
     button.addEventListener('click', () => {

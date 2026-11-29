@@ -1,6 +1,6 @@
 (() => {
   try {
     const saved = localStorage.getItem('portfolio-theme');
-    if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    if (saved === 'light') document.documentElement.dataset.theme = 'light';
   } catch (error) {}
 })();

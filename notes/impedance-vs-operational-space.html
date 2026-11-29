@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impedance versus operational-space control on a seven-degree-of-freedom arm | Robotics Portfolio</title>
+<meta name="description" content="The practical difference is not just the equation; it is what each experiment proves.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <a href="../notes/index.html" aria-current="page">Notes</a>
+      <a href="../electronics.html">Electronics</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note</p>
+<h1>Impedance versus operational-space control on a seven-degree-of-freedom arm</h1><p class="lede">The practical difference is not just the equation; it is what each experiment proves.</p></header><section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#note-1">Two ways to express a task</a><a href="#note-2">The hidden orientation failure</a><a href="#note-3">Contact is a different claim</a><a href="#note-4">The useful comparison</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="252">
+<header class="reading-header"><h2>Impedance versus operational-space control on a seven-degree-of-freedom arm</h2>
+<p class="reading-meta"><!-- [COMPUTED] -->252 words <span aria-hidden="true">·</span> 2 min read</p>
+<!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] --><p class="reading-intro">The practical difference is not just the equation; it is what each experiment proves.</p></header>
+<section id="note-1" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] -->
+<h2><a class="anchor" href="#note-1" aria-label="Link to Two ways to express a task">#</a>Two ways to express a task</h2>
+<p class="source-note">Source note: openarm-handbook-clean/docs/osc.md</p>
+<p>Cartesian impedance turns pose error into a virtual spring-damper wrench. Operational-space control uses the Jacobian and a model-based mapping to produce joint commands while leaving room for a posture objective. Both can track a path in task space, but both still need an orientation convention, a limit policy and a scoring protocol.</p>
+</section><section id="note-2" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] -->
+<h2><a class="anchor" href="#note-2" aria-label="Link to The hidden orientation failure">#</a>The hidden orientation failure</h2>
+<p class="source-note">Source note: openarm-handbook-clean/docs/osc.md</p>
+<p>The OpenArm snapshot records that the original operational-space controller missed the orientation gate on every frozen path even though position behavior was acceptable. The corrected controller passed the frozen contact-free paths and kept the orientation error below the documented threshold. A position-only score would have called the original controller good and missed the defect that matters at the tool.</p>
+</section><section id="note-3" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] -->
+<h2><a class="anchor" href="#note-3" aria-label="Link to Contact is a different claim">#</a>Contact is a different claim</h2>
+<p class="source-note">Source note: openarm-handbook-clean/docs/osc.md</p>
+<p>Peg, wipe and grasp clips are useful scene checks, but the handbook labels them unscored when they are outside the frozen tracking protocol. A scene can load, move and look plausible without proving a contact success rate. The portfolio keeps those clips visible while placing the scored tracking plots beside them so the reader can distinguish demonstration from verification.</p>
+</section><section id="note-4" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] -->
+<h2><a class="anchor" href="#note-4" aria-label="Link to The useful comparison">#</a>The useful comparison</h2>
+<p class="source-note">Source note: openarm-handbook-clean/docs/osc.md</p>
+<p>Impedance and operational-space control should be compared on the same pose representation, timing and limits. Then position, orientation and failure cases can be read together. The result is not a universal winner; it is a better explanation of which layer caused a miss and which next experiment would resolve it.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

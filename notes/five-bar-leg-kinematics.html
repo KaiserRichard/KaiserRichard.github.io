@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Five-bar leg kinematics for the wheel-biped | Robotics Portfolio</title>
+<meta name="description" content="Why a closed-chain leg changes the way balance and contact should be tested.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <a href="../notes/index.html" aria-current="page">Notes</a>
+      <a href="../electronics.html">Electronics</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note</p>
+<h1>Five-bar leg kinematics for the wheel-biped</h1><p class="lede">Why a closed-chain leg changes the way balance and contact should be tested.</p></header><section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#note-1">A constraint, not a cosmetic detail</a><a href="#note-2">Why replay the source timestep</a><a href="#note-3">Contact and delay</a><a href="#note-4">A reusable test shape</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="287">
+<header class="reading-header"><h2>Five-bar leg kinematics for the wheel-biped</h2>
+<p class="reading-meta"><!-- [COMPUTED] -->287 words <span aria-hidden="true">·</span> 2 min read</p>
+<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] --><p class="reading-intro">Why a closed-chain leg changes the way balance and contact should be tested.</p></header>
+<section id="note-1" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
+<h2><a class="anchor" href="#note-1" aria-label="Link to A constraint, not a cosmetic detail">#</a>A constraint, not a cosmetic detail</h2>
+<p class="source-note">Source note: wheel-biped-sim/docs/PROJECT.md</p>
+<p>The wheel-biped model uses two closed five-bar legs. That means the leg endpoint is constrained by more than one serial chain, and the relation between joint motion and leg length changes across the workspace. The model is a simulation abstraction, so its geometry and parameters are assumptions, but the architectural consequence is still real inside the model: a controller must respect the closure relation while it changes body height or prepares for contact.</p>
+</section><section id="note-2" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
+<h2><a class="anchor" href="#note-2" aria-label="Link to Why replay the source timestep">#</a>Why replay the source timestep</h2>
+<p class="source-note">Source note: wheel-biped-sim/docs/PROJECT.md</p>
+<p>The parity harness compares recorded columns at the source timestep. The simplified stand and obstacle traces reproduce exactly, while the CAD comparison differs because the plant properties and controller schedule differ. Comparing at the source timestep keeps interpolation and rendering out of the numerical verdict. It also makes a mismatch useful: the first question becomes which model input changed, not which video frame looks different.</p>
+</section><section id="note-3" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
+<h2><a class="anchor" href="#note-3" aria-label="Link to Contact and delay">#</a>Contact and delay</h2>
+<p class="source-note">Source note: wheel-biped-sim/docs/PROJECT.md</p>
+<p>Obstacle tests expose the coupling between geometry, contact and timing. The first obstacle controller passed its nominal trials and failed when added delay was introduced. The later delay-aware mission is a separate simulation result with its own scope. The lesson is to treat delay as a plant input and to publish the failed cases, not to hide them behind a successful nominal replay.</p>
+</section><section id="note-4" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
+<h2><a class="anchor" href="#note-4" aria-label="Link to A reusable test shape">#</a>A reusable test shape</h2>
+<p class="source-note">Source note: wheel-biped-sim/docs/PROJECT.md</p>
+<p>A portable step function can accept measured state, command and model parameters, then return a bounded actuator request. The estimator, controller and safe-stop path remain individually testable. That shape is more useful than a controller hidden inside a renderer because the same state convention can be exercised in a CPU replay and in firmware-in-the-loop simulation.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
