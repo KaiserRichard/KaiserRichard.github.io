@@ -128,4 +128,27 @@
       });
     });
   }
+
+  const progressCards = [...document.querySelectorAll('.progress-card')];
+  const projectFilters = [...document.querySelectorAll('[data-progress-project]')];
+  const toolFilters = [...document.querySelectorAll('[data-progress-filter]')];
+  let selectedProject = 'all';
+  let selectedTool = 'all';
+  function filterProgress() {
+    for (const card of progressCards) {
+      const projectMatch = selectedProject === 'all' || card.dataset.project === selectedProject;
+      const toolMatch = selectedTool === 'all' || card.dataset.tools.split('|').includes(selectedTool);
+      card.classList.toggle('is-hidden', !(projectMatch && toolMatch));
+    }
+  }
+  for (const button of projectFilters) button.addEventListener('click', () => {
+    selectedProject = button.dataset.progressProject;
+    projectFilters.forEach(item => item.classList.toggle('is-active', item === button));
+    filterProgress();
+  });
+  for (const button of toolFilters) button.addEventListener('click', () => {
+    selectedTool = button.dataset.progressFilter;
+    toolFilters.forEach(item => item.classList.toggle('is-active', item === button));
+    filterProgress();
+  });
 })();
