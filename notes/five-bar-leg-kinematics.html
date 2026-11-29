@@ -31,34 +31,43 @@
   </div>
 </header>
 <main id="main">
-<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note</p>
-<h1>Five-bar leg kinematics for the wheel-biped</h1><p class="lede">Why a closed-chain leg changes the way balance and contact should be tested.</p></header><section class="shell section reading-shell" id="write-up">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note · Simulation and design only</p>
+<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] --><h1>Five-bar leg kinematics for the wheel-biped</h1><p class="lede">Why a closed-chain leg changes the way balance and contact should be tested.</p></header><section class="shell section reading-shell" id="write-up">
 <div class="reading-layout">
-<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#note-1">A constraint, not a cosmetic detail</a><a href="#note-2">Why replay the source timestep</a><a href="#note-3">Contact and delay</a><a href="#note-4">A reusable test shape</a></nav></details></aside>
-<article class="reading-body longform" data-word-count="287">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#geometry">Why the wheel path depends on geometry</a><a href="#closure">Solving for the wheel center</a><a href="#sensitivity">What the Jacobian contributes</a><a href="#contact">What changes when the wheel meets an edge</a><a href="#trace">Compare dynamics without involving the renderer</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="977">
 <header class="reading-header">
-<p class="reading-meta"><!-- [COMPUTED] -->287 words <span aria-hidden="true">·</span> 2 min read</p>
+<p class="reading-meta"><!-- [COMPUTED] -->977 words <span aria-hidden="true">·</span> 5 min read</p>
 <!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] --><p class="reading-intro">Why a closed-chain leg changes the way balance and contact should be tested.</p></header>
-<section id="note-1" class="reading-section">
+<section id="geometry" class="reading-section">
 <!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
-<h2><a class="anchor" href="#note-1" aria-label="Link to A constraint, not a cosmetic detail">#</a>A constraint, not a cosmetic detail</h2>
-<p class="source-note">Source note: wheel-biped-sim/docs/PROJECT.md</p>
-<p>The wheel-biped model uses two closed five-bar legs. That means the leg endpoint is constrained by more than one serial chain, and the relation between joint motion and leg length changes across the workspace. The model is a simulation abstraction, so its geometry and parameters are assumptions, but the architectural consequence is still real inside the model: a controller must respect the closure relation while it changes body height or prepares for contact.</p>
-</section><section id="note-2" class="reading-section">
+<h2><a class="anchor" href="#geometry" aria-label="Link to Why the wheel path depends on geometry">#</a>Why the wheel path depends on geometry</h2>
+<p class="source-note">Source note: wheel-biped-sim — PROJECT</p>
+<p>The model is deliberately described as a simulation abstraction. Its primitive geometry and parameter file are numerical assumptions rather than a released CAD definition. That distinction matters because the wheel-biped does not have a simple serial leg: each side is organized as a closed five-bar mechanism, so a target leg length is a constraint-solving problem before it becomes a motor command. The controller therefore sees a plant whose effective leverage changes with configuration. A command that is comfortable near the middle of the stroke can ask for very different joint torques near an extreme.</p><p>This is also why the gallery is labeled with care. MuJoCo is useful for contact scenes, model inspection and repeatable replay, while the Simscape studio model is the place where the mission, drives, battery bus and sensor paths are assembled. Neither representation turns an assumed mass distribution or friction coefficient into a measured property. The diagrams show how the models are wired; they do not certify a fabricated mechanism.</p>
+</section><section id="closure" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/wbr/dynamics/fivebar.py] -->
+<h2><a class="anchor" href="#closure" aria-label="Link to Solving for the wheel center">#</a>Solving for the wheel center</h2>
+<p class="source-note">Source note: wheel-biped-sim — fivebar</p>
+<p>The forward calculation first finds the knee at the end of each driven link. The two outer links must then meet at a common point: the wheel center is an intersection of circles centered on those knees. In the intended assembly the model chooses the lower intersection instead of asking an unconstrained optimizer to find any valid point. This matters when running a batch over joint angles. A solution on the other branch may satisfy the link lengths while placing the wheel on the wrong side of the mechanism.</p><p>The inverse calculation starts from desired leg length and direction and solves back to the two driven joint angles using the assembly convention. The simplest round-trip check is to feed those angles back into forward kinematics and compare the wheel position, not to compare angles without accounting for equivalent wraps. At the edge of reach, the circles can become tangent or cease to intersect. The workspace check should expose invalid targets and branch changes rather than silently accepting whatever point the solver happens to return.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/fivebar-branch-check.svg] --><!-- [COMPUTED] -->
+<a href="../media/wbr/plots/fivebar-branch-check.svg"><img src="../media/wbr/plots/fivebar-branch-check.svg" alt="Wheel-center closure and branch check" loading="lazy" decoding="async"></a>
+<figcaption>Figure 1 — Wheel-center closure and branch check<span class="source-note">Source: wheel-biped-sim — fivebar branch check</span></figcaption>
+</figure>
+</section><section id="sensitivity" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/wbr/dynamics/fivebar.py] -->
+<h2><a class="anchor" href="#sensitivity" aria-label="Link to What the Jacobian contributes">#</a>What the Jacobian contributes</h2>
+<p class="source-note">Source note: wheel-biped-sim — fivebar</p>
+<p>The kinematic Jacobian translates a small change in joint angles into a change in leg length and leg angle. The archive implements both an analytic derivative and a finite-difference derivative. Comparing the two is an inexpensive check on frame direction and sign, provided the perturbations stay on the same branch. Near a singular configuration even a small endpoint request can imply large joint motion. A singularity margin therefore answers a different question from reachability: a point may exist mathematically without being an attractive point at which to regulate height.</p><p>For an effort mapping, use the same coordinates as the derivative. A generalized force paired with leg extension has different units from one paired with leg rotation. The transpose maps those forces back to the driven joints through virtual work. A controller can look plausible in a replay while using the wrong convention, so the check should exercise extension and retraction separately and verify the direction of the response, rather than relying on one pose in a static image.</p>
+</section><section id="contact" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] -->
+<h2><a class="anchor" href="#contact" aria-label="Link to What changes when the wheel meets an edge">#</a>What changes when the wheel meets an edge</h2>
+<p class="source-note">Source note: wheel-biped-sim — RESULTS</p>
+<p>The obstacle case is a compact robustness test because the robot must change support conditions while preserving body attitude. A controller can look convincing in a stand or a drive replay and still fail when the contact sequence changes by a few milliseconds. That is the lesson behind the delayed obstacle result: nominal success was not evidence of timing robustness. The later mission result is stronger because it spans friction settings and delay cases, yet it remains bounded by the model assumptions and by the fact that the studio source is not released in the snapshot.</p><p>The standing-push study shows a complementary pattern. The push window reduced the worst peak pitch substantially while preserving the no-fall result in both compared variants. This is not magic damping; it is a short, explicitly detected operating condition in which the controller can use the expected disturbance structure. The report also checks that the window does not open during clean runs and that output outside the window stays identical to the earlier controller. That negative check is important because a recovery feature is only useful when it does not silently alter ordinary behavior.</p><p>Slip remains the unresolved case. The traction governor reduced the fall count in the documented low-friction matrix but left two cases failing, and grip-aware braking only helped when grip had already been observed. The engineering response is appropriately narrow: add a floor hint or a prior slip observation, then rerun the same matrix. Until that exists, the honest claim is that the controller is robust over the checked cases, not that it solves unknown traction.</p>
+</section><section id="trace" class="reading-section">
 <!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
-<h2><a class="anchor" href="#note-2" aria-label="Link to Why replay the source timestep">#</a>Why replay the source timestep</h2>
-<p class="source-note">Source note: wheel-biped-sim/docs/PROJECT.md</p>
-<p>The parity harness compares recorded columns at the source timestep. The simplified stand and obstacle traces reproduce exactly, while the CAD comparison differs because the plant properties and controller schedule differ. Comparing at the source timestep keeps interpolation and rendering out of the numerical verdict. It also makes a mismatch useful: the first question becomes which model input changed, not which video frame looks different.</p>
-</section><section id="note-3" class="reading-section">
-<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
-<h2><a class="anchor" href="#note-3" aria-label="Link to Contact and delay">#</a>Contact and delay</h2>
-<p class="source-note">Source note: wheel-biped-sim/docs/PROJECT.md</p>
-<p>Obstacle tests expose the coupling between geometry, contact and timing. The first obstacle controller passed its nominal trials and failed when added delay was introduced. The later delay-aware mission is a separate simulation result with its own scope. The lesson is to treat delay as a plant input and to publish the failed cases, not to hide them behind a successful nominal replay.</p>
-</section><section id="note-4" class="reading-section">
-<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
-<h2><a class="anchor" href="#note-4" aria-label="Link to A reusable test shape">#</a>A reusable test shape</h2>
-<p class="source-note">Source note: wheel-biped-sim/docs/PROJECT.md</p>
-<p>A portable step function can accept measured state, command and model parameters, then return a bounded actuator request. The estimator, controller and safe-stop path remain individually testable. That shape is more useful than a controller hidden inside a renderer because the same state convention can be exercised in a CPU replay and in firmware-in-the-loop simulation.</p>
+<h2><a class="anchor" href="#trace" aria-label="Link to Compare dynamics without involving the renderer">#</a>Compare dynamics without involving the renderer</h2>
+<p class="source-note">Source note: wheel-biped-sim — PROJECT</p>
+<p>The parity harness tests stand and obstacle traces at their source timestep. The simplified integration traces agree exactly for the recorded cases. The CAD comparison is different: it has different geometry, mass properties, friction and controller scheduling. A CSV overlay should preserve that distinction. Comparing front and rear joint efforts at their original ticks can reveal a dynamics discrepancy even when the two animations look similar; interpolating the videos to a common frame rate cannot certify numerical parity.</p><p>The useful sequence is to check branch and workspace first, then close the simulated balance loop, then introduce contact and timing as separate changes. A portable controller boundary can accept estimated state, target and parameters and return a bounded command. Log the requested leg coordinates, joint solution, saturated effort and contact mode alongside the rigid-body state. That gives a failed obstacle replay an explanation to investigate rather than a video to replay repeatedly. None of these checks certifies the geometry, tolerances or compliance of a fabricated linkage.</p>
 </section>
 </article>
 </div>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample age, jitter, loss, and clock alignment in a control loop | Robotics Portfolio</title>
+<meta name="description" content="Age of Information turns a communication trace into a control question: how old was the state when the command used it?">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html" aria-current="page">Notes</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note · Simulation and design only</p>
+<!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/README.md] --><h1>Sample age, jitter, loss, and clock alignment in a control loop</h1><p class="lede">Age of Information turns a communication trace into a control question: how old was the state when the command used it?</p></header><section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#age">Age is the control-facing quantity</a><a href="#jitter">Jitter changes the sequence, not only the average</a><a href="#loss">Loss and retry are different policies</a><a href="#watchdogs">Deadlines make stale data explicit</a><a href="#clock">Clock alignment separates age from timestamp error</a><a href="#control">Use age in the controller contract</a><a href="#takeaway">The useful trace</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="944">
+<header class="reading-header">
+<p class="reading-meta"><!-- [COMPUTED] -->944 words <span aria-hidden="true">·</span> 5 min read</p>
+<!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/README.md] --><p class="reading-intro">Age of Information turns a communication trace into a control question: how old was the state when the command used it?</p></header>
+<section id="age" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/README.md] -->
+<h2><a class="anchor" href="#age" aria-label="Link to Age is the control-facing quantity">#</a>Age is the control-facing quantity</h2>
+<p class="source-note">Source note: wheel-biped-sim — README</p>
+<p>A controller does not act on an abstract packet; it acts on a sample that was generated, queued, transported, decoded, and possibly retried before the control step consumed it. Sample age is the elapsed time between the state timestamp and the decision that uses it. Age of Information is useful because it combines transport delay, queueing, retry behavior, and scheduling into one control-facing quantity. In the wheel-biped communication-impairment replay, the command-age p99 remains 61.67 ms in the compared higher-loss burst cases. That is not a universal latency bound and it is not a hardware claim. It is a property of the modeled episodes, and it gives the controller review a concrete quantity to compare with its stability and watchdog assumptions.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/demo/age_cdf.png] --><!-- [COMPUTED] -->
+<a href="../media/wbr/progress/wbr-2026-11-29-public-project-documentation-update.png"><img src="../media/wbr/progress/wbr-2026-11-29-public-project-documentation-update.png" alt="Command-age distribution in the impairment replay" loading="lazy" decoding="async"></a>
+<figcaption>Figure 1 — Command-age distribution in the impairment replay<span class="source-note">Source: wheel-biped-sim — age cdf</span></figcaption>
+</figure>
+</section><section id="jitter" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/README.md] -->
+<h2><a class="anchor" href="#jitter" aria-label="Link to Jitter changes the sequence, not only the average">#</a>Jitter changes the sequence, not only the average</h2>
+<p class="source-note">Source note: wheel-biped-sim — README</p>
+<p>Two links can have the same mean delay and still produce different control behavior. Jitter changes when individual samples arrive, which can alter which sample is newest at a control tick and whether a watchdog sees a fresh update. A fixed-step simulation can model this by drawing a deterministic delay sequence from a seeded condition, recording each arrival, and passing the resulting packet age into the pure controller step. The resulting trace should preserve the sample timestamp, receive timestamp, sequence number, and action timestamp. Without those fields, an average latency can hide a burst that matters more than the mean. The communication study reports 216 episodes across 18 conditions, so its useful evidence is the distribution and condition breakdown rather than one headline delay.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/demo/metrics_by_condition.png] --><!-- [COMPUTED] -->
+<a href="../media/wbr/notes/metrics_by_condition.webp"><img src="../media/wbr/notes/metrics_by_condition.webp" alt="Impairment metrics by replay condition" loading="lazy" decoding="async"></a>
+<figcaption>Figure 2 — Impairment metrics by replay condition<span class="source-note">Source: wheel-biped-sim — metrics by condition</span></figcaption>
+</figure>
+</section><section id="loss" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/README.md] -->
+<h2><a class="anchor" href="#loss" aria-label="Link to Loss and retry are different policies">#</a>Loss and retry are different policies</h2>
+<p class="source-note">Source note: wheel-biped-sim — README</p>
+<p>Packet loss is not automatically repaired by waiting longer. A retry can recover a command, but it can also make the recovered command older by the time it is used. A controller may instead hold the last valid command, reduce authority, or enter a safe stop after a deadline. The impairment replay records retry reducing final pilot loss from 5.051% to 0.000% while retaining the command-age p99 of 61.67 ms. The important reading is not that retry is always correct; it is that loss and age must be reported together. The packet-tolerance study supplies a separate outcome: the shared cohort improves from 104/200 to 200/200 and the extended cohort from 23/50 to 50/50 under its documented handling. Those are replay cohort results, not field reliability.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s11-packet-tolerance-paired-missions.png] --><!-- [COMPUTED] -->
+<a href="../media/wbr/plots/s11-packet-tolerance-paired-missions.png"><img src="../media/wbr/plots/s11-packet-tolerance-paired-missions.png" alt="Packet-tolerance paired missions" loading="lazy" decoding="async"></a>
+<figcaption>Figure 3 — Packet-tolerance paired missions<span class="source-note">Source: wheel-biped-sim — Packet tolerance: paired missions</span></figcaption>
+</figure>
+</section><section id="watchdogs" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/evidence/s11-packet-tolerance.md] -->
+<h2><a class="anchor" href="#watchdogs" aria-label="Link to Deadlines make stale data explicit">#</a>Deadlines make stale data explicit</h2>
+<p class="source-note">Source note: wheel-biped-sim — Packet tolerance study</p>
+<p>A watchdog is a policy boundary: after a defined age or blackout, the controller no longer treats the last packet as ordinary state. The packet-tolerance evidence documents encoder-age trips at 114/114 and includes a 50 ms CAN blackout case. That does not tell us that every plant should use 50 ms, but it demonstrates why the age threshold belongs in the test matrix. The replay should check not only whether a packet is eventually received but whether the controller chooses the intended fallback at each age band. A safe-stop command, a reduced-gain mode, and a hold-last-value policy have different consequences for balance, so their transition timing should be visible in the same trace as the packet events.</p>
+</section><section id="clock" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA12/producer/OA12_CLOCK_REPORT.md] -->
+<h2><a class="anchor" href="#clock" aria-label="Link to Clock alignment separates age from timestamp error">#</a>Clock alignment separates age from timestamp error</h2>
+<p class="source-note">Source note: openarm-handbook-clean — Clock alignment report</p>
+<p>Age depends on timestamps, and timestamps depend on clock alignment. The OpenArm clock model contains 10,448 modeled slots or messages, 3 missing markers, 0 discrepancies, and 100% strictly monotonic non-null mapped timestamps. It reports 0 microseconds maximum replay error, 3 exact offsets, and 2 nonzero skews. Those values describe a simulation/model timeline only; they do not establish a hardware clock result. The distinction matters because an unaligned clock can make a fresh sample look old or an old sample look fresh. A replay should therefore preserve the clock offset and skew assumptions, then report whether the age calculation is invariant under the documented mapping.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA12/producer/OA12_CLOCK_REPORT.md] --><!-- [COMPUTED] -->
+<a href="../media/openarm/plots/clock-alignment.png"><img src="../media/openarm/plots/clock-alignment.png" alt="Modeled clock alignment" loading="lazy" decoding="async"></a>
+<figcaption>Figure 4 — Modeled clock alignment<span class="source-note">Source: openarm-handbook-clean — Clock alignment report</span></figcaption>
+</figure>
+</section><section id="control" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/README.md] -->
+<h2><a class="anchor" href="#control" aria-label="Link to Use age in the controller contract">#</a>Use age in the controller contract</h2>
+<p class="source-note">Source note: wheel-biped-sim — README</p>
+<p>The clean controller boundary is a pure step function that receives state, command, and timing metadata, then returns an action and an explicit mode. The action can be clipped or reduced as age increases. The test does not need a network: a fixed seed can generate arrival and loss events, and the replay can verify the same state transition every time. This makes it possible to ask whether a controller remains bounded at p50, p95, and p99 age, whether a burst loss triggers the intended watchdog, and whether a retry increases age beyond the allowable window. The communication result and the control result should remain separate: zero falls in 216 episodes supports the documented replay, while a physical robot claim would require another evidence level.</p>
+</section><section id="takeaway" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA12/producer/OA12_CLOCK_REPORT.md] -->
+<h2><a class="anchor" href="#takeaway" aria-label="Link to The useful trace">#</a>The useful trace</h2>
+<p class="source-note">Source note: openarm-handbook-clean — Clock alignment report</p>
+<p>A strong impairment trace contains source timestamp, receive timestamp, mapped clock, sequence number, age, jitter, loss state, retry count, and controller mode. It then reports both the distribution and the gate outcome. This makes a late but valid packet distinguishable from a missing packet, and a clock problem distinguishable from transport delay. The WBR studies show the value of that separation through age CDFs, condition metrics, packet-tolerance cohorts, and watchdog cases. The OpenArm model shows how a timestamp map can be checked independently. Together they support a design rule: sample age is a first-class control input, and clock alignment is part of the evidence needed to interpret it.</p><p>A communication loop is therefore not summarized by one latency number. The controller sees a time-varying stream whose age, jitter, loss, and clock interpretation determine whether the state is still actionable. Naming those quantities makes the design review more precise and keeps a simulation result within its stated scope.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

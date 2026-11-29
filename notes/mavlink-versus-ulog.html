@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What MAVLink carries versus what ULog records | Robotics Portfolio</title>
+<meta name="description" content="A control message on a link and an onboard log are complementary evidence, not interchangeable files.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html" aria-current="page">Notes</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note · Simulation and design only</p>
+<!-- [FROM FILE: px4-flight-verification/README.md] --><h1>What MAVLink carries versus what ULog records</h1><p class="lede">A control message on a link and an onboard log are complementary evidence, not interchangeable files.</p></header><section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#two-planes">Transport and archive answer different questions</a><a href="#mavlink">The operational path</a><a href="#ulog">The recorded path</a><a href="#not-interchangeable">Why the formats cannot substitute for each other</a><a href="#verification">How the verification layers use them</a><a href="#claims">Scope and source notes</a><a href="#takeaway">Choose evidence by question</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="915">
+<header class="reading-header">
+<p class="reading-meta"><!-- [COMPUTED] -->915 words <span aria-hidden="true">·</span> 5 min read</p>
+<!-- [FROM FILE: px4-flight-verification/README.md] --><p class="reading-intro">A control message on a link and an onboard log are complementary evidence, not interchangeable files.</p></header>
+<section id="two-planes" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/README.md] -->
+<h2><a class="anchor" href="#two-planes" aria-label="Link to Transport and archive answer different questions">#</a>Transport and archive answer different questions</h2>
+<p class="source-note">Source note: px4-flight-verification — README</p>
+<p>MAVLink and ULog sit at different points in a flight-verification workflow. MAVLink is the message transport used to exchange commands, state, and telemetry between a vehicle-side system and a companion or ground-side process. ULog is an onboard log format used to retain time-series data for later inspection. A message transport answers what was sent or received at a moment; a log answers what the flight stack recorded for later replay and analysis. The PX4 verification repository uses both ideas without treating them as the same artifact. Its public material describes an archived PX4 SIH replay source and separately includes scripts that use pymavlink to operate a simulated flight scene.</p>
+</section><section id="mavlink" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/tools/gazebo_clip/fly_square.py] -->
+<h2><a class="anchor" href="#mavlink" aria-label="Link to The operational path">#</a>The operational path</h2>
+<p class="source-note">Source note: px4-flight-verification — fly square</p>
+<p>The Gazebo helper listens for an autopilot HEARTBEAT, then reads GLOBAL_POSITION_INT for its starting location and altitude. A shell command initiates takeoff; the helper sends MAV_CMD_DO_REPOSITION requests and listens to LOCAL_POSITION_NED on approach. Another path in the same script moves the simulated chase camera by calling a Gazebo service when local position messages arrive. That camera call is not a MAVLink flight command. The message flow therefore serves both the simulated vehicle and the visualization, but the camera frames alone cannot confirm delivery, acceptance, or tracking.</p><p>The accompanying walkthrough describes a 12 m square. The helper code checks whether the estimated horizontal distance from the requested corner is below 0.8 m, but it also exits that wait on timeout and prints the same progress message. A console line is therefore not equivalent to a scored corner. For transport evidence one would preserve the commands and responses with their timing; for tracking evidence one would retain the position series and apply a separate distance and timeout check. The archived SIH smoke replay was not produced by this square-flight helper.</p>
+</section><section id="ulog" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/media/README.md] -->
+<h2><a class="anchor" href="#ulog" aria-label="Link to The recorded path">#</a>The recorded path</h2>
+<p class="source-note">Source note: px4-flight-verification — README</p>
+<p>The SIH replay is different. The portfolio describes it as an archived PX4 software-in-the-loop log source and explicitly labels the rendered result as a MuJoCo replay rather than a Gazebo recording. The log is useful because it preserves a flight trace that can be decoded and rendered later. It is not the same as issuing a fresh MAVLink command during a new run, and the renderer is not the flight controller. That boundary prevents a visually plausible movie from being mistaken for a new verification result. It also makes the data lineage clearer: the log is the recorded source, while the clip is a presentation of that source.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: px4-flight-verification/media/sih-ulog.mp4] --><!-- [COMPUTED] -->
+<a href="../media/px4/clips/sih-ulog.webp"><img src="../media/px4/clips/sih-ulog.webp" alt="Archived SIH takeoff and hover rendered in MuJoCo; the square is a visual guide" loading="lazy" decoding="async"></a>
+<figcaption>Figure 1 — Archived SIH takeoff and hover rendered in MuJoCo; the square is a visual guide<span class="source-note">Source: px4-flight-verification — sih ulog</span></figcaption>
+</figure>
+</section><section id="not-interchangeable" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/tools/gazebo_clip/README.md] -->
+<h2><a class="anchor" href="#not-interchangeable" aria-label="Link to Why the formats cannot substitute for each other">#</a>Why the formats cannot substitute for each other</h2>
+<p class="source-note">Source note: px4-flight-verification — README</p>
+<p>A MAVLink capture can show that messages crossed an interface, but it does not automatically contain every internal estimator, actuator, or sensor topic that the flight stack recorded. A ULog can show the recorded internal topics, but it does not automatically prove that a command was delivered over a particular transport or that a fresh command caused the recorded state. The repository does not claim to provide a full ULog parser or to make MAVLink and ULog interchangeable. The safe explanation is functional: MAVLink carries operational messages; ULog records flight-stack data for later analysis. The two can be correlated by time when the available timestamps and topics support that comparison, but correlation is another check, not an assumption.</p>
+</section><section id="verification" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/README.md] -->
+<h2><a class="anchor" href="#verification" aria-label="Link to How the verification layers use them">#</a>How the verification layers use them</h2>
+<p class="source-note">Source note: px4-flight-verification — README</p>
+<p>The verification work separates an independent Python plant, a sampled motor and ESC model, archived native Simulink or Simscape outputs, and PX4 replay media. A ULog-like archive can provide a replay source for a visual check. MAVLink can provide the operational interface for a simulator clip. The plant gates and motor gates remain their own evidence because neither a message trace nor a rendered log proves their equations. This layered organization is important for debugging: if a replay differs, the engineer can inspect the message path, the saved log, the plant CSV, or the renderer without treating the movie as the only source of truth.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: px4-flight-verification/units/px1_simulink_crosscheck/results/parity_B_vs_C.png] --><!-- [COMPUTED] -->
+<a href="../media/px4/plots/parity-b-vs-c.png"><img src="../media/px4/plots/parity-b-vs-c.png" alt="Portable parity check for saved native outputs" loading="lazy" decoding="async"></a>
+<figcaption>Figure 2 — Portable parity check for saved native outputs<span class="source-note">Source: px4-flight-verification — parity B vs C</span></figcaption>
+</figure>
+</section><section id="claims" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/media/README.md] -->
+<h2><a class="anchor" href="#claims" aria-label="Link to Scope and source notes">#</a>Scope and source notes</h2>
+<p class="source-note">Source note: px4-flight-verification — README</p>
+<p>The repository evidence supports a simulation-only statement. It supports that pymavlink is used by a Gazebo clip helper, that the archive contains an SIH replay source, and that the portfolio renders the archived log as a simulation view. It does not support a physical flight claim, a fresh native PX4 run in this job, or a complete protocol implementation. Those limits should stay next to the media. The practical review question is not which format is better; it is which question the artifact can answer and whether its timestamps, topics, and command path are present.</p>
+</section><section id="takeaway" class="reading-section">
+<!-- [FROM FILE: px4-flight-verification/tools/gazebo_clip/fly_square.py] -->
+<h2><a class="anchor" href="#takeaway" aria-label="Link to Choose evidence by question">#</a>Choose evidence by question</h2>
+<p class="source-note">Source note: px4-flight-verification — fly square</p>
+<p>Use MAVLink evidence when the question concerns command transport, heartbeat availability, telemetry reception, or simulator interaction. Use ULog evidence when the question concerns recorded flight-stack state, replayable topics, and post-flight diagnosis. Use an independent plant or motor-study output when the question concerns equations, sampling, actuator lag, or analytic gates. Correlate them only after each artifact passes its own checks. This vocabulary keeps the PX4 page honest and makes a future verification run easier to plan: the operational message path, the recorded log, and the independent model each have a different job.</p><p>The distinction is especially useful in a media-first portfolio. A clip can be linked to its source and labeled as a replay, while a protocol script and a data archive can remain inspectable as separate evidence. That is a stronger explanation than calling every flight-looking artifact telemetry or every telemetry artifact a log.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

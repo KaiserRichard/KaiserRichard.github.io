@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analog filtering before sampling versus digital filtering after | Robotics Portfolio</title>
+<meta name="description" content="A digital filter can shape sampled data, but it cannot undo information that aliasing destroyed at the ADC input.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html" aria-current="page">Notes</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note · Simulation and design only</p>
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] --><h1>Analog filtering before sampling versus digital filtering after</h1><p class="lede">A digital filter can shape sampled data, but it cannot undo information that aliasing destroyed at the ADC input.</p></header><section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#front-end">The analog boundary</a><a href="#numbers">What the modeled values say</a><a href="#alias">Aliasing happens before software sees the sample</a><a href="#digital">The digital filter has a different job</a><a href="#tradeoffs">Filter choices change control behavior</a><a href="#verification">A portable verification sequence</a><a href="#takeaway">Keep the boundary visible</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="950">
+<header class="reading-header">
+<p class="reading-meta"><!-- [COMPUTED] -->950 words <span aria-hidden="true">·</span> 5 min read</p>
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] --><p class="reading-intro">A digital filter can shape sampled data, but it cannot undo information that aliasing destroyed at the ADC input.</p></header>
+<section id="front-end" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] -->
+<h2><a class="anchor" href="#front-end" aria-label="Link to The analog boundary">#</a>The analog boundary</h2>
+<p class="source-note">Source note: wheel-biped-sim — current sense and decimation</p>
+<p>The current-sense study separates the signal path into the shunt and amplifier, an analog RC network before the ADC, the sample window, and a digital low-pass and decimator after sampling. That boundary is the core design point. A pre-sample filter limits energy that could fold into the sampled band. A post-sample filter operates on values that have already been sampled, so it can reduce noise and bandwidth inside the digital sequence but cannot reconstruct frequency content that was aliased into the wrong band. The study is an analytical design result, not a bench measurement. Its value is that it makes the assumptions and the error estimate visible before firmware is written.</p><figure class="reading-figure diagram">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] --><!-- [COMPUTED] -->
+<a href="../media/wbr/plots/current-error-budget.svg"><img src="../media/wbr/plots/current-error-budget.svg" alt="Current-sense error estimate" loading="lazy" decoding="async"></a>
+<figcaption>Figure 1 — Current-sense error estimate<span class="source-note">Source: wheel-biped-sim — current sense and decimation</span></figcaption>
+</figure>
+</section><section id="numbers" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] -->
+<h2><a class="anchor" href="#numbers" aria-label="Link to What the modeled values say">#</a>What the modeled values say</h2>
+<p class="source-note">Source note: wheel-biped-sim — current sense and decimation</p>
+<p>The documented shunt is 5 mOhm and 3 W, while the calculated dissipation reaches 4.81 W at 31 A. The modeled absolute error is 0.044 A at 1 A, 0.093 A at 5 A, and 0.495 A at 31 A for the stated cases. The ADC input RC time constant is 10 microseconds, corresponding to a 15.9 kHz analog cutoff. The half-LSB settling time is 117.8 microseconds and the sample window is 162.1 microseconds. These values belong to the source model and should be read as design numbers, not measured component guarantees. They show why settling time and front-end cutoff must be checked against the sample schedule.</p><figure class="reading-figure diagram">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] --><!-- [COMPUTED] -->
+<a href="../media/wbr/plots/adc-settling.svg"><img src="../media/wbr/plots/adc-settling.svg" alt="ADC settling before conversion" loading="lazy" decoding="async"></a>
+<figcaption>Figure 2 — ADC settling before conversion<span class="source-note">Source: wheel-biped-sim — current sense and decimation</span></figcaption>
+</figure>
+</section><section id="alias" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] -->
+<h2><a class="anchor" href="#alias" aria-label="Link to Aliasing happens before software sees the sample">#</a>Aliasing happens before software sees the sample</h2>
+<p class="source-note">Source note: wheel-biped-sim — current sense and decimation</p>
+<p>Suppose a switching ripple enters the ADC input above the intended sampled band. If the analog front end does not attenuate it sufficiently before the sample-and-hold, the sampled sequence can contain a lower-frequency alias. The digital filter sees the alias as an ordinary sampled component. It may attenuate it if the alias lands outside the digital passband, but it has no access to the original pre-sample frequency or phase and cannot generally recover the desired signal. This is why a digital filter placed after the ADC is not a substitute for an anti-aliasing network. The distinction is conceptual but operational: the analog cutoff protects the meaning of the samples, while the digital filter manages the bandwidth of already meaningful samples.</p>
+</section><section id="digital" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] -->
+<h2><a class="anchor" href="#digital" aria-label="Link to The digital filter has a different job">#</a>The digital filter has a different job</h2>
+<p class="source-note">Source note: wheel-biped-sim — current sense and decimation</p>
+<p>The documented digital passband is 0–200 Hz, with 49.2 dB attenuation at 500 Hz. That makes the digital stage useful for reducing in-band measurement noise, setting a control-facing bandwidth, and decimating to a lower-rate signal. It does not remove the requirement that the analog stage reject switching components before sampling. The digital design should also be reviewed for group delay and startup behavior, because an apparently clean current estimate can still arrive late to a torque or protection decision. A pure replay can check the filter coefficients, response, and decimation phase without claiming that the shunt, amplifier, or ADC has been physically characterized.</p><p>The archived filter reports 3.75 ms of average group delay across the passband. That describes the time shift of the envelope of a band-limited change, not the ADC acquisition time. If the filtered current is compared with a PWM event or a position estimate, their timestamps must account for that shift. In the model, better stopband rejection therefore comes with a cost to the freshness of the current estimate. The study also does not claim that this unidirectional channel can measure negative regenerative current.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] --><!-- [COMPUTED] -->
+<a href="../media/wbr/plots/decimation-filter.svg"><img src="../media/wbr/plots/decimation-filter.svg" alt="Digital decimation filter response" loading="lazy" decoding="async"></a>
+<figcaption>Figure 3 — Digital decimation filter response<span class="source-note">Source: wheel-biped-sim — current sense and decimation</span></figcaption>
+</figure>
+</section><section id="tradeoffs" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] -->
+<h2><a class="anchor" href="#tradeoffs" aria-label="Link to Filter choices change control behavior">#</a>Filter choices change control behavior</h2>
+<p class="source-note">Source note: wheel-biped-sim — current sense and decimation</p>
+<p>More analog attenuation can improve anti-aliasing while adding settling time, component tolerance, and source-loading concerns. More digital attenuation can improve noise rejection while adding computation and phase delay. The right split depends on the switching spectrum, sample rate, control bandwidth, protection deadline, and ADC acquisition window. The current-sense study places the half-LSB settling time beside the sample window precisely because a filter that looks attractive in a frequency plot can still fail to settle before conversion. Conversely, a fast front end with insufficient attenuation can produce a clean digital trace of a corrupted sample. The engineering decision is a timing and information decision, not simply a choice of a higher filter order.</p>
+</section><section id="verification" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] -->
+<h2><a class="anchor" href="#verification" aria-label="Link to A portable verification sequence">#</a>A portable verification sequence</h2>
+<p class="source-note">Source note: wheel-biped-sim — current sense and decimation</p>
+<p>A portable check can calculate the analog pole, evaluate the settling criterion, generate a deterministic sampled waveform, apply the digital filter, and compare the resulting error to the documented cases. The test should include a low-frequency current, a switching ripple above the passband, a near-boundary component, and a deliberately aliased component. Each output should retain its units and sampling rate. This does not replace a hardware measurement, but it catches sign, cutoff, coefficient, and decimation mistakes before a native or bench test. The portfolio can then show the error estimate, settling figure, and filter response together rather than presenting one plot as proof of the whole sensing chain.</p>
+</section><section id="takeaway" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/current-sense-and-decimation.md] -->
+<h2><a class="anchor" href="#takeaway" aria-label="Link to Keep the boundary visible">#</a>Keep the boundary visible</h2>
+<p class="source-note">Source note: wheel-biped-sim — current sense and decimation</p>
+<p>The most important statement is simple: filter unwanted energy before sampling when it could alias, then use digital filtering to shape and decimate the sampled signal. The modeled values support that design distinction: 10 microseconds for the RC time constant, 15.9 kHz for the analog cutoff, 117.8 microseconds for half-LSB settling, 162.1 microseconds for the sample window, and 49.2 dB attenuation at 500 Hz in the digital stage. They remain simulation and design numbers. Keeping the source note attached prevents them from being mistaken for a component certificate.</p><p>For a control engineer, the implication is direct. Current feedback is part of the loop, and its analog settling, digital delay, and alias behavior can change the apparent plant. Treat the sensing path as a timed subsystem with its own gates, not as an invisible prelude to the controller.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

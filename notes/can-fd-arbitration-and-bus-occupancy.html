@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAN-FD arbitration, timing, and bus occupancy | Robotics Portfolio</title>
+<meta name="description" content="A timing estimate is useful only when arbitration, stuffing, topology, and termination remain visible assumptions.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html" aria-current="page">Notes</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note · Simulation and design only</p>
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA06/producer/docs/oa06-can-load.md] --><h1>CAN-FD arbitration, timing, and bus occupancy</h1><p class="lede">A timing estimate is useful only when arbitration, stuffing, topology, and termination remain visible assumptions.</p></header><section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#scope">What the model measures</a><a href="#arbitration">Arbitration is part of timing</a><a href="#bit-timing">Nominal and data-phase rates</a><a href="#wbr">The wheel-biped comparison</a><a href="#termination">Where termination and signal integrity enter</a><a href="#ctrl">Read the controller schematic beside the model</a><a href="#limits">What the claim does not cover</a><a href="#takeaway">A practical review sequence</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="1047">
+<header class="reading-header">
+<p class="reading-meta"><!-- [COMPUTED] -->1047 words <span aria-hidden="true">·</span> 5 min read</p>
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA06/producer/docs/oa06-can-load.md] --><p class="reading-intro">A timing estimate is useful only when arbitration, stuffing, topology, and termination remain visible assumptions.</p></header>
+<section id="scope" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA06/producer/docs/oa06-can-load.md] -->
+<h2><a class="anchor" href="#scope" aria-label="Link to What the model measures">#</a>What the model measures</h2>
+<p class="source-note">Source note: openarm-handbook-clean — CAN-FD wire-time study</p>
+<p>The OpenArm CAN-FD study is an offline airtime model for a design target of two arms, eight motors per arm, and a 1 kHz command, poll, and feedback rhythm. It is not a trace from a powered network. The useful question is therefore narrower than whether a robot can communicate: how much nominal wire time is consumed by the message schedule, and which assumptions could move that result? The answer is valuable because a bus that looks comfortable in a payload-only calculation can become marginal after arbitration, frame overhead, bit stuffing, retries, and scheduling gaps are included. The study keeps that distinction explicit, which lets a reader use the number as a design screen rather than as a measured utilization claim.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA06/producer/docs/oa06-can-load.md] --><!-- [COMPUTED] -->
+<a href="../media/openarm/plots/canfd-bus-load.png"><img src="../media/openarm/plots/canfd-bus-load.png" alt="Modeled CAN-FD bus load" loading="lazy" decoding="async"></a>
+<figcaption>Figure 1 — Modeled CAN-FD bus load<span class="source-note">Source: openarm-handbook-clean — CAN-FD wire-time study</span></figcaption>
+</figure>
+</section><section id="arbitration" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA06/producer/docs/oa06-can-load.md] -->
+<h2><a class="anchor" href="#arbitration" aria-label="Link to Arbitration is part of timing">#</a>Arbitration is part of timing</h2>
+<p class="source-note">Source note: openarm-handbook-clean — CAN-FD wire-time study</p>
+<p>CAN arbitration is a priority decision made while a frame is beginning to occupy the medium. A dominant bit wins over a recessive bit, so a higher-priority identifier can continue while a lower-priority sender withdraws and waits. That behavior is deterministic in the ideal model, but it does not imply a deadline guarantee: a lower-priority command can be delayed by traffic already winning arbitration. The bus-load sheet counts frame airtime, not just application payload. Its 8-byte floor estimate is 135 bits and its bound scenario is 160 bits, which is a reminder that the frame envelope matters before a controller asks whether the payload itself fits. Arbitration therefore belongs beside the control deadline, not in a separate communications appendix.</p><figure class="reading-figure diagram">
+<!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/can-topology.svg] --><!-- [COMPUTED] -->
+<a href="../media/wbr/plots/can-topology.svg"><img src="../media/wbr/plots/can-topology.svg" alt="Wheel-biped CAN topology" loading="lazy" decoding="async"></a>
+<figcaption>Figure 2 — Wheel-biped CAN topology<span class="source-note">Source: wheel-biped-sim — can topology</span></figcaption>
+</figure>
+</section><section id="bit-timing" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA06/producer/docs/oa06-can-load.md] -->
+<h2><a class="anchor" href="#bit-timing" aria-label="Link to Nominal and data-phase rates">#</a>Nominal and data-phase rates</h2>
+<p class="source-note">Source note: openarm-handbook-clean — CAN-FD wire-time study</p>
+<p>The study evaluates a 1 Mbit/s nominal phase and a 5 Mbit/s data phase as its main case. The nominal phase includes arbitration; with bit-rate switching, the faster phase carries the payload. That split is why the same eight-byte message is not adequately described by one bit rate. The report gives a shared-bus occupancy of 1.5232 for the floor case at 1/5 Mbit/s, before dynamic stuffing, while splitting the same traffic across two buses gives 0.7616 per bus. A second split floor case at 1/4 Mbit/s gives 0.836 per bus. These are calculated airtime ratios under stated assumptions, not measured utilization. Even the floor exceeds capacity on the shared bus in the main case; the split floor is not a worst-case guarantee.</p>
+</section><section id="wbr" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/evidence/s12-comms-in-loop.md] -->
+<h2><a class="anchor" href="#wbr" aria-label="Link to The wheel-biped comparison">#</a>The wheel-biped comparison</h2>
+<p class="source-note">Source note: wheel-biped-sim — Communications-in-loop study</p>
+<p>The wheel-biped communication study supplies a complementary control-loop view. Its modeled CAN load is 66.6–81.0% with one bus, 33.3–40.5% with two, and 22.2–27.0% with three. The latest reply is 1.700 ms, 0.890 ms, and 0.620 ms for those arrangements. The three-bus closed-loop cohort records 239/250 in the archived replay, while wired GPIO zero-torque timing is modeled at 0.451–0.534 ms on three buses. Those results do not turn the OpenArm airtime model into a physical measurement. They show why bus partitioning is a control design choice: lower occupancy can reduce reply age and leave more room for retries, diagnostics, or a degraded mode.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: wheel-biped-sim/docs/evidence/s12-comms-in-loop.md] --><!-- [COMPUTED] -->
+<a href="../media/wbr/plots/s12-comms-in-loop-can-timing.png"><img src="../media/wbr/plots/s12-comms-in-loop-can-timing.png" alt="Wheel-biped CAN timing replay" loading="lazy" decoding="async"></a>
+<figcaption>Figure 3 — Wheel-biped CAN timing replay<span class="source-note">Source: wheel-biped-sim — Communications-in-loop study</span></figcaption>
+</figure>
+</section><section id="termination" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA06/producer/docs/oa06-can-load.md] -->
+<h2><a class="anchor" href="#termination" aria-label="Link to Where termination and signal integrity enter">#</a>Where termination and signal integrity enter</h2>
+<p class="source-note">Source note: openarm-handbook-clean — CAN-FD wire-time study</p>
+<p>Termination and signal integrity enter before a bit becomes a reliable arbitration decision. The occupancy arithmetic assumes that edges arrive with enough margin for receivers to sample the intended bit. A real harness adds propagation delay, impedance discontinuities, connector parasitics, reflections, common-mode disturbances, and possible transceiver recovery time. The same message schedule can therefore have different error and retry behavior on a short, well-controlled topology and on a long branch-heavy one. The design note identifies topology, delays, dynamic stuffing, errors, retransmission, and reply cadence as limits or assumptions. That list is the correct place to connect the communications model to board and harness design: termination is not a cosmetic resistor choice, and signal integrity is not captured by a payload count.</p>
+</section><section id="ctrl" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/hardware/CTRL/can.kicad_sch] -->
+<h2><a class="anchor" href="#ctrl" aria-label="Link to Read the controller schematic beside the model">#</a>Read the controller schematic beside the model</h2>
+<p class="source-note">Source note: wheel-biped-sim — can</p>
+<p>The wheel-biped CTRL CAN sheet separates the transceiver channels and labels termination connections for each bus. Treat each partition as its own physical segment, with its own endpoints and stubs. Termination at the ends of the trunk reduces reflections; adding termination to every node is not equivalent. The schematic shows where the choice enters the design, but it does not specify the assembled harness or establish a sample-point margin. Nominal arbitration timing must allow a bit to be observed across the network. The faster data phase still needs its own timing review, including propagation and transceiver delay, before the airtime estimate can be used as evidence for a physical link.</p>
+</section><section id="limits" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA06/producer/docs/oa06-can-load.md] -->
+<h2><a class="anchor" href="#limits" aria-label="Link to What the claim does not cover">#</a>What the claim does not cover</h2>
+<p class="source-note">Source note: openarm-handbook-clean — CAN-FD wire-time study</p>
+<p>The occupancy result does not prove that a CAN-FD network will meet a hard deadline under every identifier assignment or fault condition. It does not measure utilization, verify a particular cable, or establish that retransmission remains negligible. It also does not establish that a split bus is automatically better: additional interfaces, synchronization, routing, and failure handling become part of the system. The wheel-biped replay adds modeled reply age and closed-loop outcomes, but it too is simulation evidence. The honest engineering use is to carry the assumptions into the next experiment, reserve margin for the control deadline, and test the selected topology with an instrumented replay when the native environment is available.</p>
+</section><section id="takeaway" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/releases/OA06/producer/docs/oa06-can-load.md] -->
+<h2><a class="anchor" href="#takeaway" aria-label="Link to A practical review sequence">#</a>A practical review sequence</h2>
+<p class="source-note">Source note: openarm-handbook-clean — CAN-FD wire-time study</p>
+<p>A useful review starts with the message list and identifier priorities, then calculates nominal and data-phase time for the actual payload sizes. Next, it checks arbitration delay against the control deadline, separates shared and partitioned buses, and states the error and retry assumptions. Only after that should termination, branch length, connector geometry, and transceiver limits be reviewed against the chosen bit timing. The resulting artifact should show both the floor and bound cases, preserve the calculated occupancy values, and label any native measurement separately. This sequence keeps telecom and control coupled: the bus is acceptable only when the controller can tolerate the age and loss that the timing design permits.</p><p>CAN-FD arbitration is therefore a scheduling mechanism, not merely a faster serial link. The wire-time estimate, the identifier policy, and the physical topology jointly determine whether a command arrives inside the intended control window. A design-only portfolio can make that relationship visible without claiming that a board or cable has been powered.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

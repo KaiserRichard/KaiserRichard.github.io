@@ -31,34 +31,48 @@
   </div>
 </header>
 <main id="main">
-<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note</p>
-<h1>Impedance versus operational-space control on a seven-degree-of-freedom arm</h1><p class="lede">The practical difference is not just the equation; it is what each experiment proves.</p></header><section class="shell section reading-shell" id="write-up">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note · Simulation and design only</p>
+<!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] --><h1>Impedance versus operational-space control on a seven-degree-of-freedom arm</h1><p class="lede">The practical difference is not just the equation; it is what each experiment proves.</p></header><section class="shell section reading-shell" id="write-up">
 <div class="reading-layout">
-<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#note-1">Two ways to express a task</a><a href="#note-2">The hidden orientation failure</a><a href="#note-3">Contact is a different claim</a><a href="#note-4">The useful comparison</a></nav></details></aside>
-<article class="reading-body longform" data-word-count="252">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#task">Start with the task, not a controller label</a><a href="#control">Task-space dynamics and orientation</a><a href="#gate">What the frozen comparison showed</a><a href="#contact">Free-space tracking does not score contact</a><a href="#dynamics">The twin addresses a separate question</a><a href="#scope">Read the scope with the score</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="1064">
 <header class="reading-header">
-<p class="reading-meta"><!-- [COMPUTED] -->252 words <span aria-hidden="true">·</span> 2 min read</p>
+<p class="reading-meta"><!-- [COMPUTED] -->1064 words <span aria-hidden="true">·</span> 5 min read</p>
 <!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] --><p class="reading-intro">The practical difference is not just the equation; it is what each experiment proves.</p></header>
-<section id="note-1" class="reading-section">
+<section id="task" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/README.md] -->
+<h2><a class="anchor" href="#task" aria-label="Link to Start with the task, not a controller label">#</a>Start with the task, not a controller label</h2>
+<p class="source-note">Source note: openarm-handbook-clean — README</p>
+<p>The arm is modeled as a seven-degree-of-freedom OpenArm variant with a right-arm MuJoCo scene, a reduced Simscape Multibody twin and a set of contact fixtures. The central verification mistake would be to score only the tool position. A wrist can arrive at the right point while carrying the wrong orientation, and that error can invalidate a placement or a contact approach. The handbook therefore reports position and orientation separately and treats the orientation threshold as a first-class gate.</p><p>Cartesian impedance is useful for the first layer because it expresses a desired pose as a virtual spring and damper in task space, then maps the resulting wrench through the Jacobian. Operational-space control adds a model-based route to the same task-space objective. Neither removes the need to inspect singular behavior, joint limits or contact. The project keeps fixture clips for peg, wipe and grasp scenes, but labels them as unscored scene checks when they do not have the frozen scoring protocol behind them.</p><p>The result is a page with two kinds of evidence. The tracking plots show scored contact-free paths. The media gallery shows how the same robot description behaves in richer scenes, including handover and manipulation fixtures. Those two sets should be read together without being conflated: a scene replay demonstrates that the assets and task script load; a gate receipt demonstrates that a defined metric passed.</p>
+</section><section id="control" class="reading-section">
 <!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] -->
-<h2><a class="anchor" href="#note-1" aria-label="Link to Two ways to express a task">#</a>Two ways to express a task</h2>
-<p class="source-note">Source note: openarm-handbook-clean/docs/osc.md</p>
-<p>Cartesian impedance turns pose error into a virtual spring-damper wrench. Operational-space control uses the Jacobian and a model-based mapping to produce joint commands while leaving room for a posture objective. Both can track a path in task space, but both still need an orientation convention, a limit policy and a scoring protocol.</p>
-</section><section id="note-2" class="reading-section">
+<h2><a class="anchor" href="#control" aria-label="Link to Task-space dynamics and orientation">#</a>Task-space dynamics and orientation</h2>
+<p class="source-note">Source note: openarm-handbook-clean — osc</p>
+<p>The operational-space controller follows the usual structure: a task-space error becomes a desired wrench, the Jacobian maps that wrench to joint space, and a null-space term can preserve a preferred posture while the end effector tracks the path. The implementation is valuable less for the textbook equation than for the engineering boundaries around it. The controller has to choose how to represent orientation error, how to regularize a poorly conditioned Jacobian, how to respect joint and torque limits, and how to score the resulting trace with the same convention used by the reference.</p><p>There is a practical reason to keep the orientation calculation close to the scorer. Rotations have equivalent representations, and a naive component-wise difference can report a large error for two poses that are close under the shortest rotation. The handbook&#x27;s scoring path makes the convention explicit and exercises it with sanity checks. That protects the gate from a controller change that only appears to improve a metric because the metric changed meaning.</p>
+</section><section id="gate" class="reading-section">
 <!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] -->
-<h2><a class="anchor" href="#note-2" aria-label="Link to The hidden orientation failure">#</a>The hidden orientation failure</h2>
-<p class="source-note">Source note: openarm-handbook-clean/docs/osc.md</p>
-<p>The OpenArm snapshot records that the original operational-space controller missed the orientation gate on every frozen path even though position behavior was acceptable. The corrected controller passed the frozen contact-free paths and kept the orientation error below the documented threshold. A position-only score would have called the original controller good and missed the defect that matters at the tool.</p>
-</section><section id="note-3" class="reading-section">
-<!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] -->
-<h2><a class="anchor" href="#note-3" aria-label="Link to Contact is a different claim">#</a>Contact is a different claim</h2>
-<p class="source-note">Source note: openarm-handbook-clean/docs/osc.md</p>
-<p>Peg, wipe and grasp clips are useful scene checks, but the handbook labels them unscored when they are outside the frozen tracking protocol. A scene can load, move and look plausible without proving a contact success rate. The portfolio keeps those clips visible while placing the scored tracking plots beside them so the reader can distinguish demonstration from verification.</p>
-</section><section id="note-4" class="reading-section">
-<!-- [FROM FILE: openarm-handbook-clean/docs/osc.md] -->
-<h2><a class="anchor" href="#note-4" aria-label="Link to The useful comparison">#</a>The useful comparison</h2>
-<p class="source-note">Source note: openarm-handbook-clean/docs/osc.md</p>
-<p>Impedance and operational-space control should be compared on the same pose representation, timing and limits. Then position, orientation and failure cases can be read together. The result is not a universal winner; it is a better explanation of which layer caused a miss and which next experiment would resolve it.</p>
+<h2><a class="anchor" href="#gate" aria-label="Link to What the frozen comparison showed">#</a>What the frozen comparison showed</h2>
+<p class="source-note">Source note: openarm-handbook-clean — osc</p>
+<p>In the frozen corpus the original operational-space controller passed 0 of 10 paths and the corrected controller passed 10 of 10. The gates were position RMS at most 2 mm and orientation RMS at most 0.02 rad per path. The corrected worst cases were 0.637 mm and 0.006252 rad, respectively. Those numbers are from the archived report; they are not a fresh rerun for this note. Cartesian impedance remains the contact baseline, and the regression test checked that its traces did not change when the other controller was repaired.</p><p>The diagnosis is worth keeping beside the score. The shortest-arc orientation error and angular Jacobian already used the same frame, and the task inertia solve was not near the fallback threshold. The fix instead fitted smooth Coulomb and viscous drag and evaluated the feedforward at planned joint velocity. The controller also subtracts the bias acceleration due to the changing Jacobian before the inertia solve. These changes describe the released comparison; they do not show that increasing the orientation gain would have been an equivalent fix.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: openarm-handbook-clean/results/OA04_OSC/osc_vs_impedance.png] --><!-- [COMPUTED] -->
+<a href="../media/openarm/plots/osc-vs-impedance.png"><img src="../media/openarm/plots/osc-vs-impedance.png" alt="Frozen-path position and orientation RMS before and after the correction" loading="lazy" decoding="async"></a>
+<figcaption>Figure 1 — Frozen-path position and orientation RMS before and after the correction<span class="source-note">Source: openarm-handbook-clean — osc vs impedance</span></figcaption>
+</figure>
+</section><section id="contact" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/contact-tasks.md] -->
+<h2><a class="anchor" href="#contact" aria-label="Link to Free-space tracking does not score contact">#</a>Free-space tracking does not score contact</h2>
+<p class="source-note">Source note: openarm-handbook-clean — contact tasks</p>
+<p>A peg entering a fixture, a compliant wipe and a grasp have failure modes that free-space tracking cannot exercise. The desired pose can be close while the contact force is wrong, or the motion can look smooth while the object is not retained. The task montage helps inspect the scene, but contact scores require a stated protocol and contact-specific sensors or model outputs. A scene outside the frozen tracking protocol cannot contribute to that pass count. Conversely, passing the tracking score cannot certify the contact outcome.</p><p>When reading the comparison, keep identical path windows, start conditions and joint limits for both controllers. Separate position from rotation and keep the fallback mode visible. Merging every frame or pose into one average can dilute a bad start, and reporting only the final pose can miss an excursion or effort limit. The relevant question is what caused the unacceptable behavior in the tested regime, not which name looks stronger next to a montage.</p>
+</section><section id="dynamics" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/simscape.md] -->
+<h2><a class="anchor" href="#dynamics" aria-label="Link to The twin addresses a separate question">#</a>The twin addresses a separate question</h2>
+<p class="source-note">Source note: openarm-handbook-clean — simscape</p>
+<p>The Simscape twin is intentionally reduced. It uses a right-arm URDF, relative mesh paths and accepted frozen dynamics states. Its purpose is not to replace the MuJoCo experiments but to provide a native model for prescribed-motion inverse dynamics and an actuated-twin replay. The archive check validates files, bindings and receipt thresholds portably; the native MATLAB command is a separate replay that requires MATLAB, Simulink and Simscape Multibody.</p><p>Prescribed motion answers a dynamics comparison question: given the same trajectory, do the two model implementations produce matching joint torque behavior within the archived tolerance? Actuated tracking answers a different question: does a current-limited motor and drive model follow the requested joint motion? The handbook keeps those outputs distinct. A rendered Simscape trajectory is not evidence that the actuator model was physically measured, and an actuated-twin clip is not evidence of a real arm.</p><p>This distinction also makes the numbers easier to audit. The inverse-dynamics comparison is expressed relative to peak torque across the seven joints, while the contact-free tracking result is expressed in Cartesian position and orientation error. They cannot be collapsed into one overall accuracy score because they exercise different layers of the model.</p>
+</section><section id="scope" class="reading-section">
+<!-- [FROM FILE: openarm-handbook-clean/docs/osc-verification.md] -->
+<h2><a class="anchor" href="#scope" aria-label="Link to Read the scope with the score">#</a>Read the scope with the score</h2>
+<p class="source-note">Source note: openarm-handbook-clean — osc verification</p>
+<p>The holdout verifier reads producer traces and applies a separate parsing and scoring path. That checks that the position and rotation metrics still mean what the report says they mean when the trajectories change. It is not a second implementation of contact or actuator dynamics. Likewise the native twin comparison has its own prescribed inputs and scoring rule. These scopes matter when a future test fails: a bad score might be a frame conversion, a drive limit, or a genuine controller regression, and the archive structure should tell the reader where to look first.</p>
 </section>
 </article>
 </div>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LQR balance control on the wheel-biped | Robotics Portfolio</title>
+<meta name="description" content="A compact linear controller becomes useful when its state, delay, saturation, and replay boundary are explicit.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html" aria-current="page">Notes</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading"><a class="back" href="index.html">← All notes</a><p class="eyebrow">Technical note · Simulation and design only</p>
+<!-- [FROM FILE: wheel-biped-sim/wbr/control/lqr.py] --><h1>LQR balance control on the wheel-biped</h1><p class="lede">A compact linear controller becomes useful when its state, delay, saturation, and replay boundary are explicit.</p></header><section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#state">Start with the state contract</a><a href="#linear">What LQR contributes</a><a href="#delay">Delay belongs in the design</a><a href="#limits">Saturation and recovery</a><a href="#comparison">Learning and control are complementary evidence</a><a href="#verification">A small deterministic gate</a><a href="#takeaway">The matching claim</a></nav></details></aside>
+<article class="reading-body longform" data-word-count="1000">
+<header class="reading-header">
+<p class="reading-meta"><!-- [COMPUTED] -->1000 words <span aria-hidden="true">·</span> 5 min read</p>
+<!-- [FROM FILE: wheel-biped-sim/wbr/control/lqr.py] --><p class="reading-intro">A compact linear controller becomes useful when its state, delay, saturation, and replay boundary are explicit.</p></header>
+<section id="state" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/wbr/control/lqr.py] -->
+<h2><a class="anchor" href="#state" aria-label="Link to Start with the state contract">#</a>Start with the state contract</h2>
+<p class="source-note">Source note: wheel-biped-sim — lqr</p>
+<p>The wheel-biped LQR controller is easiest to review as a mapping from a named state error to a bounded command. The state is not merely a vector of convenient variables: it carries the frame convention, the balance angle, the wheel and body rates, and the position or velocity terms that the selected gain matrix expects. The project documentation places the controller inside a simulation architecture with an estimator, actuator model, and safety boundary. That organization matters because an LQR gain is only meaningful for the state definition and linearization used to produce it. A replay should therefore record the state columns, target, gain version, and command units alongside the output.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: wheel-biped-sim/media/ppo-vs-lqr.mp4] --><!-- [COMPUTED] -->
+<a href="../media/wbr/clips/ppo-vs-lqr.webp"><img src="../media/wbr/clips/ppo-vs-lqr.webp" alt="PPO and LQR recovery comparison" loading="lazy" decoding="async"></a>
+<figcaption>Figure 1 — PPO and LQR recovery comparison<span class="source-note">Source: wheel-biped-sim — ppo vs lqr</span></figcaption>
+</figure>
+</section><section id="linear" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/wbr/control/lqr.py] -->
+<h2><a class="anchor" href="#linear" aria-label="Link to What LQR contributes">#</a>What LQR contributes</h2>
+<p class="source-note">Source note: wheel-biped-sim — lqr</p>
+<p>Linear-quadratic regulation chooses feedback gains by balancing state error against control effort for a local model. In the wheel-biped context, that gives a compact baseline for recovery and tracking. The baseline is useful even when a learned policy is also available because it provides a known, inspectable mapping and a stable comparison under the same replay conditions. The portfolio’s PPO versus LQR clip is therefore a comparison artifact, not a claim that one method dominates every disturbance. A good comparison holds the initial tilt, dynamics, action limits, timing, and scoring rule fixed, then reports the failure cases rather than selecting only the most attractive trajectory.</p><p>The released gain-design code solves a continuous-time Riccati problem at 15 leg lengths by default, then fits cubic polynomials to the gain entries. The scheduled matrix has 2 output rows and 6 state columns. The code evaluates the eigenvalues of A minus B times K on a denser length grid to check the fitted schedule in the linearized models. That check is about modeled local dynamics; it does not test switching contacts or actuator clipping, so a pole plot and a nonlinear recovery replay answer different questions.</p><figure class="reading-figure plot">
+<!-- [FROM FILE: wheel-biped-sim/media/figures/gains.png] --><!-- [COMPUTED] -->
+<a href="../media/wbr/plots/gains.png"><img src="../media/wbr/plots/gains.png" alt="Feedback gains scheduled by leg length" loading="lazy" decoding="async"></a>
+<figcaption>Figure 2 — Feedback gains scheduled by leg length<span class="source-note">Source: wheel-biped-sim — gains</span></figcaption>
+</figure>
+</section><section id="delay" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
+<h2><a class="anchor" href="#delay" aria-label="Link to Delay belongs in the design">#</a>Delay belongs in the design</h2>
+<p class="source-note">Source note: wheel-biped-sim — PROJECT</p>
+<p>The wheel-biped evidence repeatedly treats delay as a plant input. A command can be computed correctly and still arrive too late for the state it was meant to correct. The control note should therefore include the modeled command delay, sample age, actuator latch, and safe-stop path in the same replay. The five-bar and obstacle material shows why contact and timing cannot be separated casually: a nominal obstacle run can fail when delay is added, while a delay-aware controller is a different experiment with a different claim. LQR does not remove that dependency. It makes the dependency easier to inspect because the state error and gain product can be logged at each step.</p>
+</section><section id="limits" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/wbr/control/lqr.py] -->
+<h2><a class="anchor" href="#limits" aria-label="Link to Saturation and recovery">#</a>Saturation and recovery</h2>
+<p class="source-note">Source note: wheel-biped-sim — lqr</p>
+<p>A linear control law can request more torque or wheel effort than the modeled actuator allows. Saturation changes the effective closed-loop system and can make a gain that looks stable in an unconstrained calculation behave differently in a replay. The implementation boundary should apply actuator limits, preserve the saturated command in the trace, and make the safe-stop decision explicit. The resulting gate is not simply whether the formula returns a number. It is whether the bounded controller keeps the state within the tested envelope, whether the estimator remains valid, and whether the fallback behavior occurs before the plant leaves that envelope. That is why a pure step function is a better unit under test than a controller hidden inside a video exporter.</p>
+</section><section id="comparison" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/evidence/k1d-ppo.md] -->
+<h2><a class="anchor" href="#comparison" aria-label="Link to Learning and control are complementary evidence">#</a>Learning and control are complementary evidence</h2>
+<p class="source-note">Source note: wheel-biped-sim — k1d ppo</p>
+<p>The reinforcement-learning update links a PPO and LQR comparison, while the wheel-biped archive also documents domain randomization, communication impairment, and packet-tolerance studies. Those units answer different questions. A learned policy can improve recovery over a selected distribution, while LQR provides a transparent baseline and a useful failure diagnostic. Communications tests ask how stale or missing state changes the result. Domain-randomization tests ask whether a policy remains effective under the selected mismatch set. Keeping those experiments separate prevents the phrase ‘robust controller’ from hiding whether robustness came from feedback structure, training variation, timing assumptions, or a particular disturbance cohort.</p><p>The archived recovery comparison reported 13–33% lower modeled motor work for PPO and 10–37 cm of position drift, an outcome the LQR baseline avoided in that comparison. The tests excluded sensor noise, delays, packet loss and physical motors. Lower modeled work does not by itself mean better positioning, and this specific replay cannot decide which controller degrades more gracefully when information goes stale.</p>
+</section><section id="verification" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/wbr/control/lqr.py] -->
+<h2><a class="anchor" href="#verification" aria-label="Link to A small deterministic gate">#</a>A small deterministic gate</h2>
+<p class="source-note">Source note: wheel-biped-sim — lqr</p>
+<p>A portable LQR gate can use a fixed seed, a fixed initial state, and a fixed command sequence. It can check that the pure step function is deterministic, that zero error produces the expected neutral command, that sign conventions move the state toward the target in the local model, and that saturation never exceeds the configured limit. A second replay can inject a documented delay and verify the watchdog or safe-stop transition. These checks do not prove global stability or physical balance. They prove that the released controller boundary behaves as specified for the tested cases and that a future change will be visible in a numeric diff.</p>
+</section><section id="takeaway" class="reading-section">
+<!-- [FROM FILE: wheel-biped-sim/docs/PROJECT.md] -->
+<h2><a class="anchor" href="#takeaway" aria-label="Link to The matching claim">#</a>The matching claim</h2>
+<p class="source-note">Source note: wheel-biped-sim — PROJECT</p>
+<p>The strongest LQR claim is deliberately bounded: the controller is a replayable baseline whose state convention, gain application, delay handling, saturation, and safety path can be tested in simulation. The PPO comparison and the larger robustness studies add context, but they do not turn a simulated gain into a hardware result. A reader should be able to follow the state from estimator to LQR to actuator limit, inspect the relevant figure, and see which gate was actually run. That is the value of a compact control note: it links an equation to a timing contract and a reproducible experiment.</p><p>In a telecommunications-heavy robot, this boundary is especially important. A delayed or missing sample is not merely a transport statistic; it changes the state presented to the controller. LQR remains understandable when age and mode are explicit, which makes it a strong baseline for the next communication-aware experiment.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
