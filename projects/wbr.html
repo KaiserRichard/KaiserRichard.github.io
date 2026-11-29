@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wheel-biped simulation | Robotics Portfolio</title>
+<meta name="description" content="A wheel-legged biped balances, drives, changes height, and jumps in simulation using closed five-bar legs and delay-aware control.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <a href="../electronics.html">Electronics</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell project-header">
+<div><a class="back" href="../index.html#projects">← All projects</a>
+<p class="eyebrow">Balance &amp; locomotion</p><h1>Wheel-biped simulation</h1>
+<p class="lede">A wheel-legged biped balances, drives, changes height, and jumps in simulation using closed five-bar legs and delay-aware control.</p><ul class="tags" aria-label="Project tools"><li>MuJoCo</li><li>Simscape</li><li>LQR</li><li>Firmware-in-the-loop</li></ul></div>
+<figure class="project-cover"><img src="../media/wbr/clips/cad-obstacle.webp" alt="The CAD robot clears a raised obstacle in MuJoCo." loading="lazy" decoding="async" fetchpriority="high">
+<figcaption>Simulation / Obstacle clearance</figcaption></figure>
+</header>
+<nav class="shell section-nav" aria-label="On this page"><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#lessons">Lessons</a><a href="#code">Code</a></nav>
+<section class="shell section prose" id="problem"><h2>Problem</h2><p>A wheel-legged robot must stay upright while its leg geometry, contact forces, and command timing are changing. A controller that clears an obstacle in a nominal run can fail with a small delay.</p></section>
+<section class="shell section" id="approach"><h2>Approach</h2><ul class="approach-list"><li><strong>MuJoCo</strong> runs the balance, locomotion, and contact scenarios, including firmware-in-the-loop trials.</li><li><strong>MATLAB Simulink / Simscape Multibody</strong> models the mission, closed-chain mechanics, estimator, drives, and sensor packets.</li><li><strong>Delay-aware LQR and portable C</strong> separate control design from plant simulation and make it possible to replay the same scenarios with firmware in the loop.</li></ul>
+<h3>Architecture</h3>
+<figure class="tile wide canvas">
+<a href="../media/wbr/diagrams/M14/M14_block.png" aria-label="Click to view full diagram: Nominal mission with delay-aware balance · black-and-white block diagram"><img src="../media/wbr/diagrams/M14/M14_block.png" alt="Nominal mission with delay-aware balance · black-and-white block diagram" loading="lazy" decoding="async"></a>
+<figcaption><strong>Nominal mission with delay-aware balance · black-and-white block diagram</strong><a href="../media/wbr/diagrams/M14/M14_block.png">Click to view full diagram<span class="visually-hidden">: Nominal mission with delay-aware balance · black-and-white block diagram</span></a></figcaption>
+</figure>
+<div class="media-grid diagram-grid"><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_full.svg" aria-label="Click to view full diagram: Nominal mission with delay-aware balance · M14 root canvas"><img src="../media/wbr/diagrams/M14/M14_real_root.png" alt="Nominal mission with delay-aware balance · M14 root canvas" loading="lazy" decoding="async"></a>
+<figcaption><strong>Nominal mission with delay-aware balance · M14 root canvas</strong><a href="../media/wbr/diagrams/M14/M14_full.svg">Click to view full diagram<span class="visually-hidden">: Nominal mission with delay-aware balance · M14 root canvas</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_full.svg" aria-label="Click to view full diagram: Switched-drive field-oriented control · M12 root canvas"><img src="../media/wbr/diagrams/M12/M12_real_root.png" alt="Switched-drive field-oriented control · M12 root canvas" loading="lazy" decoding="async"></a>
+<figcaption><strong>Switched-drive field-oriented control · M12 root canvas</strong><a href="../media/wbr/diagrams/M12/M12_full.svg">Click to view full diagram<span class="visually-hidden">: Switched-drive field-oriented control · M12 root canvas</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_full.svg" aria-label="Click to view full diagram: Full robot with estimator loop · M13 root canvas"><img src="../media/wbr/diagrams/M13/M13_real_root.png" alt="Full robot with estimator loop · M13 root canvas" loading="lazy" decoding="async"></a>
+<figcaption><strong>Full robot with estimator loop · M13 root canvas</strong><a href="../media/wbr/diagrams/M13/M13_full.svg">Click to view full diagram<span class="visually-hidden">: Full robot with estimator loop · M13 root canvas</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_full.svg" aria-label="Click to view full diagram: Nominal model and reproducibility · M16 root canvas"><img src="../media/wbr/diagrams/M16/M16_real_root.png" alt="Nominal model and reproducibility · M16 root canvas" loading="lazy" decoding="async"></a>
+<figcaption><strong>Nominal model and reproducibility · M16 root canvas</strong><a href="../media/wbr/diagrams/M16/M16_full.svg">Click to view full diagram<span class="visually-hidden">: Nominal model and reproducibility · M16 root canvas</span></a></figcaption>
+</figure></div>
+<div class="model-library"><h3>Model canvas library</h3><details class="disclosure" data-model="M14"><summary>Nominal mission with delay-aware balance <small>M14</small></summary>
+<div class="media-grid"><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_block.png" aria-label="Click to view full diagram: Nominal mission with delay-aware balance · block diagram"><img src="../media/wbr/diagrams/M14/M14_block.png" alt="Nominal mission with delay-aware balance · block diagram" loading="lazy" decoding="async"></a>
+<figcaption><strong>Nominal mission with delay-aware balance · block diagram</strong><a href="../media/wbr/diagrams/M14/M14_block.png">Click to view full diagram<span class="visually-hidden">: Nominal mission with delay-aware balance · block diagram</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_actuator_bank_axis_interfaces.png" aria-label="Click to view full diagram: Actuator bank axis interfaces"><img src="../media/wbr/diagrams/M14/M14_real_actuator_bank_axis_interfaces.png" alt="Actuator bank axis interfaces" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces</strong><a href="../media/wbr/diagrams/M14/M14_real_actuator_bank_axis_interfaces.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_actuator_bank_axis_interfaces_left_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces left drives"><img src="../media/wbr/diagrams/M14/M14_real_actuator_bank_axis_interfaces_left_drives.png" alt="Actuator bank axis interfaces left drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces left drives</strong><a href="../media/wbr/diagrams/M14/M14_real_actuator_bank_axis_interfaces_left_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces left drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_actuator_bank_axis_interfaces_right_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces right drives"><img src="../media/wbr/diagrams/M14/M14_real_actuator_bank_axis_interfaces_right_drives.png" alt="Actuator bank axis interfaces right drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces right drives</strong><a href="../media/wbr/diagrams/M14/M14_real_actuator_bank_axis_interfaces_right_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces right drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_controller.png" aria-label="Click to view full diagram: Controller"><img src="../media/wbr/diagrams/M14/M14_real_controller.png" alt="Controller" loading="lazy" decoding="async"></a>
+<figcaption><strong>Controller</strong><a href="../media/wbr/diagrams/M14/M14_real_controller.png">Click to view full diagram<span class="visually-hidden">: Controller</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_drive_bank.png" aria-label="Click to view full diagram: Drive bank"><img src="../media/wbr/diagrams/M14/M14_real_drive_bank.png" alt="Drive bank" loading="lazy" decoding="async"></a>
+<figcaption><strong>Drive bank</strong><a href="../media/wbr/diagrams/M14/M14_real_drive_bank.png">Click to view full diagram<span class="visually-hidden">: Drive bank</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_estimator.png" aria-label="Click to view full diagram: Estimator"><img src="../media/wbr/diagrams/M14/M14_real_estimator.png" alt="Estimator" loading="lazy" decoding="async"></a>
+<figcaption><strong>Estimator</strong><a href="../media/wbr/diagrams/M14/M14_real_estimator.png">Click to view full diagram<span class="visually-hidden">: Estimator</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_mission_inputs.png" aria-label="Click to view full diagram: Mission inputs"><img src="../media/wbr/diagrams/M14/M14_real_mission_inputs.png" alt="Mission inputs" loading="lazy" decoding="async"></a>
+<figcaption><strong>Mission inputs</strong><a href="../media/wbr/diagrams/M14/M14_real_mission_inputs.png">Click to view full diagram<span class="visually-hidden">: Mission inputs</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_body.png" aria-label="Click to view full diagram: Plant body"><img src="../media/wbr/diagrams/M14/M14_real_plant_body.png" alt="Plant body" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_body.png">Click to view full diagram<span class="visually-hidden">: Plant body</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_body_core.png" aria-label="Click to view full diagram: Plant body core"><img src="../media/wbr/diagrams/M14/M14_real_plant_body_core.png" alt="Plant body core" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body core</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_body_core.png">Click to view full diagram<span class="visually-hidden">: Plant body core</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_body_instrumentation.png" aria-label="Click to view full diagram: Plant body instrumentation"><img src="../media/wbr/diagrams/M14/M14_real_plant_body_instrumentation.png" alt="Plant body instrumentation" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_body_instrumentation.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_body_instrumentation_frame_measurements.png" aria-label="Click to view full diagram: Plant body instrumentation frame measurements"><img src="../media/wbr/diagrams/M14/M14_real_plant_body_instrumentation_frame_measurements.png" alt="Plant body instrumentation frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation frame measurements</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_body_instrumentation_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_left.png" aria-label="Click to view full diagram: Plant left"><img src="../media/wbr/diagrams/M14/M14_real_plant_left.png" alt="Plant left" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_left.png">Click to view full diagram<span class="visually-hidden">: Plant left</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_left_contact.png" aria-label="Click to view full diagram: Plant left contact"><img src="../media/wbr/diagrams/M14/M14_real_plant_left_contact.png" alt="Plant left contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left contact</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_left_contact.png">Click to view full diagram<span class="visually-hidden">: Plant left contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_left_front_linkage.png" aria-label="Click to view full diagram: Plant left front linkage"><img src="../media/wbr/diagrams/M14/M14_real_plant_left_front_linkage.png" alt="Plant left front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_left_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_left_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left front linkage frame measurements"><img src="../media/wbr/diagrams/M14/M14_real_plant_left_front_linkage_frame_measurements.png" alt="Plant left front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage frame measurements</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_left_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_left_rear_linkage.png" aria-label="Click to view full diagram: Plant left rear linkage"><img src="../media/wbr/diagrams/M14/M14_real_plant_left_rear_linkage.png" alt="Plant left rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_left_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_left_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left rear linkage frame measurements"><img src="../media/wbr/diagrams/M14/M14_real_plant_left_rear_linkage_frame_measurements.png" alt="Plant left rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_left_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_left_wheel.png" aria-label="Click to view full diagram: Plant left wheel"><img src="../media/wbr/diagrams/M14/M14_real_plant_left_wheel.png" alt="Plant left wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_left_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_left_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant left wheel frame measurements"><img src="../media/wbr/diagrams/M14/M14_real_plant_left_wheel_frame_measurements.png" alt="Plant left wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel frame measurements</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_left_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_right.png" aria-label="Click to view full diagram: Plant right"><img src="../media/wbr/diagrams/M14/M14_real_plant_right.png" alt="Plant right" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_right.png">Click to view full diagram<span class="visually-hidden">: Plant right</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_right_contact.png" aria-label="Click to view full diagram: Plant right contact"><img src="../media/wbr/diagrams/M14/M14_real_plant_right_contact.png" alt="Plant right contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right contact</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_right_contact.png">Click to view full diagram<span class="visually-hidden">: Plant right contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_right_front_linkage.png" aria-label="Click to view full diagram: Plant right front linkage"><img src="../media/wbr/diagrams/M14/M14_real_plant_right_front_linkage.png" alt="Plant right front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_right_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_right_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right front linkage frame measurements"><img src="../media/wbr/diagrams/M14/M14_real_plant_right_front_linkage_frame_measurements.png" alt="Plant right front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage frame measurements</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_right_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_right_rear_linkage.png" aria-label="Click to view full diagram: Plant right rear linkage"><img src="../media/wbr/diagrams/M14/M14_real_plant_right_rear_linkage.png" alt="Plant right rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_right_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_right_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right rear linkage frame measurements"><img src="../media/wbr/diagrams/M14/M14_real_plant_right_rear_linkage_frame_measurements.png" alt="Plant right rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_right_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_right_wheel.png" aria-label="Click to view full diagram: Plant right wheel"><img src="../media/wbr/diagrams/M14/M14_real_plant_right_wheel.png" alt="Plant right wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_right_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_right_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant right wheel frame measurements"><img src="../media/wbr/diagrams/M14/M14_real_plant_right_wheel_frame_measurements.png" alt="Plant right wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel frame measurements</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_right_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_plant_top.png" aria-label="Click to view full diagram: Plant top"><img src="../media/wbr/diagrams/M14/M14_real_plant_top.png" alt="Plant top" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant top</strong><a href="../media/wbr/diagrams/M14/M14_real_plant_top.png">Click to view full diagram<span class="visually-hidden">: Plant top</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_power_and_protection_branch_currents.png" aria-label="Click to view full diagram: Power and protection branch currents"><img src="../media/wbr/diagrams/M14/M14_real_power_and_protection_branch_currents.png" alt="Power and protection branch currents" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection branch currents</strong><a href="../media/wbr/diagrams/M14/M14_real_power_and_protection_branch_currents.png">Click to view full diagram<span class="visually-hidden">: Power and protection branch currents</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_power_and_protection_dc_supply.png" aria-label="Click to view full diagram: Power and protection dc supply"><img src="../media/wbr/diagrams/M14/M14_real_power_and_protection_dc_supply.png" alt="Power and protection dc supply" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection dc supply</strong><a href="../media/wbr/diagrams/M14/M14_real_power_and_protection_dc_supply.png">Click to view full diagram<span class="visually-hidden">: Power and protection dc supply</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_power_and_protection_protection.png" aria-label="Click to view full diagram: Power and protection protection"><img src="../media/wbr/diagrams/M14/M14_real_power_and_protection_protection.png" alt="Power and protection protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection protection</strong><a href="../media/wbr/diagrams/M14/M14_real_power_and_protection_protection.png">Click to view full diagram<span class="visually-hidden">: Power and protection protection</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_power_and_protection_state_of_charge.png" aria-label="Click to view full diagram: Power and protection state of charge"><img src="../media/wbr/diagrams/M14/M14_real_power_and_protection_state_of_charge.png" alt="Power and protection state of charge" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection state of charge</strong><a href="../media/wbr/diagrams/M14/M14_real_power_and_protection_state_of_charge.png">Click to view full diagram<span class="visually-hidden">: Power and protection state of charge</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_power_protection.png" aria-label="Click to view full diagram: Power protection"><img src="../media/wbr/diagrams/M14/M14_real_power_protection.png" alt="Power protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power protection</strong><a href="../media/wbr/diagrams/M14/M14_real_power_protection.png">Click to view full diagram<span class="visually-hidden">: Power protection</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_sensor_packet_synthesis_imu_channels.png" aria-label="Click to view full diagram: Sensor packet synthesis imu channels"><img src="../media/wbr/diagrams/M14/M14_real_sensor_packet_synthesis_imu_channels.png" alt="Sensor packet synthesis imu channels" loading="lazy" decoding="async"></a>
+<figcaption><strong>Sensor packet synthesis imu channels</strong><a href="../media/wbr/diagrams/M14/M14_real_sensor_packet_synthesis_imu_channels.png">Click to view full diagram<span class="visually-hidden">: Sensor packet synthesis imu channels</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M14/M14_real_sensor_packets.png" aria-label="Click to view full diagram: Sensor packets"><img src="../media/wbr/diagrams/M14/M14_real_sensor_packets.png" alt="Sensor packets" loading="lazy" decoding="async"></a>
+<figcaption><strong>Sensor packets</strong><a href="../media/wbr/diagrams/M14/M14_real_sensor_packets.png">Click to view full diagram<span class="visually-hidden">: Sensor packets</span></a></figcaption>
+</figure></div></details><details class="disclosure" data-model="M12"><summary>Switched-drive field-oriented control <small>M12</small></summary>
+<div class="media-grid"><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_block.png" aria-label="Click to view full diagram: Switched-drive field-oriented control · block diagram"><img src="../media/wbr/diagrams/M12/M12_block.png" alt="Switched-drive field-oriented control · block diagram" loading="lazy" decoding="async"></a>
+<figcaption><strong>Switched-drive field-oriented control · block diagram</strong><a href="../media/wbr/diagrams/M12/M12_block.png">Click to view full diagram<span class="visually-hidden">: Switched-drive field-oriented control · block diagram</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_axis_interfaces.png" aria-label="Click to view full diagram: Actuator bank axis interfaces"><img src="../media/wbr/diagrams/M12/M12_real_actuator_bank_axis_interfaces.png" alt="Actuator bank axis interfaces" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces</strong><a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_axis_interfaces.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_axis_interfaces_left_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces left drives"><img src="../media/wbr/diagrams/M12/M12_real_actuator_bank_axis_interfaces_left_drives.png" alt="Actuator bank axis interfaces left drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces left drives</strong><a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_axis_interfaces_left_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces left drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_axis_interfaces_right_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces right drives"><img src="../media/wbr/diagrams/M12/M12_real_actuator_bank_axis_interfaces_right_drives.png" alt="Actuator bank axis interfaces right drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces right drives</strong><a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_axis_interfaces_right_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces right drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_switched_hip_control.png" aria-label="Click to view full diagram: Actuator bank switched hip control"><img src="../media/wbr/diagrams/M12/M12_real_actuator_bank_switched_hip_control.png" alt="Actuator bank switched hip control" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank switched hip control</strong><a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_switched_hip_control.png">Click to view full diagram<span class="visually-hidden">: Actuator bank switched hip control</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_switched_hip_control_field_oriented_control.png" aria-label="Click to view full diagram: Actuator bank switched hip control field oriented control"><img src="../media/wbr/diagrams/M12/M12_real_actuator_bank_switched_hip_control_field_oriented_control.png" alt="Actuator bank switched hip control field oriented control" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank switched hip control field oriented control</strong><a href="../media/wbr/diagrams/M12/M12_real_actuator_bank_switched_hip_control_field_oriented_control.png">Click to view full diagram<span class="visually-hidden">: Actuator bank switched hip control field oriented control</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_controller.png" aria-label="Click to view full diagram: Controller"><img src="../media/wbr/diagrams/M12/M12_real_controller.png" alt="Controller" loading="lazy" decoding="async"></a>
+<figcaption><strong>Controller</strong><a href="../media/wbr/diagrams/M12/M12_real_controller.png">Click to view full diagram<span class="visually-hidden">: Controller</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_drive_bank.png" aria-label="Click to view full diagram: Drive bank"><img src="../media/wbr/diagrams/M12/M12_real_drive_bank.png" alt="Drive bank" loading="lazy" decoding="async"></a>
+<figcaption><strong>Drive bank</strong><a href="../media/wbr/diagrams/M12/M12_real_drive_bank.png">Click to view full diagram<span class="visually-hidden">: Drive bank</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_current_and_torque_sensing.png" aria-label="Click to view full diagram: Hip current and torque sensing"><img src="../media/wbr/diagrams/M12/M12_real_hip_current_and_torque_sensing.png" alt="Hip current and torque sensing" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip current and torque sensing</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_current_and_torque_sensing.png">Click to view full diagram<span class="visually-hidden">: Hip current and torque sensing</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_drive.png" aria-label="Click to view full diagram: Hip drive"><img src="../media/wbr/diagrams/M12/M12_real_hip_drive.png" alt="Hip drive" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip drive</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_drive.png">Click to view full diagram<span class="visually-hidden">: Hip drive</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_gate_and_leg_vectors.png" aria-label="Click to view full diagram: Hip gate and leg vectors"><img src="../media/wbr/diagrams/M12/M12_real_hip_gate_and_leg_vectors.png" alt="Hip gate and leg vectors" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip gate and leg vectors</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_gate_and_leg_vectors.png">Click to view full diagram<span class="visually-hidden">: Hip gate and leg vectors</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_gate_logic_a.png" aria-label="Click to view full diagram: Hip gate logic a"><img src="../media/wbr/diagrams/M12/M12_real_hip_gate_logic_a.png" alt="Hip gate logic a" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip gate logic a</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_gate_logic_a.png">Click to view full diagram<span class="visually-hidden">: Hip gate logic a</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_gate_logic_b.png" aria-label="Click to view full diagram: Hip gate logic b"><img src="../media/wbr/diagrams/M12/M12_real_hip_gate_logic_b.png" alt="Hip gate logic b" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip gate logic b</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_gate_logic_b.png">Click to view full diagram<span class="visually-hidden">: Hip gate logic b</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_gate_logic_c.png" aria-label="Click to view full diagram: Hip gate logic c"><img src="../media/wbr/diagrams/M12/M12_real_hip_gate_logic_c.png" alt="Hip gate logic c" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip gate logic c</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_gate_logic_c.png">Click to view full diagram<span class="visually-hidden">: Hip gate logic c</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_inverse_park.png" aria-label="Click to view full diagram: Hip inverse park"><img src="../media/wbr/diagrams/M12/M12_real_hip_inverse_park.png" alt="Hip inverse park" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip inverse park</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_inverse_park.png">Click to view full diagram<span class="visually-hidden">: Hip inverse park</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_inverter_and_motor.png" aria-label="Click to view full diagram: Hip inverter and motor"><img src="../media/wbr/diagrams/M12/M12_real_hip_inverter_and_motor.png" alt="Hip inverter and motor" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip inverter and motor</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_inverter_and_motor.png">Click to view full diagram<span class="visually-hidden">: Hip inverter and motor</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_rotor_angle_and_speed.png" aria-label="Click to view full diagram: Hip rotor angle and speed"><img src="../media/wbr/diagrams/M12/M12_real_hip_rotor_angle_and_speed.png" alt="Hip rotor angle and speed" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip rotor angle and speed</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_rotor_angle_and_speed.png">Click to view full diagram<span class="visually-hidden">: Hip rotor angle and speed</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_hip_space_vector_offset.png" aria-label="Click to view full diagram: Hip space vector offset"><img src="../media/wbr/diagrams/M12/M12_real_hip_space_vector_offset.png" alt="Hip space vector offset" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip space vector offset</strong><a href="../media/wbr/diagrams/M12/M12_real_hip_space_vector_offset.png">Click to view full diagram<span class="visually-hidden">: Hip space vector offset</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_mission_inputs.png" aria-label="Click to view full diagram: Mission inputs"><img src="../media/wbr/diagrams/M12/M12_real_mission_inputs.png" alt="Mission inputs" loading="lazy" decoding="async"></a>
+<figcaption><strong>Mission inputs</strong><a href="../media/wbr/diagrams/M12/M12_real_mission_inputs.png">Click to view full diagram<span class="visually-hidden">: Mission inputs</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_body.png" aria-label="Click to view full diagram: Plant body"><img src="../media/wbr/diagrams/M12/M12_real_plant_body.png" alt="Plant body" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_body.png">Click to view full diagram<span class="visually-hidden">: Plant body</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_body_core.png" aria-label="Click to view full diagram: Plant body core"><img src="../media/wbr/diagrams/M12/M12_real_plant_body_core.png" alt="Plant body core" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body core</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_body_core.png">Click to view full diagram<span class="visually-hidden">: Plant body core</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_body_instrumentation.png" aria-label="Click to view full diagram: Plant body instrumentation"><img src="../media/wbr/diagrams/M12/M12_real_plant_body_instrumentation.png" alt="Plant body instrumentation" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_body_instrumentation.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_body_instrumentation_frame_measurements.png" aria-label="Click to view full diagram: Plant body instrumentation frame measurements"><img src="../media/wbr/diagrams/M12/M12_real_plant_body_instrumentation_frame_measurements.png" alt="Plant body instrumentation frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation frame measurements</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_body_instrumentation_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_left.png" aria-label="Click to view full diagram: Plant left"><img src="../media/wbr/diagrams/M12/M12_real_plant_left.png" alt="Plant left" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_left.png">Click to view full diagram<span class="visually-hidden">: Plant left</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_left_contact.png" aria-label="Click to view full diagram: Plant left contact"><img src="../media/wbr/diagrams/M12/M12_real_plant_left_contact.png" alt="Plant left contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left contact</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_left_contact.png">Click to view full diagram<span class="visually-hidden">: Plant left contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_left_front_linkage.png" aria-label="Click to view full diagram: Plant left front linkage"><img src="../media/wbr/diagrams/M12/M12_real_plant_left_front_linkage.png" alt="Plant left front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_left_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_left_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left front linkage frame measurements"><img src="../media/wbr/diagrams/M12/M12_real_plant_left_front_linkage_frame_measurements.png" alt="Plant left front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage frame measurements</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_left_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_left_rear_linkage.png" aria-label="Click to view full diagram: Plant left rear linkage"><img src="../media/wbr/diagrams/M12/M12_real_plant_left_rear_linkage.png" alt="Plant left rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_left_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_left_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left rear linkage frame measurements"><img src="../media/wbr/diagrams/M12/M12_real_plant_left_rear_linkage_frame_measurements.png" alt="Plant left rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_left_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_left_wheel.png" aria-label="Click to view full diagram: Plant left wheel"><img src="../media/wbr/diagrams/M12/M12_real_plant_left_wheel.png" alt="Plant left wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_left_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_left_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant left wheel frame measurements"><img src="../media/wbr/diagrams/M12/M12_real_plant_left_wheel_frame_measurements.png" alt="Plant left wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel frame measurements</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_left_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_right.png" aria-label="Click to view full diagram: Plant right"><img src="../media/wbr/diagrams/M12/M12_real_plant_right.png" alt="Plant right" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_right.png">Click to view full diagram<span class="visually-hidden">: Plant right</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_right_contact.png" aria-label="Click to view full diagram: Plant right contact"><img src="../media/wbr/diagrams/M12/M12_real_plant_right_contact.png" alt="Plant right contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right contact</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_right_contact.png">Click to view full diagram<span class="visually-hidden">: Plant right contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_right_front_linkage.png" aria-label="Click to view full diagram: Plant right front linkage"><img src="../media/wbr/diagrams/M12/M12_real_plant_right_front_linkage.png" alt="Plant right front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_right_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_right_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right front linkage frame measurements"><img src="../media/wbr/diagrams/M12/M12_real_plant_right_front_linkage_frame_measurements.png" alt="Plant right front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage frame measurements</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_right_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_right_rear_linkage.png" aria-label="Click to view full diagram: Plant right rear linkage"><img src="../media/wbr/diagrams/M12/M12_real_plant_right_rear_linkage.png" alt="Plant right rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_right_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_right_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right rear linkage frame measurements"><img src="../media/wbr/diagrams/M12/M12_real_plant_right_rear_linkage_frame_measurements.png" alt="Plant right rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_right_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_right_wheel.png" aria-label="Click to view full diagram: Plant right wheel"><img src="../media/wbr/diagrams/M12/M12_real_plant_right_wheel.png" alt="Plant right wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_right_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_right_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant right wheel frame measurements"><img src="../media/wbr/diagrams/M12/M12_real_plant_right_wheel_frame_measurements.png" alt="Plant right wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel frame measurements</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_right_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_plant_top.png" aria-label="Click to view full diagram: Plant top"><img src="../media/wbr/diagrams/M12/M12_real_plant_top.png" alt="Plant top" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant top</strong><a href="../media/wbr/diagrams/M12/M12_real_plant_top.png">Click to view full diagram<span class="visually-hidden">: Plant top</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_power_and_protection_branch_currents.png" aria-label="Click to view full diagram: Power and protection branch currents"><img src="../media/wbr/diagrams/M12/M12_real_power_and_protection_branch_currents.png" alt="Power and protection branch currents" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection branch currents</strong><a href="../media/wbr/diagrams/M12/M12_real_power_and_protection_branch_currents.png">Click to view full diagram<span class="visually-hidden">: Power and protection branch currents</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_power_and_protection_dc_supply.png" aria-label="Click to view full diagram: Power and protection dc supply"><img src="../media/wbr/diagrams/M12/M12_real_power_and_protection_dc_supply.png" alt="Power and protection dc supply" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection dc supply</strong><a href="../media/wbr/diagrams/M12/M12_real_power_and_protection_dc_supply.png">Click to view full diagram<span class="visually-hidden">: Power and protection dc supply</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_power_and_protection_protection.png" aria-label="Click to view full diagram: Power and protection protection"><img src="../media/wbr/diagrams/M12/M12_real_power_and_protection_protection.png" alt="Power and protection protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection protection</strong><a href="../media/wbr/diagrams/M12/M12_real_power_and_protection_protection.png">Click to view full diagram<span class="visually-hidden">: Power and protection protection</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_power_and_protection_state_of_charge.png" aria-label="Click to view full diagram: Power and protection state of charge"><img src="../media/wbr/diagrams/M12/M12_real_power_and_protection_state_of_charge.png" alt="Power and protection state of charge" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection state of charge</strong><a href="../media/wbr/diagrams/M12/M12_real_power_and_protection_state_of_charge.png">Click to view full diagram<span class="visually-hidden">: Power and protection state of charge</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M12/M12_real_power_protection.png" aria-label="Click to view full diagram: Power protection"><img src="../media/wbr/diagrams/M12/M12_real_power_protection.png" alt="Power protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power protection</strong><a href="../media/wbr/diagrams/M12/M12_real_power_protection.png">Click to view full diagram<span class="visually-hidden">: Power protection</span></a></figcaption>
+</figure></div></details><details class="disclosure" data-model="M13"><summary>Full robot with estimator loop <small>M13</small></summary>
+<div class="media-grid"><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_block.png" aria-label="Click to view full diagram: Full robot with estimator loop · block diagram"><img src="../media/wbr/diagrams/M13/M13_block.png" alt="Full robot with estimator loop · block diagram" loading="lazy" decoding="async"></a>
+<figcaption><strong>Full robot with estimator loop · block diagram</strong><a href="../media/wbr/diagrams/M13/M13_block.png">Click to view full diagram<span class="visually-hidden">: Full robot with estimator loop · block diagram</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_actuator_bank_axis_interfaces.png" aria-label="Click to view full diagram: Actuator bank axis interfaces"><img src="../media/wbr/diagrams/M13/M13_real_actuator_bank_axis_interfaces.png" alt="Actuator bank axis interfaces" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces</strong><a href="../media/wbr/diagrams/M13/M13_real_actuator_bank_axis_interfaces.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_actuator_bank_axis_interfaces_left_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces left drives"><img src="../media/wbr/diagrams/M13/M13_real_actuator_bank_axis_interfaces_left_drives.png" alt="Actuator bank axis interfaces left drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces left drives</strong><a href="../media/wbr/diagrams/M13/M13_real_actuator_bank_axis_interfaces_left_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces left drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_actuator_bank_axis_interfaces_right_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces right drives"><img src="../media/wbr/diagrams/M13/M13_real_actuator_bank_axis_interfaces_right_drives.png" alt="Actuator bank axis interfaces right drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces right drives</strong><a href="../media/wbr/diagrams/M13/M13_real_actuator_bank_axis_interfaces_right_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces right drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_controller.png" aria-label="Click to view full diagram: Controller"><img src="../media/wbr/diagrams/M13/M13_real_controller.png" alt="Controller" loading="lazy" decoding="async"></a>
+<figcaption><strong>Controller</strong><a href="../media/wbr/diagrams/M13/M13_real_controller.png">Click to view full diagram<span class="visually-hidden">: Controller</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_drive_bank.png" aria-label="Click to view full diagram: Drive bank"><img src="../media/wbr/diagrams/M13/M13_real_drive_bank.png" alt="Drive bank" loading="lazy" decoding="async"></a>
+<figcaption><strong>Drive bank</strong><a href="../media/wbr/diagrams/M13/M13_real_drive_bank.png">Click to view full diagram<span class="visually-hidden">: Drive bank</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_estimator.png" aria-label="Click to view full diagram: Estimator"><img src="../media/wbr/diagrams/M13/M13_real_estimator.png" alt="Estimator" loading="lazy" decoding="async"></a>
+<figcaption><strong>Estimator</strong><a href="../media/wbr/diagrams/M13/M13_real_estimator.png">Click to view full diagram<span class="visually-hidden">: Estimator</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_mission_inputs.png" aria-label="Click to view full diagram: Mission inputs"><img src="../media/wbr/diagrams/M13/M13_real_mission_inputs.png" alt="Mission inputs" loading="lazy" decoding="async"></a>
+<figcaption><strong>Mission inputs</strong><a href="../media/wbr/diagrams/M13/M13_real_mission_inputs.png">Click to view full diagram<span class="visually-hidden">: Mission inputs</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_body.png" aria-label="Click to view full diagram: Plant body"><img src="../media/wbr/diagrams/M13/M13_real_plant_body.png" alt="Plant body" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_body.png">Click to view full diagram<span class="visually-hidden">: Plant body</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_body_core.png" aria-label="Click to view full diagram: Plant body core"><img src="../media/wbr/diagrams/M13/M13_real_plant_body_core.png" alt="Plant body core" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body core</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_body_core.png">Click to view full diagram<span class="visually-hidden">: Plant body core</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_body_instrumentation.png" aria-label="Click to view full diagram: Plant body instrumentation"><img src="../media/wbr/diagrams/M13/M13_real_plant_body_instrumentation.png" alt="Plant body instrumentation" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_body_instrumentation.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_body_instrumentation_frame_measurements.png" aria-label="Click to view full diagram: Plant body instrumentation frame measurements"><img src="../media/wbr/diagrams/M13/M13_real_plant_body_instrumentation_frame_measurements.png" alt="Plant body instrumentation frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation frame measurements</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_body_instrumentation_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_left.png" aria-label="Click to view full diagram: Plant left"><img src="../media/wbr/diagrams/M13/M13_real_plant_left.png" alt="Plant left" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_left.png">Click to view full diagram<span class="visually-hidden">: Plant left</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_left_contact.png" aria-label="Click to view full diagram: Plant left contact"><img src="../media/wbr/diagrams/M13/M13_real_plant_left_contact.png" alt="Plant left contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left contact</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_left_contact.png">Click to view full diagram<span class="visually-hidden">: Plant left contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_left_front_linkage.png" aria-label="Click to view full diagram: Plant left front linkage"><img src="../media/wbr/diagrams/M13/M13_real_plant_left_front_linkage.png" alt="Plant left front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_left_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_left_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left front linkage frame measurements"><img src="../media/wbr/diagrams/M13/M13_real_plant_left_front_linkage_frame_measurements.png" alt="Plant left front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage frame measurements</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_left_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_left_rear_linkage.png" aria-label="Click to view full diagram: Plant left rear linkage"><img src="../media/wbr/diagrams/M13/M13_real_plant_left_rear_linkage.png" alt="Plant left rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_left_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_left_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left rear linkage frame measurements"><img src="../media/wbr/diagrams/M13/M13_real_plant_left_rear_linkage_frame_measurements.png" alt="Plant left rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_left_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_left_wheel.png" aria-label="Click to view full diagram: Plant left wheel"><img src="../media/wbr/diagrams/M13/M13_real_plant_left_wheel.png" alt="Plant left wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_left_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_left_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant left wheel frame measurements"><img src="../media/wbr/diagrams/M13/M13_real_plant_left_wheel_frame_measurements.png" alt="Plant left wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel frame measurements</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_left_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_right.png" aria-label="Click to view full diagram: Plant right"><img src="../media/wbr/diagrams/M13/M13_real_plant_right.png" alt="Plant right" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_right.png">Click to view full diagram<span class="visually-hidden">: Plant right</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_right_contact.png" aria-label="Click to view full diagram: Plant right contact"><img src="../media/wbr/diagrams/M13/M13_real_plant_right_contact.png" alt="Plant right contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right contact</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_right_contact.png">Click to view full diagram<span class="visually-hidden">: Plant right contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_right_front_linkage.png" aria-label="Click to view full diagram: Plant right front linkage"><img src="../media/wbr/diagrams/M13/M13_real_plant_right_front_linkage.png" alt="Plant right front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_right_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_right_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right front linkage frame measurements"><img src="../media/wbr/diagrams/M13/M13_real_plant_right_front_linkage_frame_measurements.png" alt="Plant right front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage frame measurements</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_right_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_right_rear_linkage.png" aria-label="Click to view full diagram: Plant right rear linkage"><img src="../media/wbr/diagrams/M13/M13_real_plant_right_rear_linkage.png" alt="Plant right rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_right_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_right_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right rear linkage frame measurements"><img src="../media/wbr/diagrams/M13/M13_real_plant_right_rear_linkage_frame_measurements.png" alt="Plant right rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_right_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_right_wheel.png" aria-label="Click to view full diagram: Plant right wheel"><img src="../media/wbr/diagrams/M13/M13_real_plant_right_wheel.png" alt="Plant right wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_right_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_right_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant right wheel frame measurements"><img src="../media/wbr/diagrams/M13/M13_real_plant_right_wheel_frame_measurements.png" alt="Plant right wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel frame measurements</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_right_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_plant_top.png" aria-label="Click to view full diagram: Plant top"><img src="../media/wbr/diagrams/M13/M13_real_plant_top.png" alt="Plant top" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant top</strong><a href="../media/wbr/diagrams/M13/M13_real_plant_top.png">Click to view full diagram<span class="visually-hidden">: Plant top</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_power_and_protection_branch_currents.png" aria-label="Click to view full diagram: Power and protection branch currents"><img src="../media/wbr/diagrams/M13/M13_real_power_and_protection_branch_currents.png" alt="Power and protection branch currents" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection branch currents</strong><a href="../media/wbr/diagrams/M13/M13_real_power_and_protection_branch_currents.png">Click to view full diagram<span class="visually-hidden">: Power and protection branch currents</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_power_and_protection_dc_supply.png" aria-label="Click to view full diagram: Power and protection dc supply"><img src="../media/wbr/diagrams/M13/M13_real_power_and_protection_dc_supply.png" alt="Power and protection dc supply" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection dc supply</strong><a href="../media/wbr/diagrams/M13/M13_real_power_and_protection_dc_supply.png">Click to view full diagram<span class="visually-hidden">: Power and protection dc supply</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_power_and_protection_protection.png" aria-label="Click to view full diagram: Power and protection protection"><img src="../media/wbr/diagrams/M13/M13_real_power_and_protection_protection.png" alt="Power and protection protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection protection</strong><a href="../media/wbr/diagrams/M13/M13_real_power_and_protection_protection.png">Click to view full diagram<span class="visually-hidden">: Power and protection protection</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_power_and_protection_state_of_charge.png" aria-label="Click to view full diagram: Power and protection state of charge"><img src="../media/wbr/diagrams/M13/M13_real_power_and_protection_state_of_charge.png" alt="Power and protection state of charge" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection state of charge</strong><a href="../media/wbr/diagrams/M13/M13_real_power_and_protection_state_of_charge.png">Click to view full diagram<span class="visually-hidden">: Power and protection state of charge</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_power_protection.png" aria-label="Click to view full diagram: Power protection"><img src="../media/wbr/diagrams/M13/M13_real_power_protection.png" alt="Power protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power protection</strong><a href="../media/wbr/diagrams/M13/M13_real_power_protection.png">Click to view full diagram<span class="visually-hidden">: Power protection</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_sensor_packet_synthesis_imu_channels.png" aria-label="Click to view full diagram: Sensor packet synthesis imu channels"><img src="../media/wbr/diagrams/M13/M13_real_sensor_packet_synthesis_imu_channels.png" alt="Sensor packet synthesis imu channels" loading="lazy" decoding="async"></a>
+<figcaption><strong>Sensor packet synthesis imu channels</strong><a href="../media/wbr/diagrams/M13/M13_real_sensor_packet_synthesis_imu_channels.png">Click to view full diagram<span class="visually-hidden">: Sensor packet synthesis imu channels</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M13/M13_real_sensor_packets.png" aria-label="Click to view full diagram: Sensor packets"><img src="../media/wbr/diagrams/M13/M13_real_sensor_packets.png" alt="Sensor packets" loading="lazy" decoding="async"></a>
+<figcaption><strong>Sensor packets</strong><a href="../media/wbr/diagrams/M13/M13_real_sensor_packets.png">Click to view full diagram<span class="visually-hidden">: Sensor packets</span></a></figcaption>
+</figure></div></details><details class="disclosure" data-model="M15"><summary>Mass-variant check <small>M15</small></summary>
+<div class="media-grid"><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_full.svg" aria-label="Click to view full diagram: Mass-variant check · M15 root canvas"><img src="../media/wbr/diagrams/M15/M15_real_root.png" alt="Mass-variant check · M15 root canvas" loading="lazy" decoding="async"></a>
+<figcaption><strong>Mass-variant check · M15 root canvas</strong><a href="../media/wbr/diagrams/M15/M15_full.svg">Click to view full diagram<span class="visually-hidden">: Mass-variant check · M15 root canvas</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_block.png" aria-label="Click to view full diagram: Mass-variant check · block diagram"><img src="../media/wbr/diagrams/M15/M15_block.png" alt="Mass-variant check · block diagram" loading="lazy" decoding="async"></a>
+<figcaption><strong>Mass-variant check · block diagram</strong><a href="../media/wbr/diagrams/M15/M15_block.png">Click to view full diagram<span class="visually-hidden">: Mass-variant check · block diagram</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_actuator_bank_axis_interfaces.png" aria-label="Click to view full diagram: Actuator bank axis interfaces"><img src="../media/wbr/diagrams/M15/M15_real_actuator_bank_axis_interfaces.png" alt="Actuator bank axis interfaces" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces</strong><a href="../media/wbr/diagrams/M15/M15_real_actuator_bank_axis_interfaces.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_actuator_bank_axis_interfaces_left_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces left drives"><img src="../media/wbr/diagrams/M15/M15_real_actuator_bank_axis_interfaces_left_drives.png" alt="Actuator bank axis interfaces left drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces left drives</strong><a href="../media/wbr/diagrams/M15/M15_real_actuator_bank_axis_interfaces_left_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces left drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_actuator_bank_axis_interfaces_right_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces right drives"><img src="../media/wbr/diagrams/M15/M15_real_actuator_bank_axis_interfaces_right_drives.png" alt="Actuator bank axis interfaces right drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces right drives</strong><a href="../media/wbr/diagrams/M15/M15_real_actuator_bank_axis_interfaces_right_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces right drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_controller.png" aria-label="Click to view full diagram: Controller"><img src="../media/wbr/diagrams/M15/M15_real_controller.png" alt="Controller" loading="lazy" decoding="async"></a>
+<figcaption><strong>Controller</strong><a href="../media/wbr/diagrams/M15/M15_real_controller.png">Click to view full diagram<span class="visually-hidden">: Controller</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_drive_bank.png" aria-label="Click to view full diagram: Drive bank"><img src="../media/wbr/diagrams/M15/M15_real_drive_bank.png" alt="Drive bank" loading="lazy" decoding="async"></a>
+<figcaption><strong>Drive bank</strong><a href="../media/wbr/diagrams/M15/M15_real_drive_bank.png">Click to view full diagram<span class="visually-hidden">: Drive bank</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_estimator.png" aria-label="Click to view full diagram: Estimator"><img src="../media/wbr/diagrams/M15/M15_real_estimator.png" alt="Estimator" loading="lazy" decoding="async"></a>
+<figcaption><strong>Estimator</strong><a href="../media/wbr/diagrams/M15/M15_real_estimator.png">Click to view full diagram<span class="visually-hidden">: Estimator</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_mission_inputs.png" aria-label="Click to view full diagram: Mission inputs"><img src="../media/wbr/diagrams/M15/M15_real_mission_inputs.png" alt="Mission inputs" loading="lazy" decoding="async"></a>
+<figcaption><strong>Mission inputs</strong><a href="../media/wbr/diagrams/M15/M15_real_mission_inputs.png">Click to view full diagram<span class="visually-hidden">: Mission inputs</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_body.png" aria-label="Click to view full diagram: Plant body"><img src="../media/wbr/diagrams/M15/M15_real_plant_body.png" alt="Plant body" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_body.png">Click to view full diagram<span class="visually-hidden">: Plant body</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_body_core.png" aria-label="Click to view full diagram: Plant body core"><img src="../media/wbr/diagrams/M15/M15_real_plant_body_core.png" alt="Plant body core" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body core</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_body_core.png">Click to view full diagram<span class="visually-hidden">: Plant body core</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_body_instrumentation.png" aria-label="Click to view full diagram: Plant body instrumentation"><img src="../media/wbr/diagrams/M15/M15_real_plant_body_instrumentation.png" alt="Plant body instrumentation" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_body_instrumentation.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_body_instrumentation_frame_measurements.png" aria-label="Click to view full diagram: Plant body instrumentation frame measurements"><img src="../media/wbr/diagrams/M15/M15_real_plant_body_instrumentation_frame_measurements.png" alt="Plant body instrumentation frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation frame measurements</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_body_instrumentation_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_left.png" aria-label="Click to view full diagram: Plant left"><img src="../media/wbr/diagrams/M15/M15_real_plant_left.png" alt="Plant left" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_left.png">Click to view full diagram<span class="visually-hidden">: Plant left</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_left_contact.png" aria-label="Click to view full diagram: Plant left contact"><img src="../media/wbr/diagrams/M15/M15_real_plant_left_contact.png" alt="Plant left contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left contact</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_left_contact.png">Click to view full diagram<span class="visually-hidden">: Plant left contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_left_front_linkage.png" aria-label="Click to view full diagram: Plant left front linkage"><img src="../media/wbr/diagrams/M15/M15_real_plant_left_front_linkage.png" alt="Plant left front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_left_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_left_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left front linkage frame measurements"><img src="../media/wbr/diagrams/M15/M15_real_plant_left_front_linkage_frame_measurements.png" alt="Plant left front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage frame measurements</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_left_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_left_rear_linkage.png" aria-label="Click to view full diagram: Plant left rear linkage"><img src="../media/wbr/diagrams/M15/M15_real_plant_left_rear_linkage.png" alt="Plant left rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_left_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_left_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left rear linkage frame measurements"><img src="../media/wbr/diagrams/M15/M15_real_plant_left_rear_linkage_frame_measurements.png" alt="Plant left rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_left_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_left_wheel.png" aria-label="Click to view full diagram: Plant left wheel"><img src="../media/wbr/diagrams/M15/M15_real_plant_left_wheel.png" alt="Plant left wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_left_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_left_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant left wheel frame measurements"><img src="../media/wbr/diagrams/M15/M15_real_plant_left_wheel_frame_measurements.png" alt="Plant left wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel frame measurements</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_left_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_right.png" aria-label="Click to view full diagram: Plant right"><img src="../media/wbr/diagrams/M15/M15_real_plant_right.png" alt="Plant right" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_right.png">Click to view full diagram<span class="visually-hidden">: Plant right</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_right_contact.png" aria-label="Click to view full diagram: Plant right contact"><img src="../media/wbr/diagrams/M15/M15_real_plant_right_contact.png" alt="Plant right contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right contact</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_right_contact.png">Click to view full diagram<span class="visually-hidden">: Plant right contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_right_front_linkage.png" aria-label="Click to view full diagram: Plant right front linkage"><img src="../media/wbr/diagrams/M15/M15_real_plant_right_front_linkage.png" alt="Plant right front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_right_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_right_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right front linkage frame measurements"><img src="../media/wbr/diagrams/M15/M15_real_plant_right_front_linkage_frame_measurements.png" alt="Plant right front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage frame measurements</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_right_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_right_rear_linkage.png" aria-label="Click to view full diagram: Plant right rear linkage"><img src="../media/wbr/diagrams/M15/M15_real_plant_right_rear_linkage.png" alt="Plant right rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_right_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_right_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right rear linkage frame measurements"><img src="../media/wbr/diagrams/M15/M15_real_plant_right_rear_linkage_frame_measurements.png" alt="Plant right rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_right_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_right_wheel.png" aria-label="Click to view full diagram: Plant right wheel"><img src="../media/wbr/diagrams/M15/M15_real_plant_right_wheel.png" alt="Plant right wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_right_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_right_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant right wheel frame measurements"><img src="../media/wbr/diagrams/M15/M15_real_plant_right_wheel_frame_measurements.png" alt="Plant right wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel frame measurements</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_right_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_plant_top.png" aria-label="Click to view full diagram: Plant top"><img src="../media/wbr/diagrams/M15/M15_real_plant_top.png" alt="Plant top" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant top</strong><a href="../media/wbr/diagrams/M15/M15_real_plant_top.png">Click to view full diagram<span class="visually-hidden">: Plant top</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_power_and_protection_branch_currents.png" aria-label="Click to view full diagram: Power and protection branch currents"><img src="../media/wbr/diagrams/M15/M15_real_power_and_protection_branch_currents.png" alt="Power and protection branch currents" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection branch currents</strong><a href="../media/wbr/diagrams/M15/M15_real_power_and_protection_branch_currents.png">Click to view full diagram<span class="visually-hidden">: Power and protection branch currents</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_power_and_protection_dc_supply.png" aria-label="Click to view full diagram: Power and protection dc supply"><img src="../media/wbr/diagrams/M15/M15_real_power_and_protection_dc_supply.png" alt="Power and protection dc supply" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection dc supply</strong><a href="../media/wbr/diagrams/M15/M15_real_power_and_protection_dc_supply.png">Click to view full diagram<span class="visually-hidden">: Power and protection dc supply</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_power_and_protection_protection.png" aria-label="Click to view full diagram: Power and protection protection"><img src="../media/wbr/diagrams/M15/M15_real_power_and_protection_protection.png" alt="Power and protection protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection protection</strong><a href="../media/wbr/diagrams/M15/M15_real_power_and_protection_protection.png">Click to view full diagram<span class="visually-hidden">: Power and protection protection</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_power_and_protection_state_of_charge.png" aria-label="Click to view full diagram: Power and protection state of charge"><img src="../media/wbr/diagrams/M15/M15_real_power_and_protection_state_of_charge.png" alt="Power and protection state of charge" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection state of charge</strong><a href="../media/wbr/diagrams/M15/M15_real_power_and_protection_state_of_charge.png">Click to view full diagram<span class="visually-hidden">: Power and protection state of charge</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_power_protection.png" aria-label="Click to view full diagram: Power protection"><img src="../media/wbr/diagrams/M15/M15_real_power_protection.png" alt="Power protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power protection</strong><a href="../media/wbr/diagrams/M15/M15_real_power_protection.png">Click to view full diagram<span class="visually-hidden">: Power protection</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_sensor_packet_synthesis_imu_channels.png" aria-label="Click to view full diagram: Sensor packet synthesis imu channels"><img src="../media/wbr/diagrams/M15/M15_real_sensor_packet_synthesis_imu_channels.png" alt="Sensor packet synthesis imu channels" loading="lazy" decoding="async"></a>
+<figcaption><strong>Sensor packet synthesis imu channels</strong><a href="../media/wbr/diagrams/M15/M15_real_sensor_packet_synthesis_imu_channels.png">Click to view full diagram<span class="visually-hidden">: Sensor packet synthesis imu channels</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M15/M15_real_sensor_packets.png" aria-label="Click to view full diagram: Sensor packets"><img src="../media/wbr/diagrams/M15/M15_real_sensor_packets.png" alt="Sensor packets" loading="lazy" decoding="async"></a>
+<figcaption><strong>Sensor packets</strong><a href="../media/wbr/diagrams/M15/M15_real_sensor_packets.png">Click to view full diagram<span class="visually-hidden">: Sensor packets</span></a></figcaption>
+</figure></div></details><details class="disclosure" data-model="M16"><summary>Nominal model and reproducibility <small>M16</small></summary>
+<div class="media-grid"><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_block.png" aria-label="Click to view full diagram: Nominal model and reproducibility · block diagram"><img src="../media/wbr/diagrams/M16/M16_block.png" alt="Nominal model and reproducibility · block diagram" loading="lazy" decoding="async"></a>
+<figcaption><strong>Nominal model and reproducibility · block diagram</strong><a href="../media/wbr/diagrams/M16/M16_block.png">Click to view full diagram<span class="visually-hidden">: Nominal model and reproducibility · block diagram</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_actuator_bank_axis_interfaces.png" aria-label="Click to view full diagram: Actuator bank axis interfaces"><img src="../media/wbr/diagrams/M16/M16_real_actuator_bank_axis_interfaces.png" alt="Actuator bank axis interfaces" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces</strong><a href="../media/wbr/diagrams/M16/M16_real_actuator_bank_axis_interfaces.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_actuator_bank_axis_interfaces_left_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces left drives"><img src="../media/wbr/diagrams/M16/M16_real_actuator_bank_axis_interfaces_left_drives.png" alt="Actuator bank axis interfaces left drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces left drives</strong><a href="../media/wbr/diagrams/M16/M16_real_actuator_bank_axis_interfaces_left_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces left drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_actuator_bank_axis_interfaces_right_drives.png" aria-label="Click to view full diagram: Actuator bank axis interfaces right drives"><img src="../media/wbr/diagrams/M16/M16_real_actuator_bank_axis_interfaces_right_drives.png" alt="Actuator bank axis interfaces right drives" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator bank axis interfaces right drives</strong><a href="../media/wbr/diagrams/M16/M16_real_actuator_bank_axis_interfaces_right_drives.png">Click to view full diagram<span class="visually-hidden">: Actuator bank axis interfaces right drives</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_controller.png" aria-label="Click to view full diagram: Controller"><img src="../media/wbr/diagrams/M16/M16_real_controller.png" alt="Controller" loading="lazy" decoding="async"></a>
+<figcaption><strong>Controller</strong><a href="../media/wbr/diagrams/M16/M16_real_controller.png">Click to view full diagram<span class="visually-hidden">: Controller</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_drive_bank.png" aria-label="Click to view full diagram: Drive bank"><img src="../media/wbr/diagrams/M16/M16_real_drive_bank.png" alt="Drive bank" loading="lazy" decoding="async"></a>
+<figcaption><strong>Drive bank</strong><a href="../media/wbr/diagrams/M16/M16_real_drive_bank.png">Click to view full diagram<span class="visually-hidden">: Drive bank</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_estimator.png" aria-label="Click to view full diagram: Estimator"><img src="../media/wbr/diagrams/M16/M16_real_estimator.png" alt="Estimator" loading="lazy" decoding="async"></a>
+<figcaption><strong>Estimator</strong><a href="../media/wbr/diagrams/M16/M16_real_estimator.png">Click to view full diagram<span class="visually-hidden">: Estimator</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_mission_inputs.png" aria-label="Click to view full diagram: Mission inputs"><img src="../media/wbr/diagrams/M16/M16_real_mission_inputs.png" alt="Mission inputs" loading="lazy" decoding="async"></a>
+<figcaption><strong>Mission inputs</strong><a href="../media/wbr/diagrams/M16/M16_real_mission_inputs.png">Click to view full diagram<span class="visually-hidden">: Mission inputs</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_body.png" aria-label="Click to view full diagram: Plant body"><img src="../media/wbr/diagrams/M16/M16_real_plant_body.png" alt="Plant body" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_body.png">Click to view full diagram<span class="visually-hidden">: Plant body</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_body_core.png" aria-label="Click to view full diagram: Plant body core"><img src="../media/wbr/diagrams/M16/M16_real_plant_body_core.png" alt="Plant body core" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body core</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_body_core.png">Click to view full diagram<span class="visually-hidden">: Plant body core</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_body_instrumentation.png" aria-label="Click to view full diagram: Plant body instrumentation"><img src="../media/wbr/diagrams/M16/M16_real_plant_body_instrumentation.png" alt="Plant body instrumentation" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_body_instrumentation.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_body_instrumentation_frame_measurements.png" aria-label="Click to view full diagram: Plant body instrumentation frame measurements"><img src="../media/wbr/diagrams/M16/M16_real_plant_body_instrumentation_frame_measurements.png" alt="Plant body instrumentation frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant body instrumentation frame measurements</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_body_instrumentation_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant body instrumentation frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_left.png" aria-label="Click to view full diagram: Plant left"><img src="../media/wbr/diagrams/M16/M16_real_plant_left.png" alt="Plant left" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_left.png">Click to view full diagram<span class="visually-hidden">: Plant left</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_left_contact.png" aria-label="Click to view full diagram: Plant left contact"><img src="../media/wbr/diagrams/M16/M16_real_plant_left_contact.png" alt="Plant left contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left contact</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_left_contact.png">Click to view full diagram<span class="visually-hidden">: Plant left contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_left_front_linkage.png" aria-label="Click to view full diagram: Plant left front linkage"><img src="../media/wbr/diagrams/M16/M16_real_plant_left_front_linkage.png" alt="Plant left front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_left_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_left_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left front linkage frame measurements"><img src="../media/wbr/diagrams/M16/M16_real_plant_left_front_linkage_frame_measurements.png" alt="Plant left front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left front linkage frame measurements</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_left_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_left_rear_linkage.png" aria-label="Click to view full diagram: Plant left rear linkage"><img src="../media/wbr/diagrams/M16/M16_real_plant_left_rear_linkage.png" alt="Plant left rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_left_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_left_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant left rear linkage frame measurements"><img src="../media/wbr/diagrams/M16/M16_real_plant_left_rear_linkage_frame_measurements.png" alt="Plant left rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_left_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_left_wheel.png" aria-label="Click to view full diagram: Plant left wheel"><img src="../media/wbr/diagrams/M16/M16_real_plant_left_wheel.png" alt="Plant left wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_left_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_left_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant left wheel frame measurements"><img src="../media/wbr/diagrams/M16/M16_real_plant_left_wheel_frame_measurements.png" alt="Plant left wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant left wheel frame measurements</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_left_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant left wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_right.png" aria-label="Click to view full diagram: Plant right"><img src="../media/wbr/diagrams/M16/M16_real_plant_right.png" alt="Plant right" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_right.png">Click to view full diagram<span class="visually-hidden">: Plant right</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_right_contact.png" aria-label="Click to view full diagram: Plant right contact"><img src="../media/wbr/diagrams/M16/M16_real_plant_right_contact.png" alt="Plant right contact" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right contact</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_right_contact.png">Click to view full diagram<span class="visually-hidden">: Plant right contact</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_right_front_linkage.png" aria-label="Click to view full diagram: Plant right front linkage"><img src="../media/wbr/diagrams/M16/M16_real_plant_right_front_linkage.png" alt="Plant right front linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_right_front_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_right_front_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right front linkage frame measurements"><img src="../media/wbr/diagrams/M16/M16_real_plant_right_front_linkage_frame_measurements.png" alt="Plant right front linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right front linkage frame measurements</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_right_front_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right front linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_right_rear_linkage.png" aria-label="Click to view full diagram: Plant right rear linkage"><img src="../media/wbr/diagrams/M16/M16_real_plant_right_rear_linkage.png" alt="Plant right rear linkage" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_right_rear_linkage.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_right_rear_linkage_frame_measurements.png" aria-label="Click to view full diagram: Plant right rear linkage frame measurements"><img src="../media/wbr/diagrams/M16/M16_real_plant_right_rear_linkage_frame_measurements.png" alt="Plant right rear linkage frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right rear linkage frame measurements</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_right_rear_linkage_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right rear linkage frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_right_wheel.png" aria-label="Click to view full diagram: Plant right wheel"><img src="../media/wbr/diagrams/M16/M16_real_plant_right_wheel.png" alt="Plant right wheel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_right_wheel.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_right_wheel_frame_measurements.png" aria-label="Click to view full diagram: Plant right wheel frame measurements"><img src="../media/wbr/diagrams/M16/M16_real_plant_right_wheel_frame_measurements.png" alt="Plant right wheel frame measurements" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant right wheel frame measurements</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_right_wheel_frame_measurements.png">Click to view full diagram<span class="visually-hidden">: Plant right wheel frame measurements</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_plant_top.png" aria-label="Click to view full diagram: Plant top"><img src="../media/wbr/diagrams/M16/M16_real_plant_top.png" alt="Plant top" loading="lazy" decoding="async"></a>
+<figcaption><strong>Plant top</strong><a href="../media/wbr/diagrams/M16/M16_real_plant_top.png">Click to view full diagram<span class="visually-hidden">: Plant top</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_power_and_protection_branch_currents.png" aria-label="Click to view full diagram: Power and protection branch currents"><img src="../media/wbr/diagrams/M16/M16_real_power_and_protection_branch_currents.png" alt="Power and protection branch currents" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection branch currents</strong><a href="../media/wbr/diagrams/M16/M16_real_power_and_protection_branch_currents.png">Click to view full diagram<span class="visually-hidden">: Power and protection branch currents</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_power_and_protection_dc_supply.png" aria-label="Click to view full diagram: Power and protection dc supply"><img src="../media/wbr/diagrams/M16/M16_real_power_and_protection_dc_supply.png" alt="Power and protection dc supply" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection dc supply</strong><a href="../media/wbr/diagrams/M16/M16_real_power_and_protection_dc_supply.png">Click to view full diagram<span class="visually-hidden">: Power and protection dc supply</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_power_and_protection_protection.png" aria-label="Click to view full diagram: Power and protection protection"><img src="../media/wbr/diagrams/M16/M16_real_power_and_protection_protection.png" alt="Power and protection protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection protection</strong><a href="../media/wbr/diagrams/M16/M16_real_power_and_protection_protection.png">Click to view full diagram<span class="visually-hidden">: Power and protection protection</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_power_and_protection_state_of_charge.png" aria-label="Click to view full diagram: Power and protection state of charge"><img src="../media/wbr/diagrams/M16/M16_real_power_and_protection_state_of_charge.png" alt="Power and protection state of charge" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power and protection state of charge</strong><a href="../media/wbr/diagrams/M16/M16_real_power_and_protection_state_of_charge.png">Click to view full diagram<span class="visually-hidden">: Power and protection state of charge</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_power_protection.png" aria-label="Click to view full diagram: Power protection"><img src="../media/wbr/diagrams/M16/M16_real_power_protection.png" alt="Power protection" loading="lazy" decoding="async"></a>
+<figcaption><strong>Power protection</strong><a href="../media/wbr/diagrams/M16/M16_real_power_protection.png">Click to view full diagram<span class="visually-hidden">: Power protection</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_sensor_packet_synthesis_imu_channels.png" aria-label="Click to view full diagram: Sensor packet synthesis imu channels"><img src="../media/wbr/diagrams/M16/M16_real_sensor_packet_synthesis_imu_channels.png" alt="Sensor packet synthesis imu channels" loading="lazy" decoding="async"></a>
+<figcaption><strong>Sensor packet synthesis imu channels</strong><a href="../media/wbr/diagrams/M16/M16_real_sensor_packet_synthesis_imu_channels.png">Click to view full diagram<span class="visually-hidden">: Sensor packet synthesis imu channels</span></a></figcaption>
+</figure><figure class="tile canvas">
+<a href="../media/wbr/diagrams/M16/M16_real_sensor_packets.png" aria-label="Click to view full diagram: Sensor packets"><img src="../media/wbr/diagrams/M16/M16_real_sensor_packets.png" alt="Sensor packets" loading="lazy" decoding="async"></a>
+<figcaption><strong>Sensor packets</strong><a href="../media/wbr/diagrams/M16/M16_real_sensor_packets.png">Click to view full diagram<span class="visually-hidden">: Sensor packets</span></a></figcaption>
+</figure></div></details></div></section>
+<section class="shell section" id="results"><h2>Results</h2>
+<p class="section-intro">Archived simulation evidence from the project; not physical validation.</p>
+<dl class="metrics"><div class="metric" data-metric><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><dt>Simscape mission</dt>
+<dd><strong>11/11</strong><span>fixtures reached 16 s without a fall; peak pitch was 2.98–3.13° in the archived M14 sweep.</span></dd></div><div class="metric" data-metric><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><dt>Figure-eight tracking</dt>
+<dd><strong>32/32</strong><span>firmware-in-the-loop runs completed without falling; onboard odometry mean cross-track error ranged from 0.269 to 1.164 cm.</span></dd></div><div class="metric" data-metric><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><dt>Standing push</dt>
+<dd><strong>9.328° → 1.355°</strong><span>worst peak pitch after adding a push window, across the standing-push sweep; neither variant fell.</span></dd></div><div class="metric" data-metric><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><dt>Grip-aware braking</dt>
+<dd><strong>37/96 → 0/96</strong><span>commanded-brake falls when grip was known before the stop. The fall count was unchanged when grip had never been seen.</span></dd></div></dl>
+<div class="media-grid"><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/m14-nominal-mission.png] -->
+<a href="../media/wbr/plots/m14-nominal-mission.png" aria-label="Open full plot: Simscape nominal mission"><img src="../media/wbr/plots/m14-nominal-mission.png" alt="Simscape nominal mission" loading="lazy" decoding="async"></a>
+<figcaption><strong>Simscape nominal mission</strong><a href="../media/wbr/plots/m14-nominal-mission.png">Open full plot<span class="visually-hidden">: Simscape nominal mission</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/figure-8-cross-track-error.png] -->
+<a href="../media/wbr/plots/figure-8-cross-track-error.png" aria-label="Open full plot: Figure-eight cross-track error"><img src="../media/wbr/plots/figure-8-cross-track-error.png" alt="Figure-eight cross-track error" loading="lazy" decoding="async"></a>
+<figcaption><strong>Figure-eight cross-track error</strong><a href="../media/wbr/plots/figure-8-cross-track-error.png">Open full plot<span class="visually-hidden">: Figure-eight cross-track error</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/push-window-peak-pitch.svg] -->
+<a href="../media/wbr/plots/push-window-peak-pitch.svg" aria-label="Open full plot: Standing push peak pitch"><img src="../media/wbr/plots/push-window-peak-pitch.svg" alt="Standing push peak pitch" loading="lazy" decoding="async"></a>
+<figcaption><strong>Standing push peak pitch</strong><a href="../media/wbr/plots/push-window-peak-pitch.svg">Open full plot<span class="visually-hidden">: Standing push peak pitch</span></a></figcaption>
+</figure></div><section class="interactive" aria-label="Interactive results chart">
+<!-- [FROM FILE: wheel-biped-sim/results/m14_summary.csv] --><h3>Peak pitch by mission fixture</h3>
+<button type="button" class="button chart-button" hidden>Load interactive chart</button>
+<div class="chart" hidden></div><p class="chart-status" role="status"></p>
+<script type="application/json" data-chart>{"title":"Peak pitch by mission fixture","x":"Mission fixture","y":"Peak pitch (°)","traces":[{"name":"Peak pitch","x":["corner1_mu050_d0ms","corner2_mu050_d2ms","corner3_mu050_d5ms","corner4_mu080_d0ms","corner5_mu080_d2ms","corner6_mu080_d5ms","corner7_mu100_d0ms","corner8_mu100_d2ms","corner9_mu100_d5ms","nominal_h1","nominal_h2"],"y":[3.053,3.105,2.984,3.045,3.038,3.078,2.995,3.095,3.128,3.014,3.014],"type":"bar"}],"source":"wheel-biped-sim/results/m14_summary.csv"}</script>
+</section><details class="disclosure"><summary>More evidence plots and figures</summary>
+<div class="media-grid"><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/grip-aware-braking-falls.svg] -->
+<a href="../media/wbr/plots/grip-aware-braking-falls.svg" aria-label="Open full figure: Commanded-brake falls"><img src="../media/wbr/plots/grip-aware-braking-falls.svg" alt="Commanded-brake falls" loading="lazy" decoding="async"></a>
+<figcaption><strong>Commanded-brake falls</strong><a href="../media/wbr/plots/grip-aware-braking-falls.svg">Open full figure<span class="visually-hidden">: Commanded-brake falls</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/m14-pitch-all-fixtures.png] -->
+<a href="../media/wbr/plots/m14-pitch-all-fixtures.png" aria-label="Open full figure: Mission pitch across fixtures"><img src="../media/wbr/plots/m14-pitch-all-fixtures.png" alt="Mission pitch across fixtures" loading="lazy" decoding="async"></a>
+<figcaption><strong>Mission pitch across fixtures</strong><a href="../media/wbr/plots/m14-pitch-all-fixtures.png">Open full figure<span class="visually-hidden">: Mission pitch across fixtures</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/m14-gate-history.png] -->
+<a href="../media/wbr/plots/m14-gate-history.png" aria-label="Open full figure: Mission gate history"><img src="../media/wbr/plots/m14-gate-history.png" alt="Mission gate history" loading="lazy" decoding="async"></a>
+<figcaption><strong>Mission gate history</strong><a href="../media/wbr/plots/m14-gate-history.png">Open full figure<span class="visually-hidden">: Mission gate history</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/m14-startup-fix.png] -->
+<a href="../media/wbr/plots/m14-startup-fix.png" aria-label="Open full figure: Simscape startup transients"><img src="../media/wbr/plots/m14-startup-fix.png" alt="Simscape startup transients" loading="lazy" decoding="async"></a>
+<figcaption><strong>Simscape startup transients</strong><a href="../media/wbr/plots/m14-startup-fix.png">Open full figure<span class="visually-hidden">: Simscape startup transients</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/gains.png] -->
+<a href="../media/wbr/plots/gains.png" aria-label="Open full figure: Balance gains"><img src="../media/wbr/plots/gains.png" alt="Balance gains" loading="lazy" decoding="async"></a>
+<figcaption><strong>Balance gains</strong><a href="../media/wbr/plots/gains.png">Open full figure<span class="visually-hidden">: Balance gains</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/hip_boundary.png] -->
+<a href="../media/wbr/plots/hip-boundary.png" aria-label="Open full figure: Hip operating boundary"><img src="../media/wbr/plots/hip-boundary.png" alt="Hip operating boundary" loading="lazy" decoding="async"></a>
+<figcaption><strong>Hip operating boundary</strong><a href="../media/wbr/plots/hip-boundary.png">Open full figure<span class="visually-hidden">: Hip operating boundary</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/margins.png] -->
+<a href="../media/wbr/plots/margins.png" aria-label="Open full figure: Control margins"><img src="../media/wbr/plots/margins.png" alt="Control margins" loading="lazy" decoding="async"></a>
+<figcaption><strong>Control margins</strong><a href="../media/wbr/plots/margins.png">Open full figure<span class="visually-hidden">: Control margins</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/poles.png] -->
+<a href="../media/wbr/plots/poles.png" aria-label="Open full figure: Closed-loop poles"><img src="../media/wbr/plots/poles.png" alt="Closed-loop poles" loading="lazy" decoding="async"></a>
+<figcaption><strong>Closed-loop poles</strong><a href="../media/wbr/plots/poles.png">Open full figure<span class="visually-hidden">: Closed-loop poles</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/g2-monte-carlo-input-bins.png] -->
+<a href="../media/wbr/plots/g2-monte-carlo-input-bins.png" aria-label="Open full figure: G2 monte carlo input bins"><img src="../media/wbr/plots/g2-monte-carlo-input-bins.png" alt="G2 monte carlo input bins" loading="lazy" decoding="async"></a>
+<figcaption><strong>G2 monte carlo input bins</strong><a href="../media/wbr/plots/g2-monte-carlo-input-bins.png">Open full figure<span class="visually-hidden">: G2 monte carlo input bins</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/g2-monte-carlo-pass-rates.png] -->
+<a href="../media/wbr/plots/g2-monte-carlo-pass-rates.png" aria-label="Open full figure: G2 monte carlo pass rates"><img src="../media/wbr/plots/g2-monte-carlo-pass-rates.png" alt="G2 monte carlo pass rates" loading="lazy" decoding="async"></a>
+<figcaption><strong>G2 monte carlo pass rates</strong><a href="../media/wbr/plots/g2-monte-carlo-pass-rates.png">Open full figure<span class="visually-hidden">: G2 monte carlo pass rates</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/g3-full-stack-binned-drivers.png] -->
+<a href="../media/wbr/plots/g3-full-stack-binned-drivers.png" aria-label="Open full figure: G3 full stack binned drivers"><img src="../media/wbr/plots/g3-full-stack-binned-drivers.png" alt="G3 full stack binned drivers" loading="lazy" decoding="async"></a>
+<figcaption><strong>G3 full stack binned drivers</strong><a href="../media/wbr/plots/g3-full-stack-binned-drivers.png">Open full figure<span class="visually-hidden">: G3 full stack binned drivers</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/g3-full-stack-pass-and-brake.png] -->
+<a href="../media/wbr/plots/g3-full-stack-pass-and-brake.png" aria-label="Open full figure: G3 full stack pass and brake"><img src="../media/wbr/plots/g3-full-stack-pass-and-brake.png" alt="G3 full stack pass and brake" loading="lazy" decoding="async"></a>
+<figcaption><strong>G3 full stack pass and brake</strong><a href="../media/wbr/plots/g3-full-stack-pass-and-brake.png">Open full figure<span class="visually-hidden">: G3 full stack pass and brake</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/r5-contact-rerun-contact-correction.png] -->
+<a href="../media/wbr/plots/r5-contact-rerun-contact-correction.png" aria-label="Open full figure: R5 contact rerun contact correction"><img src="../media/wbr/plots/r5-contact-rerun-contact-correction.png" alt="R5 contact rerun contact correction" loading="lazy" decoding="async"></a>
+<figcaption><strong>R5 contact rerun contact correction</strong><a href="../media/wbr/plots/r5-contact-rerun-contact-correction.png">Open full figure<span class="visually-hidden">: R5 contact rerun contact correction</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s10-gyro-bias-accel-bias.png] -->
+<a href="../media/wbr/plots/s10-gyro-bias-accel-bias.png" aria-label="Open full figure: S10 gyro bias accel bias"><img src="../media/wbr/plots/s10-gyro-bias-accel-bias.png" alt="S10 gyro bias accel bias" loading="lazy" decoding="async"></a>
+<figcaption><strong>S10 gyro bias accel bias</strong><a href="../media/wbr/plots/s10-gyro-bias-accel-bias.png">Open full figure<span class="visually-hidden">: S10 gyro bias accel bias</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s10-gyro-bias-gyro-drift.png] -->
+<a href="../media/wbr/plots/s10-gyro-bias-gyro-drift.png" aria-label="Open full figure: S10 gyro bias gyro drift"><img src="../media/wbr/plots/s10-gyro-bias-gyro-drift.png" alt="S10 gyro bias gyro drift" loading="lazy" decoding="async"></a>
+<figcaption><strong>S10 gyro bias gyro drift</strong><a href="../media/wbr/plots/s10-gyro-bias-gyro-drift.png">Open full figure<span class="visually-hidden">: S10 gyro bias gyro drift</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s11-packet-tolerance-fault-timing.png] -->
+<a href="../media/wbr/plots/s11-packet-tolerance-fault-timing.png" aria-label="Open full figure: S11 packet tolerance fault timing"><img src="../media/wbr/plots/s11-packet-tolerance-fault-timing.png" alt="S11 packet tolerance fault timing" loading="lazy" decoding="async"></a>
+<figcaption><strong>S11 packet tolerance fault timing</strong><a href="../media/wbr/plots/s11-packet-tolerance-fault-timing.png">Open full figure<span class="visually-hidden">: S11 packet tolerance fault timing</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s11-packet-tolerance-gyro-drift.png] -->
+<a href="../media/wbr/plots/s11-packet-tolerance-gyro-drift.png" aria-label="Open full figure: S11 packet tolerance gyro drift"><img src="../media/wbr/plots/s11-packet-tolerance-gyro-drift.png" alt="S11 packet tolerance gyro drift" loading="lazy" decoding="async"></a>
+<figcaption><strong>S11 packet tolerance gyro drift</strong><a href="../media/wbr/plots/s11-packet-tolerance-gyro-drift.png">Open full figure<span class="visually-hidden">: S11 packet tolerance gyro drift</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s11-packet-tolerance-linear-margin.png] -->
+<a href="../media/wbr/plots/s11-packet-tolerance-linear-margin.png" aria-label="Open full figure: S11 packet tolerance linear margin"><img src="../media/wbr/plots/s11-packet-tolerance-linear-margin.png" alt="S11 packet tolerance linear margin" loading="lazy" decoding="async"></a>
+<figcaption><strong>S11 packet tolerance linear margin</strong><a href="../media/wbr/plots/s11-packet-tolerance-linear-margin.png">Open full figure<span class="visually-hidden">: S11 packet tolerance linear margin</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s11-packet-tolerance-paired-missions.png] -->
+<a href="../media/wbr/plots/s11-packet-tolerance-paired-missions.png" aria-label="Open full figure: S11 packet tolerance paired missions"><img src="../media/wbr/plots/s11-packet-tolerance-paired-missions.png" alt="S11 packet tolerance paired missions" loading="lazy" decoding="async"></a>
+<figcaption><strong>S11 packet tolerance paired missions</strong><a href="../media/wbr/plots/s11-packet-tolerance-paired-missions.png">Open full figure<span class="visually-hidden">: S11 packet tolerance paired missions</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s12-comms-in-loop-can-closed-loop.png] -->
+<a href="../media/wbr/plots/s12-comms-in-loop-can-closed-loop.png" aria-label="Open full figure: S12 comms in loop can closed loop"><img src="../media/wbr/plots/s12-comms-in-loop-can-closed-loop.png" alt="S12 comms in loop can closed loop" loading="lazy" decoding="async"></a>
+<figcaption><strong>S12 comms in loop can closed loop</strong><a href="../media/wbr/plots/s12-comms-in-loop-can-closed-loop.png">Open full figure<span class="visually-hidden">: S12 comms in loop can closed loop</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s12-comms-in-loop-can-timing.png] -->
+<a href="../media/wbr/plots/s12-comms-in-loop-can-timing.png" aria-label="Open full figure: S12 comms in loop can timing"><img src="../media/wbr/plots/s12-comms-in-loop-can-timing.png" alt="S12 comms in loop can timing" loading="lazy" decoding="async"></a>
+<figcaption><strong>S12 comms in loop can timing</strong><a href="../media/wbr/plots/s12-comms-in-loop-can-timing.png">Open full figure<span class="visually-hidden">: S12 comms in loop can timing</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s12-comms-in-loop-radio-stop.png] -->
+<a href="../media/wbr/plots/s12-comms-in-loop-radio-stop.png" aria-label="Open full figure: S12 comms in loop radio stop"><img src="../media/wbr/plots/s12-comms-in-loop-radio-stop.png" alt="S12 comms in loop radio stop" loading="lazy" decoding="async"></a>
+<figcaption><strong>S12 comms in loop radio stop</strong><a href="../media/wbr/plots/s12-comms-in-loop-radio-stop.png">Open full figure<span class="visually-hidden">: S12 comms in loop radio stop</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s12-comms-in-loop-watchdogs.png] -->
+<a href="../media/wbr/plots/s12-comms-in-loop-watchdogs.png" aria-label="Open full figure: S12 comms in loop watchdogs"><img src="../media/wbr/plots/s12-comms-in-loop-watchdogs.png" alt="S12 comms in loop watchdogs" loading="lazy" decoding="async"></a>
+<figcaption><strong>S12 comms in loop watchdogs</strong><a href="../media/wbr/plots/s12-comms-in-loop-watchdogs.png">Open full figure<span class="visually-hidden">: S12 comms in loop watchdogs</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s13-power-safety-motor-power.png] -->
+<a href="../media/wbr/plots/s13-power-safety-motor-power.png" aria-label="Open full figure: S13 power safety motor power"><img src="../media/wbr/plots/s13-power-safety-motor-power.png" alt="S13 power safety motor power" loading="lazy" decoding="async"></a>
+<figcaption><strong>S13 power safety motor power</strong><a href="../media/wbr/plots/s13-power-safety-motor-power.png">Open full figure<span class="visually-hidden">: S13 power safety motor power</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s13-power-safety-regen-isolation.png] -->
+<a href="../media/wbr/plots/s13-power-safety-regen-isolation.png" aria-label="Open full figure: S13 power safety regen isolation"><img src="../media/wbr/plots/s13-power-safety-regen-isolation.png" alt="S13 power safety regen isolation" loading="lazy" decoding="async"></a>
+<figcaption><strong>S13 power safety regen isolation</strong><a href="../media/wbr/plots/s13-power-safety-regen-isolation.png">Open full figure<span class="visually-hidden">: S13 power safety regen isolation</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s13-power-safety-sag.png] -->
+<a href="../media/wbr/plots/s13-power-safety-sag.png" aria-label="Open full figure: S13 power safety sag"><img src="../media/wbr/plots/s13-power-safety-sag.png" alt="S13 power safety sag" loading="lazy" decoding="async"></a>
+<figcaption><strong>S13 power safety sag</strong><a href="../media/wbr/plots/s13-power-safety-sag.png">Open full figure<span class="visually-hidden">: S13 power safety sag</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s14-sensitivity-radio-radio-policies.png] -->
+<a href="../media/wbr/plots/s14-sensitivity-radio-radio-policies.png" aria-label="Open full figure: S14 sensitivity radio radio policies"><img src="../media/wbr/plots/s14-sensitivity-radio-radio-policies.png" alt="S14 sensitivity radio radio policies" loading="lazy" decoding="async"></a>
+<figcaption><strong>S14 sensitivity radio radio policies</strong><a href="../media/wbr/plots/s14-sensitivity-radio-radio-policies.png">Open full figure<span class="visually-hidden">: S14 sensitivity radio radio policies</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s14-sensitivity-radio-radio-trace.png] -->
+<a href="../media/wbr/plots/s14-sensitivity-radio-radio-trace.png" aria-label="Open full figure: S14 sensitivity radio radio trace"><img src="../media/wbr/plots/s14-sensitivity-radio-radio-trace.png" alt="S14 sensitivity radio radio trace" loading="lazy" decoding="async"></a>
+<figcaption><strong>S14 sensitivity radio radio trace</strong><a href="../media/wbr/plots/s14-sensitivity-radio-radio-trace.png">Open full figure<span class="visually-hidden">: S14 sensitivity radio radio trace</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s14-sensitivity-radio-sensitivity-tornado.png] -->
+<a href="../media/wbr/plots/s14-sensitivity-radio-sensitivity-tornado.png" aria-label="Open full figure: S14 sensitivity radio sensitivity tornado"><img src="../media/wbr/plots/s14-sensitivity-radio-sensitivity-tornado.png" alt="S14 sensitivity radio sensitivity tornado" loading="lazy" decoding="async"></a>
+<figcaption><strong>S14 sensitivity radio sensitivity tornado</strong><a href="../media/wbr/plots/s14-sensitivity-radio-sensitivity-tornado.png">Open full figure<span class="visually-hidden">: S14 sensitivity radio sensitivity tornado</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s5-firmware-predictor-gain-window.png] -->
+<a href="../media/wbr/plots/s5-firmware-predictor-gain-window.png" aria-label="Open full figure: S5 firmware predictor gain window"><img src="../media/wbr/plots/s5-firmware-predictor-gain-window.png" alt="S5 firmware predictor gain window" loading="lazy" decoding="async"></a>
+<figcaption><strong>S5 firmware predictor gain window</strong><a href="../media/wbr/plots/s5-firmware-predictor-gain-window.png">Open full figure<span class="visually-hidden">: S5 firmware predictor gain window</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s5-firmware-predictor-speed-step.png] -->
+<a href="../media/wbr/plots/s5-firmware-predictor-speed-step.png" aria-label="Open full figure: S5 firmware predictor speed step"><img src="../media/wbr/plots/s5-firmware-predictor-speed-step.png" alt="S5 firmware predictor speed step" loading="lazy" decoding="async"></a>
+<figcaption><strong>S5 firmware predictor speed step</strong><a href="../media/wbr/plots/s5-firmware-predictor-speed-step.png">Open full figure<span class="visually-hidden">: S5 firmware predictor speed step</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s6-estimator-in-loop-bias-and-drift.png] -->
+<a href="../media/wbr/plots/s6-estimator-in-loop-bias-and-drift.png" aria-label="Open full figure: S6 estimator in loop bias and drift"><img src="../media/wbr/plots/s6-estimator-in-loop-bias-and-drift.png" alt="S6 estimator in loop bias and drift" loading="lazy" decoding="async"></a>
+<figcaption><strong>S6 estimator in loop bias and drift</strong><a href="../media/wbr/plots/s6-estimator-in-loop-bias-and-drift.png">Open full figure<span class="visually-hidden">: S6 estimator in loop bias and drift</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s7-wheel-loss-comp-shared-missions.png] -->
+<a href="../media/wbr/plots/s7-wheel-loss-comp-shared-missions.png" aria-label="Open full figure: S7 wheel loss comp shared missions"><img src="../media/wbr/plots/s7-wheel-loss-comp-shared-missions.png" alt="S7 wheel loss comp shared missions" loading="lazy" decoding="async"></a>
+<figcaption><strong>S7 wheel loss comp shared missions</strong><a href="../media/wbr/plots/s7-wheel-loss-comp-shared-missions.png">Open full figure<span class="visually-hidden">: S7 wheel loss comp shared missions</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s8-rest-and-rolling-rolling-model.png] -->
+<a href="../media/wbr/plots/s8-rest-and-rolling-rolling-model.png" aria-label="Open full figure: S8 rest and rolling rolling model"><img src="../media/wbr/plots/s8-rest-and-rolling-rolling-model.png" alt="S8 rest and rolling rolling model" loading="lazy" decoding="async"></a>
+<figcaption><strong>S8 rest and rolling rolling model</strong><a href="../media/wbr/plots/s8-rest-and-rolling-rolling-model.png">Open full figure<span class="visually-hidden">: S8 rest and rolling rolling model</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s8-rest-and-rolling-stop-reanchor.png] -->
+<a href="../media/wbr/plots/s8-rest-and-rolling-stop-reanchor.png" aria-label="Open full figure: S8 rest and rolling stop reanchor"><img src="../media/wbr/plots/s8-rest-and-rolling-stop-reanchor.png" alt="S8 rest and rolling stop reanchor" loading="lazy" decoding="async"></a>
+<figcaption><strong>S8 rest and rolling stop reanchor</strong><a href="../media/wbr/plots/s8-rest-and-rolling-stop-reanchor.png">Open full figure<span class="visually-hidden">: S8 rest and rolling stop reanchor</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s9-balance-point-brake-handoff.png] -->
+<a href="../media/wbr/plots/s9-balance-point-brake-handoff.png" aria-label="Open full figure: S9 balance point brake handoff"><img src="../media/wbr/plots/s9-balance-point-brake-handoff.png" alt="S9 balance point brake handoff" loading="lazy" decoding="async"></a>
+<figcaption><strong>S9 balance point brake handoff</strong><a href="../media/wbr/plots/s9-balance-point-brake-handoff.png">Open full figure<span class="visually-hidden">: S9 balance point brake handoff</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/media/figures/evidence/s9-balance-point-paired-braking.png] -->
+<a href="../media/wbr/plots/s9-balance-point-paired-braking.png" aria-label="Open full figure: S9 balance point paired braking"><img src="../media/wbr/plots/s9-balance-point-paired-braking.png" alt="S9 balance point paired braking" loading="lazy" decoding="async"></a>
+<figcaption><strong>S9 balance point paired braking</strong><a href="../media/wbr/plots/s9-balance-point-paired-braking.png">Open full figure<span class="visually-hidden">: S9 balance point paired braking</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/actuator_chirp.svg] -->
+<a href="../media/wbr/plots/actuator-chirp.svg" aria-label="Open full figure: Actuator chirp"><img src="../media/wbr/plots/actuator-chirp.svg" alt="Actuator chirp" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator chirp</strong><a href="../media/wbr/plots/actuator-chirp.svg">Open full figure<span class="visually-hidden">: Actuator chirp</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/actuator_envelope.svg] -->
+<a href="../media/wbr/plots/actuator-envelope.svg" aria-label="Open full figure: Actuator envelope"><img src="../media/wbr/plots/actuator-envelope.svg" alt="Actuator envelope" loading="lazy" decoding="async"></a>
+<figcaption><strong>Actuator envelope</strong><a href="../media/wbr/plots/actuator-envelope.svg">Open full figure<span class="visually-hidden">: Actuator envelope</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/adc_settling.svg] -->
+<a href="../media/wbr/plots/adc-settling.svg" aria-label="Open full figure: Adc settling"><img src="../media/wbr/plots/adc-settling.svg" alt="Adc settling" loading="lazy" decoding="async"></a>
+<figcaption><strong>Adc settling</strong><a href="../media/wbr/plots/adc-settling.svg">Open full figure<span class="visually-hidden">: Adc settling</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/aux_buck_load_step.svg] -->
+<a href="../media/wbr/plots/aux-buck-load-step.svg" aria-label="Open full figure: Aux buck load step"><img src="../media/wbr/plots/aux-buck-load-step.svg" alt="Aux buck load step" loading="lazy" decoding="async"></a>
+<figcaption><strong>Aux buck load step</strong><a href="../media/wbr/plots/aux-buck-load-step.svg">Open full figure<span class="visually-hidden">: Aux buck load step</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/can-topology.svg] -->
+<a href="../media/wbr/plots/can-topology.svg" aria-label="Open full figure: Can topology"><img src="../media/wbr/plots/can-topology.svg" alt="Can topology" loading="lazy" decoding="async"></a>
+<figcaption><strong>Can topology</strong><a href="../media/wbr/plots/can-topology.svg">Open full figure<span class="visually-hidden">: Can topology</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/contact-sensitivity.png] -->
+<a href="../media/wbr/plots/contact-sensitivity.png" aria-label="Open full figure: Contact sensitivity"><img src="../media/wbr/plots/contact-sensitivity.png" alt="Contact sensitivity" loading="lazy" decoding="async"></a>
+<figcaption><strong>Contact sensitivity</strong><a href="../media/wbr/plots/contact-sensitivity.png">Open full figure<span class="visually-hidden">: Contact sensitivity</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/current_error_budget.svg] -->
+<a href="../media/wbr/plots/current-error-budget.svg" aria-label="Open full figure: Current error budget"><img src="../media/wbr/plots/current-error-budget.svg" alt="Current error budget" loading="lazy" decoding="async"></a>
+<figcaption><strong>Current error budget</strong><a href="../media/wbr/plots/current-error-budget.svg">Open full figure<span class="visually-hidden">: Current error budget</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/decimation_filter.svg] -->
+<a href="../media/wbr/plots/decimation-filter.svg" aria-label="Open full figure: Decimation filter"><img src="../media/wbr/plots/decimation-filter.svg" alt="Decimation filter" loading="lazy" decoding="async"></a>
+<figcaption><strong>Decimation filter</strong><a href="../media/wbr/plots/decimation-filter.svg">Open full figure<span class="visually-hidden">: Decimation filter</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/figure-8-pose-comparison.png] -->
+<a href="../media/wbr/plots/figure-8-pose-comparison.png" aria-label="Open full figure: Figure 8 pose comparison"><img src="../media/wbr/plots/figure-8-pose-comparison.png" alt="Figure 8 pose comparison" loading="lazy" decoding="async"></a>
+<figcaption><strong>Figure 8 pose comparison</strong><a href="../media/wbr/plots/figure-8-pose-comparison.png">Open full figure<span class="visually-hidden">: Figure 8 pose comparison</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/fil_drift_rest.svg] -->
+<a href="../media/wbr/plots/fil-drift-rest.svg" aria-label="Open full figure: Fil drift rest"><img src="../media/wbr/plots/fil-drift-rest.svg" alt="Fil drift rest" loading="lazy" decoding="async"></a>
+<figcaption><strong>Fil drift rest</strong><a href="../media/wbr/plots/fil-drift-rest.svg">Open full figure<span class="visually-hidden">: Fil drift rest</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/fil_motor_headroom.svg] -->
+<a href="../media/wbr/plots/fil-motor-headroom.svg" aria-label="Open full figure: Fil motor headroom"><img src="../media/wbr/plots/fil-motor-headroom.svg" alt="Fil motor headroom" loading="lazy" decoding="async"></a>
+<figcaption><strong>Fil motor headroom</strong><a href="../media/wbr/plots/fil-motor-headroom.svg">Open full figure<span class="visually-hidden">: Fil motor headroom</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/fil_paired_pitch.svg] -->
+<a href="../media/wbr/plots/fil-paired-pitch.svg" aria-label="Open full figure: Fil paired pitch"><img src="../media/wbr/plots/fil-paired-pitch.svg" alt="Fil paired pitch" loading="lazy" decoding="async"></a>
+<figcaption><strong>Fil paired pitch</strong><a href="../media/wbr/plots/fil-paired-pitch.svg">Open full figure<span class="visually-hidden">: Fil paired pitch</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/fil_worst_radio_drift.svg] -->
+<a href="../media/wbr/plots/fil-worst-radio-drift.svg" aria-label="Open full figure: Fil worst radio drift"><img src="../media/wbr/plots/fil-worst-radio-drift.svg" alt="Fil worst radio drift" loading="lazy" decoding="async"></a>
+<figcaption><strong>Fil worst radio drift</strong><a href="../media/wbr/plots/fil-worst-radio-drift.svg">Open full figure<span class="visually-hidden">: Fil worst radio drift</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/fil_worst_radio_pitch.svg] -->
+<a href="../media/wbr/plots/fil-worst-radio-pitch.svg" aria-label="Open full figure: Fil worst radio pitch"><img src="../media/wbr/plots/fil-worst-radio-pitch.svg" alt="Fil worst radio pitch" loading="lazy" decoding="async"></a>
+<figcaption><strong>Fil worst radio pitch</strong><a href="../media/wbr/plots/fil-worst-radio-pitch.svg">Open full figure<span class="visually-hidden">: Fil worst radio pitch</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/fil_worst_radio_trim.svg] -->
+<a href="../media/wbr/plots/fil-worst-radio-trim.svg" aria-label="Open full figure: Fil worst radio trim"><img src="../media/wbr/plots/fil-worst-radio-trim.svg" alt="Fil worst radio trim" loading="lazy" decoding="async"></a>
+<figcaption><strong>Fil worst radio trim</strong><a href="../media/wbr/plots/fil-worst-radio-trim.svg">Open full figure<span class="visually-hidden">: Fil worst radio trim</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/fivebar-branch-check.svg] -->
+<a href="../media/wbr/plots/fivebar-branch-check.svg" aria-label="Open full figure: Fivebar branch check"><img src="../media/wbr/plots/fivebar-branch-check.svg" alt="Fivebar branch check" loading="lazy" decoding="async"></a>
+<figcaption><strong>Fivebar branch check</strong><a href="../media/wbr/plots/fivebar-branch-check.svg">Open full figure<span class="visually-hidden">: Fivebar branch check</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/imu_allan_accel.svg] -->
+<a href="../media/wbr/plots/imu-allan-accel.svg" aria-label="Open full figure: Imu allan accel"><img src="../media/wbr/plots/imu-allan-accel.svg" alt="Imu allan accel" loading="lazy" decoding="async"></a>
+<figcaption><strong>Imu allan accel</strong><a href="../media/wbr/plots/imu-allan-accel.svg">Open full figure<span class="visually-hidden">: Imu allan accel</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/imu_allan_gyro.svg] -->
+<a href="../media/wbr/plots/imu-allan-gyro.svg" aria-label="Open full figure: Imu allan gyro"><img src="../media/wbr/plots/imu-allan-gyro.svg" alt="Imu allan gyro" loading="lazy" decoding="async"></a>
+<figcaption><strong>Imu allan gyro</strong><a href="../media/wbr/plots/imu-allan-gyro.svg">Open full figure<span class="visually-hidden">: Imu allan gyro</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/lateral-push-root-cause.png] -->
+<a href="../media/wbr/plots/lateral-push-root-cause.png" aria-label="Open full figure: Lateral push root cause"><img src="../media/wbr/plots/lateral-push-root-cause.png" alt="Lateral push root cause" loading="lazy" decoding="async"></a>
+<figcaption><strong>Lateral push root cause</strong><a href="../media/wbr/plots/lateral-push-root-cause.png">Open full figure<span class="visually-hidden">: Lateral push root cause</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/link-budget-chain.svg] -->
+<a href="../media/wbr/plots/link-budget-chain.svg" aria-label="Open full figure: Link budget chain"><img src="../media/wbr/plots/link-budget-chain.svg" alt="Link budget chain" loading="lazy" decoding="async"></a>
+<figcaption><strong>Link budget chain</strong><a href="../media/wbr/plots/link-budget-chain.svg">Open full figure<span class="visually-hidden">: Link budget chain</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/log-overlay.png] -->
+<a href="../media/wbr/plots/log-overlay.png" aria-label="Open full figure: Log overlay"><img src="../media/wbr/plots/log-overlay.png" alt="Log overlay" loading="lazy" decoding="async"></a>
+<figcaption><strong>Log overlay</strong><a href="../media/wbr/plots/log-overlay.png">Open full figure<span class="visually-hidden">: Log overlay</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/measurement-validation-loop.svg] -->
+<a href="../media/wbr/plots/measurement-validation-loop.svg" aria-label="Open full figure: Measurement validation loop"><img src="../media/wbr/plots/measurement-validation-loop.svg" alt="Measurement validation loop" loading="lazy" decoding="async"></a>
+<figcaption><strong>Measurement validation loop</strong><a href="../media/wbr/plots/measurement-validation-loop.svg">Open full figure<span class="visually-hidden">: Measurement validation loop</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/monte-carlo-published-firmware.png] -->
+<a href="../media/wbr/plots/monte-carlo-published-firmware.png" aria-label="Open full figure: Monte carlo published firmware"><img src="../media/wbr/plots/monte-carlo-published-firmware.png" alt="Monte carlo published firmware" loading="lazy" decoding="async"></a>
+<figcaption><strong>Monte carlo published firmware</strong><a href="../media/wbr/plots/monte-carlo-published-firmware.png">Open full figure<span class="visually-hidden">: Monte carlo published firmware</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/push-definitions.svg] -->
+<a href="../media/wbr/plots/push-definitions.svg" aria-label="Open full figure: Push definitions"><img src="../media/wbr/plots/push-definitions.svg" alt="Push definitions" loading="lazy" decoding="async"></a>
+<figcaption><strong>Push definitions</strong><a href="../media/wbr/plots/push-definitions.svg">Open full figure<span class="visually-hidden">: Push definitions</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/push3-comparison.png] -->
+<a href="../media/wbr/plots/push3-comparison.png" aria-label="Open full figure: Push3 comparison"><img src="../media/wbr/plots/push3-comparison.png" alt="Push3 comparison" loading="lazy" decoding="async"></a>
+<figcaption><strong>Push3 comparison</strong><a href="../media/wbr/plots/push3-comparison.png">Open full figure<span class="visually-hidden">: Push3 comparison</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/push3b-pareto.png] -->
+<a href="../media/wbr/plots/push3b-pareto.png" aria-label="Open full figure: Push3b pareto"><img src="../media/wbr/plots/push3b-pareto.png" alt="Push3b pareto" loading="lazy" decoding="async"></a>
+<figcaption><strong>Push3b pareto</strong><a href="../media/wbr/plots/push3b-pareto.png">Open full figure<span class="visually-hidden">: Push3b pareto</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/reference_scenarios.svg] -->
+<a href="../media/wbr/plots/reference-scenarios.svg" aria-label="Open full figure: Reference scenarios"><img src="../media/wbr/plots/reference-scenarios.svg" alt="Reference scenarios" loading="lazy" decoding="async"></a>
+<figcaption><strong>Reference scenarios</strong><a href="../media/wbr/plots/reference-scenarios.svg">Open full figure<span class="visually-hidden">: Reference scenarios</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/step-envelope.svg] -->
+<a href="../media/wbr/plots/step-envelope.svg" aria-label="Open full figure: Step envelope"><img src="../media/wbr/plots/step-envelope.svg" alt="Step envelope" loading="lazy" decoding="async"></a>
+<figcaption><strong>Step envelope</strong><a href="../media/wbr/plots/step-envelope.svg">Open full figure<span class="visually-hidden">: Step envelope</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/timestep-convergence.svg] -->
+<a href="../media/wbr/plots/timestep-convergence.svg" aria-label="Open full figure: Timestep convergence"><img src="../media/wbr/plots/timestep-convergence.svg" alt="Timestep convergence" loading="lazy" decoding="async"></a>
+<figcaption><strong>Timestep convergence</strong><a href="../media/wbr/plots/timestep-convergence.svg">Open full figure<span class="visually-hidden">: Timestep convergence</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: wheel-biped-sim/docs/studies/figures/traction-current-design.svg] -->
+<a href="../media/wbr/plots/traction-current-design.svg" aria-label="Open full figure: Traction current design"><img src="../media/wbr/plots/traction-current-design.svg" alt="Traction current design" loading="lazy" decoding="async"></a>
+<figcaption><strong>Traction current design</strong><a href="../media/wbr/plots/traction-current-design.svg">Open full figure<span class="visually-hidden">: Traction current design</span></a></figcaption>
+</figure></div></details>
+</section>
+<section class="shell section" id="gallery"><h2>Gallery</h2>
+<p class="section-intro">Simulation replays, not footage of physical robots.</p>
+<div class="media-grid clip-grid"><figure class="tile clip" data-clip="cad-obstacle">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-obstacle.webp" data-src="../media/wbr/clips/cad-obstacle.mp4" controls aria-labelledby="clip-cad-obstacle"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-obstacle">Obstacle clearance</strong>
+<p>The CAD robot clears a raised obstacle in MuJoCo.</p><a href="../media/wbr/clips/cad-obstacle.mp4">Open MP4<span class="visually-hidden">: Obstacle clearance</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="m14-simscape-replay">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/m14-simscape-replay.webp" data-src="../media/wbr/clips/m14-simscape-replay.mp4" controls aria-labelledby="clip-m14-simscape-replay"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-m14-simscape-replay">Nominal Simscape mission</strong>
+<p>Archived full-mission replay from the Simscape Multibody study.</p><a href="../media/wbr/clips/m14-simscape-replay.mp4">Open MP4<span class="visually-hidden">: Nominal Simscape mission</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="ppo-vs-lqr">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/ppo-vs-lqr.webp" data-src="../media/wbr/clips/ppo-vs-lqr.mp4" controls aria-labelledby="clip-ppo-vs-lqr"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-ppo-vs-lqr">PPO versus LQR</strong>
+<p>Side-by-side simulated recovery from a large pitch tilt.</p><a href="../media/wbr/clips/ppo-vs-lqr.mp4">Open MP4<span class="visually-hidden">: PPO versus LQR</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="figure-8-path-tracking">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/figure-8-path-tracking.webp" data-src="../media/wbr/clips/figure-8-path-tracking.mp4" controls aria-labelledby="clip-figure-8-path-tracking"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-figure-8-path-tracking">Figure-eight path tracking</strong>
+<p>The biped follows a figure-eight with portable C firmware in the loop.</p><a href="../media/wbr/clips/figure-8-path-tracking.mp4">Open MP4<span class="visually-hidden">: Figure-eight path tracking</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="lateral-push-low-friction">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/lateral-push-low-friction.webp" data-src="../media/wbr/clips/lateral-push-low-friction.mp4" controls aria-labelledby="clip-lateral-push-low-friction"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-lateral-push-low-friction">Side push on low friction</strong>
+<p>Earlier and current firmware side by side during a lateral push.</p><a href="../media/wbr/clips/lateral-push-low-friction.mp4">Open MP4<span class="visually-hidden">: Side push on low friction</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-obstacle-2ms-falls">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-obstacle-2ms-falls.webp" data-src="../media/wbr/clips/cad-obstacle-2ms-falls.mp4" controls aria-labelledby="clip-cad-obstacle-2ms-falls"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-obstacle-2ms-falls">The delayed obstacle run fails</strong>
+<p>The first obstacle controller loses balance with extra delay.</p><a href="../media/wbr/clips/cad-obstacle-2ms-falls.mp4">Open MP4<span class="visually-hidden">: The delayed obstacle run fails</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-model-turntable">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-model-turntable.webp" data-src="../media/wbr/clips/cad-model-turntable.mp4" controls aria-labelledby="clip-cad-model-turntable"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-model-turntable">CAD robot turntable</strong>
+<p>A rotating view of the articulated CAD robot in MuJoCo.</p><a href="../media/wbr/clips/cad-model-turntable.mp4">Open MP4<span class="visually-hidden">: CAD robot turntable</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-stand">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-stand.webp" data-src="../media/wbr/clips/cad-stand.mp4" controls aria-labelledby="clip-cad-stand"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-stand">Stand and reject a push</strong>
+<p>The CAD biped balances after a simulated push.</p><a href="../media/wbr/clips/cad-stand.mp4">Open MP4<span class="visually-hidden">: Stand and reject a push</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-drive">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-drive.webp" data-src="../media/wbr/clips/cad-drive.mp4" controls aria-labelledby="clip-cad-drive"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-drive">Drive</strong>
+<p>The CAD biped rolls forward while balancing.</p><a href="../media/wbr/clips/cad-drive.mp4">Open MP4<span class="visually-hidden">: Drive</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-turn">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-turn.webp" data-src="../media/wbr/clips/cad-turn.mp4" controls aria-labelledby="clip-cad-turn"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-turn">Turn</strong>
+<p>The CAD biped pivots on its wheels.</p><a href="../media/wbr/clips/cad-turn.mp4">Open MP4<span class="visually-hidden">: Turn</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-leg-height">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-leg-height.webp" data-src="../media/wbr/clips/cad-leg-height.mp4" controls aria-labelledby="clip-cad-leg-height"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-leg-height">Change leg height</strong>
+<p>The closed-chain legs change the height of the robot body.</p><a href="../media/wbr/clips/cad-leg-height.mp4">Open MP4<span class="visually-hidden">: Change leg height</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-jump">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-jump.webp" data-src="../media/wbr/clips/cad-jump.mp4" controls aria-labelledby="clip-cad-jump"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-jump">Jump</strong>
+<p>The biped extends its legs and lands back on its wheels.</p><a href="../media/wbr/clips/cad-jump.mp4">Open MP4<span class="visually-hidden">: Jump</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-obstacle-2ms-lower-damping">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-obstacle-2ms-lower-damping.webp" data-src="../media/wbr/clips/cad-obstacle-2ms-lower-damping.mp4" controls aria-labelledby="clip-cad-obstacle-2ms-lower-damping"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-obstacle-2ms-lower-damping">Obstacle delay and damping</strong>
+<p>The obstacle scenario with added delay and lower damping.</p><a href="../media/wbr/clips/cad-obstacle-2ms-lower-damping.mp4">Open MP4<span class="visually-hidden">: Obstacle delay and damping</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="mass-8-5kg-one-sided-ramp">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/mass-8-5kg-one-sided-ramp.webp" data-src="../media/wbr/clips/mass-8-5kg-one-sided-ramp.mp4" controls aria-labelledby="clip-mass-8-5kg-one-sided-ramp"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-mass-8-5kg-one-sided-ramp">Mass variant on a one-sided ramp</strong>
+<p>One wheel climbs a ramp while the other stays on the lower surface.</p><a href="../media/wbr/clips/mass-8-5kg-one-sided-ramp.mp4">Open MP4<span class="visually-hidden">: Mass variant on a one-sided ramp</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="mass-8-5kg-drop">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/mass-8-5kg-drop.webp" data-src="../media/wbr/clips/mass-8-5kg-drop.mp4" controls aria-labelledby="clip-mass-8-5kg-drop"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-mass-8-5kg-drop">Mass variant drop</strong>
+<p>The loaded model falls from a ledge and lands on its wheels.</p><a href="../media/wbr/clips/mass-8-5kg-drop.mp4">Open MP4<span class="visually-hidden">: Mass variant drop</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="mass-8-5kg-obstacle">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/mass-8-5kg-obstacle.webp" data-src="../media/wbr/clips/mass-8-5kg-obstacle.mp4" controls aria-labelledby="clip-mass-8-5kg-obstacle"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-mass-8-5kg-obstacle">Mass variant obstacle run</strong>
+<p>The heavier assumed model approaches a raised obstacle.</p><a href="../media/wbr/clips/mass-8-5kg-obstacle.mp4">Open MP4<span class="visually-hidden">: Mass variant obstacle run</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="design-jump">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-jump.webp" data-src="../media/wbr/clips/design-jump.mp4" controls aria-labelledby="clip-design-jump"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-jump">Simplified-model jump</strong>
+<p>Jump replay using the design model rather than the CAD render.</p><a href="../media/wbr/clips/design-jump.mp4">Open MP4<span class="visually-hidden">: Simplified-model jump</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="design-obstacle-6ms-before-after">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-obstacle-6ms-before-after.webp" data-src="../media/wbr/clips/design-obstacle-6ms-before-after.mp4" controls aria-labelledby="clip-design-obstacle-6ms-before-after"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-obstacle-6ms-before-after">Delayed obstacle: before and after</strong>
+<p>Side-by-side design-model replay of a delayed obstacle run.</p><a href="../media/wbr/clips/design-obstacle-6ms-before-after.mp4">Open MP4<span class="visually-hidden">: Delayed obstacle: before and after</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="design-obstacle-6ms-vs-8ms">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-obstacle-6ms-vs-8ms.webp" data-src="../media/wbr/clips/design-obstacle-6ms-vs-8ms.mp4" controls aria-labelledby="clip-design-obstacle-6ms-vs-8ms"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-obstacle-6ms-vs-8ms">Obstacle delay comparison</strong>
+<p>Two added-delay cases shown side by side.</p><a href="../media/wbr/clips/design-obstacle-6ms-vs-8ms.mp4">Open MP4<span class="visually-hidden">: Obstacle delay comparison</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="design-obstacle-rule-before-after">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-obstacle-rule-before-after.webp" data-src="../media/wbr/clips/design-obstacle-rule-before-after.mp4" controls aria-labelledby="clip-design-obstacle-rule-before-after"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-obstacle-rule-before-after">Obstacle rule comparison</strong>
+<p>Before-and-after replays for a change to the obstacle rule.</p><a href="../media/wbr/clips/design-obstacle-rule-before-after.mp4">Open MP4<span class="visually-hidden">: Obstacle rule comparison</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="firmware-in-loop-step-and-push">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/firmware-in-loop-step-and-push.webp" data-src="../media/wbr/clips/firmware-in-loop-step-and-push.mp4" controls aria-labelledby="clip-firmware-in-loop-step-and-push"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-firmware-in-loop-step-and-push">Firmware-in-the-loop step and push</strong>
+<p>The simulated robot responds to a command step and a disturbance.</p><a href="../media/wbr/clips/firmware-in-loop-step-and-push.mp4">Open MP4<span class="visually-hidden">: Firmware-in-the-loop step and push</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="s11-s12-comms">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/s11-s12-comms.webp" data-src="../media/wbr/clips/s11-s12-comms.mp4" controls aria-labelledby="clip-s11-s12-comms"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-s11-s12-comms">Communications and timing</strong>
+<p>Archived visual comparison from the packet and communications studies.</p><a href="../media/wbr/clips/s11-s12-comms.mp4">Open MP4<span class="visually-hidden">: Communications and timing</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="scenario-one-sided-ramp">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-one-sided-ramp.webp" data-src="../media/wbr/clips/scenario-one-sided-ramp.mp4" controls aria-labelledby="clip-scenario-one-sided-ramp"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-one-sided-ramp">One-sided ramp</strong>
+<p>The robot traverses a ramp under only one wheel.</p><a href="../media/wbr/clips/scenario-one-sided-ramp.mp4">Open MP4<span class="visually-hidden">: One-sided ramp</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="scenario-opposite-wheel-heights">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-opposite-wheel-heights.webp" data-src="../media/wbr/clips/scenario-opposite-wheel-heights.mp4" controls aria-labelledby="clip-scenario-opposite-wheel-heights"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-opposite-wheel-heights">Unequal wheel heights</strong>
+<p>The wheels move through different terrain heights.</p><a href="../media/wbr/clips/scenario-opposite-wheel-heights.mp4">Open MP4<span class="visually-hidden">: Unequal wheel heights</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="scenario-ramp-and-drop">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-ramp-and-drop.webp" data-src="../media/wbr/clips/scenario-ramp-and-drop.mp4" controls aria-labelledby="clip-scenario-ramp-and-drop"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-ramp-and-drop">Ramp and drop</strong>
+<p>The biped climbs a slope and then drops off the far edge.</p><a href="../media/wbr/clips/scenario-ramp-and-drop.mp4">Open MP4<span class="visually-hidden">: Ramp and drop</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="scenario-yaw-sine">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-yaw-sine.webp" data-src="../media/wbr/clips/scenario-yaw-sine.mp4" controls aria-labelledby="clip-scenario-yaw-sine"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-yaw-sine">Sine yaw command</strong>
+<p>The biped alternates turning direction with a sinusoidal yaw command.</p><a href="../media/wbr/clips/scenario-yaw-sine.mp4">Open MP4<span class="visually-hidden">: Sine yaw command</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="outage-3d">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/outage-3d.webp" data-src="../media/wbr/clips/outage-3d.mp4" controls aria-labelledby="clip-outage-3d"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-outage-3d">Communications outage</strong>
+<p>Simulated packet loss, jitter and retries affect the age of pilot commands.</p><a href="../media/wbr/clips/outage-3d.mp4">Open MP4<span class="visually-hidden">: Communications outage</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="burst-run">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/burst-run.webp" data-src="../media/wbr/clips/burst-run.mp4" controls aria-labelledby="clip-burst-run"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-burst-run">Burst loss replay</strong>
+<p>One archived burst-loss run from the communications impairment study.</p><a href="../media/wbr/clips/burst-run.mp4">Open MP4<span class="visually-hidden">: Burst loss replay</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="nominal-vs-worst-3d">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/nominal-vs-worst-3d.webp" data-src="../media/wbr/clips/nominal-vs-worst-3d.mp4" controls aria-labelledby="clip-nominal-vs-worst-3d"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-nominal-vs-worst-3d">Domain randomization comparison</strong>
+<p>Nominal and worst archived simulation conditions for an unchanged controller.</p><a href="../media/wbr/clips/nominal-vs-worst-3d.mp4">Open MP4<span class="visually-hidden">: Domain randomization comparison</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="nominal-vs-worst">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/nominal-vs-worst.webp" data-src="../media/wbr/clips/nominal-vs-worst.mp4" controls aria-labelledby="clip-nominal-vs-worst"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-nominal-vs-worst">Perturbation-stage comparison</strong>
+<p>Alternate view of the nominal and worst perturbation runs.</p><a href="../media/wbr/clips/nominal-vs-worst.mp4">Open MP4<span class="visually-hidden">: Perturbation-stage comparison</span></a></figcaption>
+</figure></div>
+<details class="disclosure"><summary>Simulation stills</summary><div class="media-grid"><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/models/wbr_cad/wbr_cad_hero.png] -->
+<a href="../media/wbr/stills/wbr-cad-hero.png" aria-label="Open full image: Articulated CAD robot in MuJoCo"><img src="../media/wbr/stills/wbr-cad-hero.png" alt="Articulated CAD robot in MuJoCo" loading="lazy" decoding="async"></a>
+<figcaption><strong>Articulated CAD robot in MuJoCo</strong><a href="../media/wbr/stills/wbr-cad-hero.png">Open full image<span class="visually-hidden">: Articulated CAD robot in MuJoCo</span></a></figcaption>
+</figure><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/media/figures/simscape.png] -->
+<a href="../media/wbr/stills/simscape.png" aria-label="Open full image: Simscape Multibody view"><img src="../media/wbr/stills/simscape.png" alt="Simscape Multibody view" loading="lazy" decoding="async"></a>
+<figcaption><strong>Simscape Multibody view</strong><a href="../media/wbr/stills/simscape.png">Open full image<span class="visually-hidden">: Simscape Multibody view</span></a></figcaption>
+</figure><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/demo/hero_3d.png] -->
+<a href="../media/wbr/stills/hero-3d.png" aria-label="Open full image: Pilot command age and communications replay"><img src="../media/wbr/stills/hero-3d.png" alt="Pilot command age and communications replay" loading="lazy" decoding="async"></a>
+<figcaption><strong>Pilot command age and communications replay</strong><a href="../media/wbr/stills/hero-3d.png">Open full image<span class="visually-hidden">: Pilot command age and communications replay</span></a></figcaption>
+</figure><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/dr_ablation/demo/hero_3d.png] -->
+<a href="../media/wbr/stills/studies-physical-ai-dr-ablation-demo-hero-3d.png" aria-label="Open full image: Domain-randomization comparison still"><img src="../media/wbr/stills/studies-physical-ai-dr-ablation-demo-hero-3d.png" alt="Domain-randomization comparison still" loading="lazy" decoding="async"></a>
+<figcaption><strong>Domain-randomization comparison still</strong><a href="../media/wbr/stills/studies-physical-ai-dr-ablation-demo-hero-3d.png">Open full image<span class="visually-hidden">: Domain-randomization comparison still</span></a></figcaption>
+</figure></div></details></section>
+<section class="shell section" id="lessons"><h2>What failed / lessons</h2><div class="lessons"><div><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><h3>Nominal is not robust</h3><p>The first obstacle controller passed five of five trials with no added delay and failed all five trials at each tested delay setting. The separate Simscape mission used a delay-aware controller.</p></div><div><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><h3>Slip remains an open case</h3><p>The traction governor was a partial fix: two low-friction cases still fell. Grip-aware braking needs a floor hint or a prior slip observation.</p></div><div><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><h3>Different plants are not parity</h3><p>The simplified reference and CAD variants differ in plant and controller setup. Geometry, mass distribution, friction and other physical inputs are assumptions unless the study states otherwise.</p></div></div></section>
+<section class="shell section prose" id="code"><h2>Code</h2><p>The simulation builds on DM-jump and cross-checks against dmBots/wheel-legged. Only rendered media is included here, not the CAD meshes.</p>
+<a class="button" href="https://github.com/KaiserRichard/wheel-biped-sim">View public repository <span aria-hidden="true">↗</span></a> <a class="text-link" href="../electronics.html">Browse electronics</a></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
