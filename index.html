@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Robotics Portfolio | Robotics Portfolio</title>
 <meta name="description" content="Simulation-first robotics: a wheel biped, OpenArm, PX4 flight verification, and KiCad electronics.">
+
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
@@ -17,9 +18,13 @@
     <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
     <nav aria-label="Main navigation">
       <a href="index.html" aria-current="page">Projects</a>
-      <a href="progress.html">Progress</a>
+      <div class="nav-progress">
+        <a href="progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="progress/control.html">Control</a><a href="progress/ai.html">AI</a><a href="progress/electronics.html">Electronics</a><a href="progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
       <a href="notes/index.html">Notes</a>
-      <a href="electronics.html">Electronics</a>
       <a href="about.html">About</a>
     </nav>
     <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
@@ -58,26 +63,26 @@
 </section>
 <section class="shell section next-band">
 <div><p class="eyebrow">Design only</p><h2>Electronics</h2><p>Browse the KiCad layouts, archived renders, and schematic studies.</p></div>
-<a class="button" href="electronics.html">View electronics <span aria-hidden="true">→</span></a>
+<a class="button" href="progress/electronics.html">View electronics <span aria-hidden="true">→</span></a>
 </section>
-<section class="shell section latest-progress" aria-labelledby="latest-progress-title"><p class="eyebrow">Continuously updated</p><h2 id="latest-progress-title">Latest progress</h2><div class="progress-latest-grid"><article class="progress-latest-card">
-<a class="progress-latest-media" href="progress/wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly.html" aria-labelledby="progress-wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/cad-model-turntable.mp4" poster="media/wbr/clips/cad-model-turntable.webp" aria-labelledby="progress-wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly"><span>Wheel-biped CAD assembly turntable in simulation.</span></video></a>
-<div class="progress-card-copy"><p class="eyebrow">wbr <span aria-hidden="true">/</span> 2026-11-29</p><h3 id="progress-wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly"><a href="progress/wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly.html">Wheel-biped CAD model and MuJoCo assembly</a></h3></div>
-</article><article class="progress-latest-card">
-<a class="progress-latest-media" href="progress/wbr-2026-11-29-public-project-documentation-update.html" aria-labelledby="progress-wbr-2026-11-29-public-project-documentation-update"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/s11-s12-comms.mp4" poster="media/wbr/clips/s11-s12-comms.webp" aria-labelledby="progress-wbr-2026-11-29-public-project-documentation-update"><span>Simulated communication impairment replay.</span></video></a>
-<div class="progress-card-copy"><p class="eyebrow">wbr <span aria-hidden="true">/</span> 2026-11-29</p><h3 id="progress-wbr-2026-11-29-public-project-documentation-update"><a href="progress/wbr-2026-11-29-public-project-documentation-update.html">Public project documentation update</a></h3></div>
-</article><article class="progress-latest-card">
-<a class="progress-latest-media" href="progress/wbr-2026-11-29-pin-review-the-6s-power-boards-and-correct-the-can-connector-pinout.html" aria-labelledby="progress-wbr-2026-11-29-pin-review-the-6s-power-boards-and-correct-the-can-connector-pinout"><div class="progress-media progress-media-empty"><span>Text update</span></div></a>
-<div class="progress-card-copy"><p class="eyebrow">wbr <span aria-hidden="true">/</span> 2026-11-29</p><h3 id="progress-wbr-2026-11-29-pin-review-the-6s-power-boards-and-correct-the-can-connector-pinout"><a href="progress/wbr-2026-11-29-pin-review-the-6s-power-boards-and-correct-the-can-connector-pinout.html">Pin-review the 6S power boards and correct the CAN connector pinout</a></h3></div>
-</article><article class="progress-latest-card">
-<a class="progress-latest-media" href="progress/wbr-2026-11-29-mesh-free-domain-randomization-comparison.html" aria-labelledby="progress-wbr-2026-11-29-mesh-free-domain-randomization-comparison"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/nominal-vs-worst-3d.mp4" poster="media/wbr/clips/nominal-vs-worst-3d.webp" aria-labelledby="progress-wbr-2026-11-29-mesh-free-domain-randomization-comparison"><span>Wheel-biped robustness comparison in simulation.</span></video></a>
-<div class="progress-card-copy"><p class="eyebrow">wbr <span aria-hidden="true">/</span> 2026-11-29</p><h3 id="progress-wbr-2026-11-29-mesh-free-domain-randomization-comparison"><a href="progress/wbr-2026-11-29-mesh-free-domain-randomization-comparison.html">Mesh-free domain-randomization comparison</a></h3></div>
-</article><article class="progress-latest-card">
-<a class="progress-latest-media" href="progress/wbr-2026-11-29-grouped-control-diagrams-for-the-wheel-biped.html" aria-labelledby="progress-wbr-2026-11-29-grouped-control-diagrams-for-the-wheel-biped"><img class="progress-media" src="media/wbr/diagrams/wheel-biped-controller.png" alt="Wheel-biped controller diagram." loading="lazy" decoding="async"></a>
-<div class="progress-card-copy"><p class="eyebrow">wbr <span aria-hidden="true">/</span> 2026-11-29</p><h3 id="progress-wbr-2026-11-29-grouped-control-diagrams-for-the-wheel-biped"><a href="progress/wbr-2026-11-29-grouped-control-diagrams-for-the-wheel-biped.html">Grouped control diagrams for the wheel-biped</a></h3></div>
-</article><article class="progress-latest-card">
-<a class="progress-latest-media" href="progress/wbr-2026-11-29-communication-impairment-replay.html" aria-labelledby="progress-wbr-2026-11-29-communication-impairment-replay"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/s11-s12-comms.mp4" poster="media/wbr/clips/s11-s12-comms.webp" aria-labelledby="progress-wbr-2026-11-29-communication-impairment-replay"><span>Simulated communication impairment replay.</span></video></a>
-<div class="progress-card-copy"><p class="eyebrow">wbr <span aria-hidden="true">/</span> 2026-11-29</p><h3 id="progress-wbr-2026-11-29-communication-impairment-replay"><a href="progress/wbr-2026-11-29-communication-impairment-replay.html">Communication-impairment replay</a></h3></div>
+<section class="shell section latest-progress" id="latest-progress" aria-labelledby="latest-progress-title"><p class="eyebrow">Simulation &amp; design only</p><h2 id="latest-progress-title">Latest media</h2><div class="progress-latest-grid"><article class="progress-latest-card" data-entry="wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/cad-model-turntable.mp4" poster="media/wbr/clips/cad-model-turntable.webp" aria-labelledby="progress-wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly"><span>Wheel-biped CAD assembly turntable in simulation.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly"><a href="progress/wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly.html">Wheel-biped CAD model and MuJoCo assembly</a></h3></div>
+</article><article class="progress-latest-card" data-entry="wbr-2026-11-29-public-project-documentation-update">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/s11-s12-comms.mp4" poster="media/wbr/clips/s11-s12-comms.webp" aria-labelledby="progress-wbr-2026-11-29-public-project-documentation-update"><span>Simulated communication impairment replay.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-wbr-2026-11-29-public-project-documentation-update"><a href="progress/wbr-2026-11-29-public-project-documentation-update.html">Public project documentation update</a></h3></div>
+</article><article class="progress-latest-card" data-entry="wbr-2026-11-29-mesh-free-domain-randomization-comparison">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/nominal-vs-worst-3d.mp4" poster="media/wbr/clips/nominal-vs-worst-3d.webp" aria-labelledby="progress-wbr-2026-11-29-mesh-free-domain-randomization-comparison"><span>Wheel-biped robustness comparison in simulation.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-wbr-2026-11-29-mesh-free-domain-randomization-comparison"><a href="progress/wbr-2026-11-29-mesh-free-domain-randomization-comparison.html">Mesh-free domain-randomization comparison</a></h3></div>
+</article><article class="progress-latest-card" data-entry="px4-2026-11-29-simulink-and-simscape-plant-cross-check">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/px4/clips/simscape-quad.mp4" poster="media/px4/clips/simscape-quad.webp" aria-labelledby="progress-px4-2026-11-29-simulink-and-simscape-plant-cross-check"><span>Archived Simscape quadrotor replay.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">PX4 <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-px4-2026-11-29-simulink-and-simscape-plant-cross-check"><a href="progress/px4-2026-11-29-simulink-and-simscape-plant-cross-check.html">Simulink and Simscape plant cross-check</a></h3></div>
+</article><article class="progress-latest-card" data-entry="px4-2026-11-29-simulation-first-project-gallery-refresh">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/px4/clips/sih-ulog.mp4" poster="media/px4/clips/sih-ulog.webp" aria-labelledby="progress-px4-2026-11-29-simulation-first-project-gallery-refresh"><span>PX4 takeoff and hover from an archived simulation log.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">PX4 <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-px4-2026-11-29-simulation-first-project-gallery-refresh"><a href="progress/px4-2026-11-29-simulation-first-project-gallery-refresh.html">Simulation-first project gallery refresh</a></h3></div>
+</article><article class="progress-latest-card" data-entry="px4-2026-11-29-motor-and-esc-step-response-study">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/px4/clips/motor-step.mp4" poster="media/px4/clips/motor-step.webp" aria-labelledby="progress-px4-2026-11-29-motor-and-esc-step-response-study"><span>Modeled motor step response.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">PX4 <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-px4-2026-11-29-motor-and-esc-step-response-study"><a href="progress/px4-2026-11-29-motor-and-esc-step-response-study.html">Motor and ESC step-response study</a></h3></div>
 </article></div></section>
 </main>
 <footer class="site-footer shell">

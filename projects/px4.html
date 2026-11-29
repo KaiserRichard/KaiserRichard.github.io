@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PX4 flight verification | Robotics Portfolio</title>
 <meta name="description" content="An independent quadrotor plant and sampled ESC model complement archived PX4 software-in-the-loop replays and a Simulink/Simscape cross-check.">
+
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
@@ -17,9 +18,13 @@
     <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
     <nav aria-label="Main navigation">
       <a href="../index.html">Projects</a>
-      <a href="../progress.html">Progress</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
       <a href="../notes/index.html">Notes</a>
-      <a href="../electronics.html">Electronics</a>
       <a href="../about.html">About</a>
     </nav>
     <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
@@ -33,7 +38,6 @@
 <figure class="project-cover"><img src="../media/px4/clips/sih-ulog.webp" alt="MuJoCo replay of an archived PX4 ULog, not a Gazebo capture." loading="lazy" decoding="async" fetchpriority="high">
 <figcaption>Simulation / PX4 SIH takeoff and hover</figcaption></figure>
 </header>
-<nav class="shell section-nav" aria-label="On this page"><a href="#write-up">Write-up</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#lessons">Lessons</a><a href="#code">Code</a></nav>
 <section class="shell section" id="gallery"><h2>Gallery</h2>
 <p class="section-intro">Simulation replays, not footage of physical robots.</p>
 <div class="media-grid clip-grid"><figure class="tile clip" data-clip="sih-ulog">
@@ -76,6 +80,7 @@
 <a href="../media/px4/stills/units-px3-motor-esc-results-hero.png" aria-label="Open full image: Sampled ESC study replay still"><img src="../media/px4/stills/units-px3-motor-esc-results-hero.png" alt="Sampled ESC study replay still" loading="lazy" decoding="async"></a>
 <figcaption><strong>Sampled ESC study replay still</strong><a href="../media/px4/stills/units-px3-motor-esc-results-hero.png">Open full image<span class="visually-hidden">: Sampled ESC study replay still</span></a></figcaption>
 </figure></div></details></section>
+<nav class="shell section-nav" aria-label="On this page"><a href="#gallery">Gallery</a><a href="#write-up">Write-up</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#lessons">Lessons</a><a href="#code">Code</a></nav>
 <section class="shell section reading-shell" id="write-up">
 <div class="reading-layout">
 <aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#plant">Start with a deterministic plant</a><a href="#motor">The motor path is a model too</a><a href="#crosscheck">Native outputs need a portable witness</a><a href="#takeaways">What the evidence supports</a><a href="#implementation">Implementation shape</a></nav></details></aside>
@@ -202,10 +207,9 @@
 <script type="application/json" data-chart>{"title":"Modeled phase margin versus delay","x":"Added delay (ms)","y":"Phase margin (°)","traces":[{"name":"Linear model","x":[0.0,2.0,4.0,6.0,8.0,10.0,12.0,14.0,16.0,18.0,20.0],"y":[50.38551144998556,48.0498610729052,45.714210695824875,43.37856031874455,41.04290994166422,38.70725956458389,36.371609187503566,34.03595881042324,31.70030843334291,29.364658056262556,27.029007679182257],"mode":"lines+markers"},{"name":"Simulation estimate","x":[0.0,2.0,4.0,6.0,8.0,10.0,12.0,14.0,16.0,18.0,20.0],"y":[50.78009934961211,48.34415037582851,46.33974583965798,43.00876584922361,41.08313759833493,39.27406062601186,36.9512003286052,34.34582919269188,32.176164577023094,29.59714526951347,27.31050641205453],"mode":"lines+markers"}],"source":"px4-flight-verification/units/px3_motor_esc/results/margin.csv"}</script>
 </section>
 </section>
-
 <section class="shell section" id="lessons"><h2>What failed / lessons</h2><div class="lessons"><div><!-- [FROM FILE: px4-flight-verification/units/px1_plant/README.md] --><h3>SITL parity is still unverified</h3><p>The deterministic square verifies the supplied independent plant only. Pinned SDF correspondence and cross-simulator parity remain unverified.</p></div><div><!-- [FROM FILE: px4-flight-verification/units/px3_motor_esc/README.md] --><h3>Separate the render from the integrator</h3><p>MuJoCo draws the saved motor-study poses without independently integrating the plant. ESC and battery values are assumed simulation inputs.</p></div><div><!-- [FROM FILE: px4-flight-verification/README.md] --><h3>No Gazebo or physical flight claim</h3><p>The archived SIH hover is not a Gazebo flight or a failsafe demonstration. No real aircraft was flown.</p></div></div></section>
 <section class="shell section prose" id="code"><h2>Code</h2><p>The smoke-flight replay uses an archived PX4 SIH log. The plant, ESC and Simscape evidence is shown separately from that log.</p>
-<p class="repo-status">Repository going public soon.</p> <a class="text-link" href="../electronics.html">Browse electronics</a></section>
+<a class="text-link" href="../progress/electronics.html">Browse electronics</a></section>
 </main>
 <footer class="site-footer shell">
   <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>

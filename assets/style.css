@@ -45,6 +45,17 @@ h3 { font-size: 1.43rem; }
 .masthead nav, .section-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .masthead nav a, .section-nav a { color: var(--muted); text-decoration: none; font-weight: 500; padding-block: 5px; }
 .masthead nav a:hover, .masthead nav a[aria-current], .section-nav a:hover { color: var(--accent); text-decoration: underline; }
+.site-header { position: relative; z-index: 2; }
+.nav-progress { position: relative; }
+.nav-progress > a { display: block; }
+.nav-majors { display: none; position: absolute; top: 100%; left: 0; width: max-content; max-width: 65vw; padding: 7px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.nav-majors a { display: block; }
+.nav-progress:hover .nav-majors, .nav-progress:focus-within .nav-majors { display: block; }
+.masthead nav { align-items: center; }
+@media (hover: none) {
+  .masthead .nav-progress { display: contents; }
+  .masthead .nav-majors { display: flex; position: static; order: 1; max-width: none; width: 100%; flex-wrap: wrap; gap: 4px 14px; font-size: .9rem; }
+}
 .theme { display: flex; align-items: center; gap: 7px; color: var(--muted); font: .7rem var(--mono); }
 .theme select { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 6px; font: inherit; min-height: 34px; }
 .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 425px; background: #292622; color: #fff; }
@@ -175,17 +186,27 @@ h3 { font-size: 1.43rem; }
 .progress-card-copy > p:not(.eyebrow):not(.progress-meta):not(.progress-links) { color: var(--muted); margin: 8px 0 0; }
 .progress-meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; color: var(--muted); font: .72rem var(--mono); text-transform: uppercase; letter-spacing: .03em; }
 .progress-links { margin: 13px 0 0; font: .72rem var(--mono); }
-.progress-summary-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.progress-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 18px; }
 .progress-summary { min-width: 0; padding: 15px; border-top: 2px solid var(--accent); background: var(--surface); }
 .progress-summary strong { display: block; font: 600 2rem var(--display); }
 .progress-summary > div:first-child > span { color: var(--muted); font: .72rem var(--mono); }
 .progress-bar { display: flex; min-height: 8px; margin: 17px 0 13px; background: var(--line); }
 .progress-bar span { display: block; min-width: 0; }
 .bar-done { background: #5eb47c; }.bar-in-progress { background: var(--accent); }.bar-planned { background: #817b72; }
-.progress-summary dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; }
-.progress-summary dt { color: var(--muted); font: .62rem var(--mono); }.progress-summary dd { margin: 2px 0 0; font-weight: 600; }
+.progress-summary dl { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
+.progress-summary dt { color: var(--muted); font: .72rem var(--mono); white-space: nowrap; }.progress-summary dd { margin: 2px 0 0; font-weight: 600; }
 .timeline-heading { display: flex; justify-content: space-between; gap: 20px; align-items: end; }
-.progress-filters { display: flex; flex-wrap: wrap; justify-content: end; gap: 6px; max-width: 720px; }
+.progress-filters { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 14px; }
+.progress-filters[hidden], .progress-card[hidden] { display: none; }
+.progress-filters label { display: grid; gap: 4px; color: var(--muted); }
+.progress-filters select { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; font: inherit; padding: 6px 8px; }
+.timeline-count { color: var(--muted); }
+.major-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 20px; }
+.major-chips a { text-decoration: none; }
+.major-chips a[aria-current] { border-color: var(--accent); color: var(--accent); }
+.major-badges a { color: var(--accent); }
+.related-reading h4 { margin: 12px 0 0; }
+.related-reading p { margin-block: 6px; }
 .filter-chip { border: 1px solid var(--line); border-radius: 14px; background: transparent; color: var(--muted); padding: 6px 10px; cursor: pointer; font: .72rem var(--mono); }
 .filter-chip:hover, .filter-chip.is-active { border-color: var(--accent); color: var(--fg); background: var(--chip); }
 .filter-divider { width: 1px; background: var(--line); margin-inline: 3px; }
@@ -202,7 +223,6 @@ h3 { font-size: 1.43rem; }
 .log-excerpt { max-height: 32rem; overflow: auto; margin: 0 0 15px; padding: 15px; background: var(--code-bg); color: var(--muted); font: .76rem/1.55 var(--mono); white-space: pre-wrap; }
 @media (max-width: 850px) {
   .project-grid, .media-grid, .lessons, .progress-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .progress-summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .progress-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reading-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .reading-aside { position: static; max-height: none; }
@@ -226,7 +246,6 @@ h3 { font-size: 1.43rem; }
   .stats dd { font-size: 1.55rem; }
   .section { padding-block: 31px; }
   .project-grid, .media-grid, .lessons, .metrics, .progress-timeline, .progress-latest-grid { grid-template-columns: minmax(0, 1fr); }
-  .progress-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .timeline-heading { align-items: start; flex-direction: column; }
   .progress-filters { justify-content: start; }
   .metric:nth-child(even) { padding-left: 0; border-left: 0; }

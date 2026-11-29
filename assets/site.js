@@ -129,26 +129,25 @@
     });
   }
 
-  const progressCards = [...document.querySelectorAll('.progress-card')];
-  const projectFilters = [...document.querySelectorAll('[data-progress-project]')];
-  const toolFilters = [...document.querySelectorAll('[data-progress-filter]')];
-  let selectedProject = 'all';
-  let selectedTool = 'all';
+  const filters = document.querySelector('.progress-filters');
+  if (!filters) return;
+  const fields = [...filters.querySelectorAll('[data-progress-filter]')];
+  const progressCards = [...document.querySelectorAll('.progress-timeline .progress-card')];
+  const count = document.querySelector('.timeline-count');
   function filterProgress() {
+    let shown = 0;
     for (const card of progressCards) {
-      const projectMatch = selectedProject === 'all' || card.dataset.project === selectedProject;
-      const toolMatch = selectedTool === 'all' || card.dataset.tools.split('|').includes(selectedTool);
-      card.classList.toggle('is-hidden', !(projectMatch && toolMatch));
+      const match = fields.every(field => {
+        const values = card.dataset[field.dataset.progressFilter] || '';
+        return field.value === 'all' || (values || 'unclassified').split('|').includes(field.value);
+      });
+      card.hidden = !match;
+      if (match) shown++;
     }
+    count.textContent = shown ? `${shown} of ${progressCards.length} updates` : 'No updates match these filters.';
   }
-  for (const button of projectFilters) button.addEventListener('click', () => {
-    selectedProject = button.dataset.progressProject;
-    projectFilters.forEach(item => item.classList.toggle('is-active', item === button));
-    filterProgress();
-  });
-  for (const button of toolFilters) button.addEventListener('click', () => {
-    selectedTool = button.dataset.progressFilter;
-    toolFilters.forEach(item => item.classList.toggle('is-active', item === button));
-    filterProgress();
-  });
+  filters.hidden = false;
+  count.hidden = false;
+  filters.addEventListener('change', filterProgress);
+  filterProgress();
 })();

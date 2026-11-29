@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Actuator sizing verification | Robotics Portfolio</title>
 <meta name="description" content="Actuator sizing verification was published for OpenArm simulation and design. The linked media is simulation or an archived design view, not physical validation.">
+
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
@@ -17,29 +18,26 @@
     <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
     <nav aria-label="Main navigation">
       <a href="../index.html">Projects</a>
-      <a href="../progress.html" aria-current="page">Progress</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
       <a href="../notes/index.html">Notes</a>
-      <a href="../electronics.html">Electronics</a>
       <a href="../about.html">About</a>
     </nav>
     <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
   </div>
 </header>
 <main id="main">
-<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">openarm <span aria-hidden="true">/</span> 2026-11-27</p><h1 id="entry-openarm-2026-11-27-actuator-sizing-verification">Actuator sizing verification</h1><p class="lede">Actuator sizing verification was published for OpenArm simulation and design. The linked media is simulation or an archived design view, not physical validation.</p><p class="progress-meta"><span>done</span> <span aria-hidden="true">·</span> MuJoCo</p></header>
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">OpenArm <span aria-hidden="true">/</span> <time datetime="2026-11-27">2026-11-27</time></p><h1 id="entry-openarm-2026-11-27-actuator-sizing-verification">Actuator sizing verification</h1><p class="lede">Actuator sizing verification was published for OpenArm simulation and design. The linked media is simulation or an archived design view, not physical validation.</p><p class="progress-meta"><span>done</span> <span aria-hidden="true">·</span> MuJoCo</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
 <section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation / design view</h2><div class="progress-media progress-media-empty"><span>Text update</span></div></section>
+
 <section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Plots and diagrams</h2><p class="section-intro">No plot is attached to this unit; the project results page carries the wider evidence set.</p><ul class="evidence-links"><li><a href="../projects/openarm.html#results">Project results</a></li></ul></section>
-<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">Pinned inputs</th><td>study: 31 upstream entries verified; study: 67 verified; 27 local pins verified, including protocol and provenance [COMPUTED].</td><td>Archived report gate table (study.md).</td></tr><tr><th scope="row">FK and plant contract</th><td>PASS. 42 samples with home [COMPUTED]. Mesh vs baseline: `0 m`, `0 rad` [COMPUTED]. Analytic CAD frames vs compiled baseline maxima: `1.42e-16 m`, `4.41e-16 rad` [COMPUTED].</td><td>Archived report gate table (study.md).</td></tr><tr><th scope="row">Inertial comparison</th><td>PASS with explanations. 20 [archived file] rows, 52 out-of-target metrics, none unexplained or stale; maximum defined COM shift `47.15 mm` at shoulder [COMPUTED]. These are not dynami</td><td>Archived report gate table (study.md).</td></tr></tbody></table></div></section>
-<section class="shell section" aria-labelledby="log-title"><details class="disclosure"><summary id="log-title">Sanitized log excerpt</summary><pre class="log-excerpt">Published Logged dated 2026-11-27.
-Simulation and design evidence is linked on this page.
-**Status:** build gates pass. This is a [archived file] release, not independent CAD verification, a manufacturing release, or tested dynamics.
-| FK and plant contract | 20 poses per variant and position error &lt;= `1e-6 m` [source note]; orientation error &lt;= `1e-6 rad` [ASSUMED]; preserve joint, actuator, primitive and explicit inertial contracts | PASS. 42 samples with home [COMPUTED]. Mesh vs baseline: `0 m`, `0 rad` [COMPUTED]. Analytic CAD frames vs compiled baseline maxima: `1.42e-16 m`, `4.41e-16 rad` [COMPUTED]. | `[archived file]`, `[archived file]` |
-| Inertial comparison | Every body in SI with valid tensors; mass and sorted principal moment differences within `25%` or individually explained [source note] | PASS with explanations. 20 [archived file] rows, 52 out-of-target metrics, none unexplained or stale; maximum defined COM shift `47.15 mm` at shoulder [COMPUTED]. These are not dynamics equivalence claims. | `[archived file]`, `[archived file]`, `[archived file]`, `[archived file]` |
-| CAD release preflight | Valid STEP, watertight STL; conservative home overlap thickness &lt;= `1 mm` [source note] | PASS. 39 matched part [archived file] pairs, 2 positioned assemblies, 16 watertight body STLs, 1482 checked pairs, 74 Boolean candidates, no positive-volume intersections, and no failures among 234 feature probes [COMPUTED]. | `[archived file]`, `[archived file]`, `[archived file]`, `[archived file]`, `[archived file]` |
-study gates [COMPUTED]: PASS; input_pins=pass, cad_preflight=pass, plant_contract=pass, inertial_comparison=pass
-assert not row[&#x27;pass&#x27;] and abs(row[&#x27;penetration_upper_mm&#x27;]-2) &lt; 1e-9 and abs(row[&#x27;common_volume_mm3&#x27;]-32) &lt; 1e-9, row
-print(&#x27;study intersection control [COMPUTED]: nominal mate rejected at 2 mm penetration upper bound (32 mm^3 intersection)&#x27;)
-assert run.returncode == 1 and result[&#x27;pass&#x27;] is False</pre></details></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">Evidence state</th><td>done</td><td>See the linked project evidence for scored results.</td></tr></tbody></table></div></section>
+<section class="shell section" aria-labelledby="log-title"><details class="disclosure"><summary id="log-title">Sanitized log excerpt</summary><pre class="log-excerpt">Archive record dated 2026-11-27.
+Linked evidence is simulation or design only.</pre></details></section>
 </main>
 <footer class="site-footer shell">
   <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
