@@ -33,6 +33,142 @@
 <figcaption>Simulation / Obstacle clearance</figcaption></figure>
 </header>
 <nav class="shell section-nav" aria-label="On this page"><a href="#write-up">Write-up</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#lessons">Lessons</a><a href="#code">Code</a></nav>
+<section class="shell section" id="gallery"><h2>Gallery</h2>
+<p class="section-intro">Simulation replays, not footage of physical robots.</p>
+<div class="media-grid clip-grid"><figure class="tile clip" data-clip="cad-obstacle">
+<video autoplay loop muted playsinline preload="metadata" poster="../media/wbr/clips/cad-obstacle.webp" data-src="../media/wbr/clips/cad-obstacle.mp4" controls aria-labelledby="clip-cad-obstacle"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-obstacle">Obstacle clearance</strong>
+<p>The CAD robot clears a raised obstacle in MuJoCo.</p><a href="../media/wbr/clips/cad-obstacle.mp4">Open MP4<span class="visually-hidden">: Obstacle clearance</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="m14-simscape-replay">
+<video autoplay loop muted playsinline preload="metadata" poster="../media/wbr/clips/m14-simscape-replay.webp" data-src="../media/wbr/clips/m14-simscape-replay.mp4" controls aria-labelledby="clip-m14-simscape-replay"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-m14-simscape-replay">Nominal Simscape mission</strong>
+<p>Archived full-mission replay from the Simscape Multibody study.</p><a href="../media/wbr/clips/m14-simscape-replay.mp4">Open MP4<span class="visually-hidden">: Nominal Simscape mission</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="ppo-vs-lqr">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/ppo-vs-lqr.webp" data-src="../media/wbr/clips/ppo-vs-lqr.mp4" controls aria-labelledby="clip-ppo-vs-lqr"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-ppo-vs-lqr">PPO versus LQR</strong>
+<p>Side-by-side simulated recovery from a large pitch tilt.</p><a href="../media/wbr/clips/ppo-vs-lqr.mp4">Open MP4<span class="visually-hidden">: PPO versus LQR</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="figure-8-path-tracking">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/figure-8-path-tracking.webp" data-src="../media/wbr/clips/figure-8-path-tracking.mp4" controls aria-labelledby="clip-figure-8-path-tracking"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-figure-8-path-tracking">Figure-eight path tracking</strong>
+<p>The biped follows a figure-eight with portable C firmware in the loop.</p><a href="../media/wbr/clips/figure-8-path-tracking.mp4">Open MP4<span class="visually-hidden">: Figure-eight path tracking</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="lateral-push-low-friction">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/lateral-push-low-friction.webp" data-src="../media/wbr/clips/lateral-push-low-friction.mp4" controls aria-labelledby="clip-lateral-push-low-friction"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-lateral-push-low-friction">Side push on low friction</strong>
+<p>Earlier and current firmware side by side during a lateral push.</p><a href="../media/wbr/clips/lateral-push-low-friction.mp4">Open MP4<span class="visually-hidden">: Side push on low friction</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-obstacle-2ms-falls">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-obstacle-2ms-falls.webp" data-src="../media/wbr/clips/cad-obstacle-2ms-falls.mp4" controls aria-labelledby="clip-cad-obstacle-2ms-falls"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-obstacle-2ms-falls">The delayed obstacle run fails</strong>
+<p>The first obstacle controller loses balance with extra delay.</p><a href="../media/wbr/clips/cad-obstacle-2ms-falls.mp4">Open MP4<span class="visually-hidden">: The delayed obstacle run fails</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-model-turntable">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-model-turntable.webp" data-src="../media/wbr/clips/cad-model-turntable.mp4" controls aria-labelledby="clip-cad-model-turntable"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-model-turntable">CAD robot turntable</strong>
+<p>A rotating view of the articulated CAD robot in MuJoCo.</p><a href="../media/wbr/clips/cad-model-turntable.mp4">Open MP4<span class="visually-hidden">: CAD robot turntable</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-stand">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-stand.webp" data-src="../media/wbr/clips/cad-stand.mp4" controls aria-labelledby="clip-cad-stand"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-stand">Stand and reject a push</strong>
+<p>The CAD biped balances after a simulated push.</p><a href="../media/wbr/clips/cad-stand.mp4">Open MP4<span class="visually-hidden">: Stand and reject a push</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-drive">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-drive.webp" data-src="../media/wbr/clips/cad-drive.mp4" controls aria-labelledby="clip-cad-drive"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-drive">Drive</strong>
+<p>The CAD biped rolls forward while balancing.</p><a href="../media/wbr/clips/cad-drive.mp4">Open MP4<span class="visually-hidden">: Drive</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-turn">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-turn.webp" data-src="../media/wbr/clips/cad-turn.mp4" controls aria-labelledby="clip-cad-turn"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-turn">Turn</strong>
+<p>The CAD biped pivots on its wheels.</p><a href="../media/wbr/clips/cad-turn.mp4">Open MP4<span class="visually-hidden">: Turn</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-leg-height">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-leg-height.webp" data-src="../media/wbr/clips/cad-leg-height.mp4" controls aria-labelledby="clip-cad-leg-height"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-leg-height">Change leg height</strong>
+<p>The closed-chain legs change the height of the robot body.</p><a href="../media/wbr/clips/cad-leg-height.mp4">Open MP4<span class="visually-hidden">: Change leg height</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-jump">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-jump.webp" data-src="../media/wbr/clips/cad-jump.mp4" controls aria-labelledby="clip-cad-jump"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-jump">Jump</strong>
+<p>The biped extends its legs and lands back on its wheels.</p><a href="../media/wbr/clips/cad-jump.mp4">Open MP4<span class="visually-hidden">: Jump</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="cad-obstacle-2ms-lower-damping">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-obstacle-2ms-lower-damping.webp" data-src="../media/wbr/clips/cad-obstacle-2ms-lower-damping.mp4" controls aria-labelledby="clip-cad-obstacle-2ms-lower-damping"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-obstacle-2ms-lower-damping">Obstacle delay and damping</strong>
+<p>The obstacle scenario with added delay and lower damping.</p><a href="../media/wbr/clips/cad-obstacle-2ms-lower-damping.mp4">Open MP4<span class="visually-hidden">: Obstacle delay and damping</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="mass-8-5kg-one-sided-ramp">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/mass-8-5kg-one-sided-ramp.webp" data-src="../media/wbr/clips/mass-8-5kg-one-sided-ramp.mp4" controls aria-labelledby="clip-mass-8-5kg-one-sided-ramp"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-mass-8-5kg-one-sided-ramp">Mass variant on a one-sided ramp</strong>
+<p>One wheel climbs a ramp while the other stays on the lower surface.</p><a href="../media/wbr/clips/mass-8-5kg-one-sided-ramp.mp4">Open MP4<span class="visually-hidden">: Mass variant on a one-sided ramp</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="mass-8-5kg-drop">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/mass-8-5kg-drop.webp" data-src="../media/wbr/clips/mass-8-5kg-drop.mp4" controls aria-labelledby="clip-mass-8-5kg-drop"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-mass-8-5kg-drop">Mass variant drop</strong>
+<p>The loaded model falls from a ledge and lands on its wheels.</p><a href="../media/wbr/clips/mass-8-5kg-drop.mp4">Open MP4<span class="visually-hidden">: Mass variant drop</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="mass-8-5kg-obstacle">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/mass-8-5kg-obstacle.webp" data-src="../media/wbr/clips/mass-8-5kg-obstacle.mp4" controls aria-labelledby="clip-mass-8-5kg-obstacle"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-mass-8-5kg-obstacle">Mass variant obstacle run</strong>
+<p>The heavier assumed model approaches a raised obstacle.</p><a href="../media/wbr/clips/mass-8-5kg-obstacle.mp4">Open MP4<span class="visually-hidden">: Mass variant obstacle run</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="design-jump">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-jump.webp" data-src="../media/wbr/clips/design-jump.mp4" controls aria-labelledby="clip-design-jump"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-jump">Simplified-model jump</strong>
+<p>Jump replay using the design model rather than the CAD render.</p><a href="../media/wbr/clips/design-jump.mp4">Open MP4<span class="visually-hidden">: Simplified-model jump</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="design-obstacle-6ms-before-after">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-obstacle-6ms-before-after.webp" data-src="../media/wbr/clips/design-obstacle-6ms-before-after.mp4" controls aria-labelledby="clip-design-obstacle-6ms-before-after"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-obstacle-6ms-before-after">Delayed obstacle: before and after</strong>
+<p>Side-by-side design-model replay of a delayed obstacle run.</p><a href="../media/wbr/clips/design-obstacle-6ms-before-after.mp4">Open MP4<span class="visually-hidden">: Delayed obstacle: before and after</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="design-obstacle-6ms-vs-8ms">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-obstacle-6ms-vs-8ms.webp" data-src="../media/wbr/clips/design-obstacle-6ms-vs-8ms.mp4" controls aria-labelledby="clip-design-obstacle-6ms-vs-8ms"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-obstacle-6ms-vs-8ms">Obstacle delay comparison</strong>
+<p>Two added-delay cases shown side by side.</p><a href="../media/wbr/clips/design-obstacle-6ms-vs-8ms.mp4">Open MP4<span class="visually-hidden">: Obstacle delay comparison</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="design-obstacle-rule-before-after">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-obstacle-rule-before-after.webp" data-src="../media/wbr/clips/design-obstacle-rule-before-after.mp4" controls aria-labelledby="clip-design-obstacle-rule-before-after"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-obstacle-rule-before-after">Obstacle rule comparison</strong>
+<p>Before-and-after replays for a change to the obstacle rule.</p><a href="../media/wbr/clips/design-obstacle-rule-before-after.mp4">Open MP4<span class="visually-hidden">: Obstacle rule comparison</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="firmware-in-loop-step-and-push">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/firmware-in-loop-step-and-push.webp" data-src="../media/wbr/clips/firmware-in-loop-step-and-push.mp4" controls aria-labelledby="clip-firmware-in-loop-step-and-push"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-firmware-in-loop-step-and-push">Firmware-in-the-loop step and push</strong>
+<p>The simulated robot responds to a command step and a disturbance.</p><a href="../media/wbr/clips/firmware-in-loop-step-and-push.mp4">Open MP4<span class="visually-hidden">: Firmware-in-the-loop step and push</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="s11-s12-comms">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/s11-s12-comms.webp" data-src="../media/wbr/clips/s11-s12-comms.mp4" controls aria-labelledby="clip-s11-s12-comms"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-s11-s12-comms">Communications and timing</strong>
+<p>Archived visual comparison from the packet and communications studies.</p><a href="../media/wbr/clips/s11-s12-comms.mp4">Open MP4<span class="visually-hidden">: Communications and timing</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="scenario-one-sided-ramp">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-one-sided-ramp.webp" data-src="../media/wbr/clips/scenario-one-sided-ramp.mp4" controls aria-labelledby="clip-scenario-one-sided-ramp"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-one-sided-ramp">One-sided ramp</strong>
+<p>The robot traverses a ramp under only one wheel.</p><a href="../media/wbr/clips/scenario-one-sided-ramp.mp4">Open MP4<span class="visually-hidden">: One-sided ramp</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="scenario-opposite-wheel-heights">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-opposite-wheel-heights.webp" data-src="../media/wbr/clips/scenario-opposite-wheel-heights.mp4" controls aria-labelledby="clip-scenario-opposite-wheel-heights"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-opposite-wheel-heights">Unequal wheel heights</strong>
+<p>The wheels move through different terrain heights.</p><a href="../media/wbr/clips/scenario-opposite-wheel-heights.mp4">Open MP4<span class="visually-hidden">: Unequal wheel heights</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="scenario-ramp-and-drop">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-ramp-and-drop.webp" data-src="../media/wbr/clips/scenario-ramp-and-drop.mp4" controls aria-labelledby="clip-scenario-ramp-and-drop"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-ramp-and-drop">Ramp and drop</strong>
+<p>The biped climbs a slope and then drops off the far edge.</p><a href="../media/wbr/clips/scenario-ramp-and-drop.mp4">Open MP4<span class="visually-hidden">: Ramp and drop</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="scenario-yaw-sine">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-yaw-sine.webp" data-src="../media/wbr/clips/scenario-yaw-sine.mp4" controls aria-labelledby="clip-scenario-yaw-sine"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-yaw-sine">Sine yaw command</strong>
+<p>The biped alternates turning direction with a sinusoidal yaw command.</p><a href="../media/wbr/clips/scenario-yaw-sine.mp4">Open MP4<span class="visually-hidden">: Sine yaw command</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="outage-3d">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/outage-3d.webp" data-src="../media/wbr/clips/outage-3d.mp4" controls aria-labelledby="clip-outage-3d"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-outage-3d">Communications outage</strong>
+<p>Simulated packet loss, jitter and retries affect the age of pilot commands.</p><a href="../media/wbr/clips/outage-3d.mp4">Open MP4<span class="visually-hidden">: Communications outage</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="burst-run">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/burst-run.webp" data-src="../media/wbr/clips/burst-run.mp4" controls aria-labelledby="clip-burst-run"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-burst-run">Burst loss replay</strong>
+<p>One archived burst-loss run from the communications impairment study.</p><a href="../media/wbr/clips/burst-run.mp4">Open MP4<span class="visually-hidden">: Burst loss replay</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="nominal-vs-worst-3d">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/nominal-vs-worst-3d.webp" data-src="../media/wbr/clips/nominal-vs-worst-3d.mp4" controls aria-labelledby="clip-nominal-vs-worst-3d"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-nominal-vs-worst-3d">Domain randomization comparison</strong>
+<p>Nominal and worst archived simulation conditions for an unchanged controller.</p><a href="../media/wbr/clips/nominal-vs-worst-3d.mp4">Open MP4<span class="visually-hidden">: Domain randomization comparison</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="nominal-vs-worst">
+<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/nominal-vs-worst.webp" data-src="../media/wbr/clips/nominal-vs-worst.mp4" controls aria-labelledby="clip-nominal-vs-worst"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-nominal-vs-worst">Perturbation-stage comparison</strong>
+<p>Alternate view of the nominal and worst perturbation runs.</p><a href="../media/wbr/clips/nominal-vs-worst.mp4">Open MP4<span class="visually-hidden">: Perturbation-stage comparison</span></a></figcaption>
+</figure></div>
+<details class="disclosure"><summary>Simulation stills</summary><div class="media-grid"><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/models/wbr_cad/wbr_cad_hero.png] -->
+<a href="../media/wbr/stills/wbr-cad-hero.png" aria-label="Open full image: Articulated CAD robot in MuJoCo"><img src="../media/wbr/stills/wbr-cad-hero.png" alt="Articulated CAD robot in MuJoCo" loading="lazy" decoding="async"></a>
+<figcaption><strong>Articulated CAD robot in MuJoCo</strong><a href="../media/wbr/stills/wbr-cad-hero.png">Open full image<span class="visually-hidden">: Articulated CAD robot in MuJoCo</span></a></figcaption>
+</figure><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/media/figures/simscape.png] -->
+<a href="../media/wbr/stills/simscape.png" aria-label="Open full image: Simscape Multibody view"><img src="../media/wbr/stills/simscape.png" alt="Simscape Multibody view" loading="lazy" decoding="async"></a>
+<figcaption><strong>Simscape Multibody view</strong><a href="../media/wbr/stills/simscape.png">Open full image<span class="visually-hidden">: Simscape Multibody view</span></a></figcaption>
+</figure><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/demo/hero_3d.png] -->
+<a href="../media/wbr/stills/hero-3d.png" aria-label="Open full image: Pilot command age and communications replay"><img src="../media/wbr/stills/hero-3d.png" alt="Pilot command age and communications replay" loading="lazy" decoding="async"></a>
+<figcaption><strong>Pilot command age and communications replay</strong><a href="../media/wbr/stills/hero-3d.png">Open full image<span class="visually-hidden">: Pilot command age and communications replay</span></a></figcaption>
+</figure><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/dr_ablation/demo/hero_3d.png] -->
+<a href="../media/wbr/stills/studies-physical-ai-dr-ablation-demo-hero-3d.png" aria-label="Open full image: Domain-randomization comparison still"><img src="../media/wbr/stills/studies-physical-ai-dr-ablation-demo-hero-3d.png" alt="Domain-randomization comparison still" loading="lazy" decoding="async"></a>
+<figcaption><strong>Domain-randomization comparison still</strong><a href="../media/wbr/stills/studies-physical-ai-dr-ablation-demo-hero-3d.png">Open full image<span class="visually-hidden">: Domain-randomization comparison still</span></a></figcaption>
+</figure></div></details></section>
 <section class="shell section reading-shell" id="write-up">
 <div class="reading-layout">
 <aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#geometry">Geometry is part of the controller</a><a href="#estimator">Balance needs an estimate, not a raw angle</a><a href="#contact">Contact exposes what nominal tests hide</a><a href="#actuation">Actuation and electronics stay in scope</a><a href="#takeaways">What the evidence supports</a><a href="#implementation">Implementation shape</a></nav></details></aside>
@@ -907,142 +1043,7 @@
 <figcaption><strong>Traction current design</strong><a href="../media/wbr/plots/traction-current-design.svg">Open full figure<span class="visually-hidden">: Traction current design</span></a></figcaption>
 </figure></div></details>
 </section>
-<section class="shell section" id="gallery"><h2>Gallery</h2>
-<p class="section-intro">Simulation replays, not footage of physical robots.</p>
-<div class="media-grid clip-grid"><figure class="tile clip" data-clip="cad-obstacle">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-obstacle.webp" data-src="../media/wbr/clips/cad-obstacle.mp4" controls aria-labelledby="clip-cad-obstacle"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-obstacle">Obstacle clearance</strong>
-<p>The CAD robot clears a raised obstacle in MuJoCo.</p><a href="../media/wbr/clips/cad-obstacle.mp4">Open MP4<span class="visually-hidden">: Obstacle clearance</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="m14-simscape-replay">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/m14-simscape-replay.webp" data-src="../media/wbr/clips/m14-simscape-replay.mp4" controls aria-labelledby="clip-m14-simscape-replay"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-m14-simscape-replay">Nominal Simscape mission</strong>
-<p>Archived full-mission replay from the Simscape Multibody study.</p><a href="../media/wbr/clips/m14-simscape-replay.mp4">Open MP4<span class="visually-hidden">: Nominal Simscape mission</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="ppo-vs-lqr">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/ppo-vs-lqr.webp" data-src="../media/wbr/clips/ppo-vs-lqr.mp4" controls aria-labelledby="clip-ppo-vs-lqr"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-ppo-vs-lqr">PPO versus LQR</strong>
-<p>Side-by-side simulated recovery from a large pitch tilt.</p><a href="../media/wbr/clips/ppo-vs-lqr.mp4">Open MP4<span class="visually-hidden">: PPO versus LQR</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="figure-8-path-tracking">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/figure-8-path-tracking.webp" data-src="../media/wbr/clips/figure-8-path-tracking.mp4" controls aria-labelledby="clip-figure-8-path-tracking"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-figure-8-path-tracking">Figure-eight path tracking</strong>
-<p>The biped follows a figure-eight with portable C firmware in the loop.</p><a href="../media/wbr/clips/figure-8-path-tracking.mp4">Open MP4<span class="visually-hidden">: Figure-eight path tracking</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="lateral-push-low-friction">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/lateral-push-low-friction.webp" data-src="../media/wbr/clips/lateral-push-low-friction.mp4" controls aria-labelledby="clip-lateral-push-low-friction"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-lateral-push-low-friction">Side push on low friction</strong>
-<p>Earlier and current firmware side by side during a lateral push.</p><a href="../media/wbr/clips/lateral-push-low-friction.mp4">Open MP4<span class="visually-hidden">: Side push on low friction</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="cad-obstacle-2ms-falls">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-obstacle-2ms-falls.webp" data-src="../media/wbr/clips/cad-obstacle-2ms-falls.mp4" controls aria-labelledby="clip-cad-obstacle-2ms-falls"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-obstacle-2ms-falls">The delayed obstacle run fails</strong>
-<p>The first obstacle controller loses balance with extra delay.</p><a href="../media/wbr/clips/cad-obstacle-2ms-falls.mp4">Open MP4<span class="visually-hidden">: The delayed obstacle run fails</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="cad-model-turntable">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-model-turntable.webp" data-src="../media/wbr/clips/cad-model-turntable.mp4" controls aria-labelledby="clip-cad-model-turntable"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-model-turntable">CAD robot turntable</strong>
-<p>A rotating view of the articulated CAD robot in MuJoCo.</p><a href="../media/wbr/clips/cad-model-turntable.mp4">Open MP4<span class="visually-hidden">: CAD robot turntable</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="cad-stand">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-stand.webp" data-src="../media/wbr/clips/cad-stand.mp4" controls aria-labelledby="clip-cad-stand"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-stand">Stand and reject a push</strong>
-<p>The CAD biped balances after a simulated push.</p><a href="../media/wbr/clips/cad-stand.mp4">Open MP4<span class="visually-hidden">: Stand and reject a push</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="cad-drive">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-drive.webp" data-src="../media/wbr/clips/cad-drive.mp4" controls aria-labelledby="clip-cad-drive"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-drive">Drive</strong>
-<p>The CAD biped rolls forward while balancing.</p><a href="../media/wbr/clips/cad-drive.mp4">Open MP4<span class="visually-hidden">: Drive</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="cad-turn">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-turn.webp" data-src="../media/wbr/clips/cad-turn.mp4" controls aria-labelledby="clip-cad-turn"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-turn">Turn</strong>
-<p>The CAD biped pivots on its wheels.</p><a href="../media/wbr/clips/cad-turn.mp4">Open MP4<span class="visually-hidden">: Turn</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="cad-leg-height">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-leg-height.webp" data-src="../media/wbr/clips/cad-leg-height.mp4" controls aria-labelledby="clip-cad-leg-height"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-leg-height">Change leg height</strong>
-<p>The closed-chain legs change the height of the robot body.</p><a href="../media/wbr/clips/cad-leg-height.mp4">Open MP4<span class="visually-hidden">: Change leg height</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="cad-jump">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-jump.webp" data-src="../media/wbr/clips/cad-jump.mp4" controls aria-labelledby="clip-cad-jump"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-jump">Jump</strong>
-<p>The biped extends its legs and lands back on its wheels.</p><a href="../media/wbr/clips/cad-jump.mp4">Open MP4<span class="visually-hidden">: Jump</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="cad-obstacle-2ms-lower-damping">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/cad-obstacle-2ms-lower-damping.webp" data-src="../media/wbr/clips/cad-obstacle-2ms-lower-damping.mp4" controls aria-labelledby="clip-cad-obstacle-2ms-lower-damping"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-cad-obstacle-2ms-lower-damping">Obstacle delay and damping</strong>
-<p>The obstacle scenario with added delay and lower damping.</p><a href="../media/wbr/clips/cad-obstacle-2ms-lower-damping.mp4">Open MP4<span class="visually-hidden">: Obstacle delay and damping</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="mass-8-5kg-one-sided-ramp">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/mass-8-5kg-one-sided-ramp.webp" data-src="../media/wbr/clips/mass-8-5kg-one-sided-ramp.mp4" controls aria-labelledby="clip-mass-8-5kg-one-sided-ramp"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-mass-8-5kg-one-sided-ramp">Mass variant on a one-sided ramp</strong>
-<p>One wheel climbs a ramp while the other stays on the lower surface.</p><a href="../media/wbr/clips/mass-8-5kg-one-sided-ramp.mp4">Open MP4<span class="visually-hidden">: Mass variant on a one-sided ramp</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="mass-8-5kg-drop">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/mass-8-5kg-drop.webp" data-src="../media/wbr/clips/mass-8-5kg-drop.mp4" controls aria-labelledby="clip-mass-8-5kg-drop"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-mass-8-5kg-drop">Mass variant drop</strong>
-<p>The loaded model falls from a ledge and lands on its wheels.</p><a href="../media/wbr/clips/mass-8-5kg-drop.mp4">Open MP4<span class="visually-hidden">: Mass variant drop</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="mass-8-5kg-obstacle">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/mass-8-5kg-obstacle.webp" data-src="../media/wbr/clips/mass-8-5kg-obstacle.mp4" controls aria-labelledby="clip-mass-8-5kg-obstacle"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-mass-8-5kg-obstacle">Mass variant obstacle run</strong>
-<p>The heavier assumed model approaches a raised obstacle.</p><a href="../media/wbr/clips/mass-8-5kg-obstacle.mp4">Open MP4<span class="visually-hidden">: Mass variant obstacle run</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="design-jump">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-jump.webp" data-src="../media/wbr/clips/design-jump.mp4" controls aria-labelledby="clip-design-jump"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-jump">Simplified-model jump</strong>
-<p>Jump replay using the design model rather than the CAD render.</p><a href="../media/wbr/clips/design-jump.mp4">Open MP4<span class="visually-hidden">: Simplified-model jump</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="design-obstacle-6ms-before-after">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-obstacle-6ms-before-after.webp" data-src="../media/wbr/clips/design-obstacle-6ms-before-after.mp4" controls aria-labelledby="clip-design-obstacle-6ms-before-after"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-obstacle-6ms-before-after">Delayed obstacle: before and after</strong>
-<p>Side-by-side design-model replay of a delayed obstacle run.</p><a href="../media/wbr/clips/design-obstacle-6ms-before-after.mp4">Open MP4<span class="visually-hidden">: Delayed obstacle: before and after</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="design-obstacle-6ms-vs-8ms">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-obstacle-6ms-vs-8ms.webp" data-src="../media/wbr/clips/design-obstacle-6ms-vs-8ms.mp4" controls aria-labelledby="clip-design-obstacle-6ms-vs-8ms"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-obstacle-6ms-vs-8ms">Obstacle delay comparison</strong>
-<p>Two added-delay cases shown side by side.</p><a href="../media/wbr/clips/design-obstacle-6ms-vs-8ms.mp4">Open MP4<span class="visually-hidden">: Obstacle delay comparison</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="design-obstacle-rule-before-after">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/design-obstacle-rule-before-after.webp" data-src="../media/wbr/clips/design-obstacle-rule-before-after.mp4" controls aria-labelledby="clip-design-obstacle-rule-before-after"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-design-obstacle-rule-before-after">Obstacle rule comparison</strong>
-<p>Before-and-after replays for a change to the obstacle rule.</p><a href="../media/wbr/clips/design-obstacle-rule-before-after.mp4">Open MP4<span class="visually-hidden">: Obstacle rule comparison</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="firmware-in-loop-step-and-push">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/firmware-in-loop-step-and-push.webp" data-src="../media/wbr/clips/firmware-in-loop-step-and-push.mp4" controls aria-labelledby="clip-firmware-in-loop-step-and-push"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-firmware-in-loop-step-and-push">Firmware-in-the-loop step and push</strong>
-<p>The simulated robot responds to a command step and a disturbance.</p><a href="../media/wbr/clips/firmware-in-loop-step-and-push.mp4">Open MP4<span class="visually-hidden">: Firmware-in-the-loop step and push</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="s11-s12-comms">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/s11-s12-comms.webp" data-src="../media/wbr/clips/s11-s12-comms.mp4" controls aria-labelledby="clip-s11-s12-comms"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-s11-s12-comms">Communications and timing</strong>
-<p>Archived visual comparison from the packet and communications studies.</p><a href="../media/wbr/clips/s11-s12-comms.mp4">Open MP4<span class="visually-hidden">: Communications and timing</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="scenario-one-sided-ramp">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-one-sided-ramp.webp" data-src="../media/wbr/clips/scenario-one-sided-ramp.mp4" controls aria-labelledby="clip-scenario-one-sided-ramp"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-one-sided-ramp">One-sided ramp</strong>
-<p>The robot traverses a ramp under only one wheel.</p><a href="../media/wbr/clips/scenario-one-sided-ramp.mp4">Open MP4<span class="visually-hidden">: One-sided ramp</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="scenario-opposite-wheel-heights">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-opposite-wheel-heights.webp" data-src="../media/wbr/clips/scenario-opposite-wheel-heights.mp4" controls aria-labelledby="clip-scenario-opposite-wheel-heights"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-opposite-wheel-heights">Unequal wheel heights</strong>
-<p>The wheels move through different terrain heights.</p><a href="../media/wbr/clips/scenario-opposite-wheel-heights.mp4">Open MP4<span class="visually-hidden">: Unequal wheel heights</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="scenario-ramp-and-drop">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-ramp-and-drop.webp" data-src="../media/wbr/clips/scenario-ramp-and-drop.mp4" controls aria-labelledby="clip-scenario-ramp-and-drop"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-ramp-and-drop">Ramp and drop</strong>
-<p>The biped climbs a slope and then drops off the far edge.</p><a href="../media/wbr/clips/scenario-ramp-and-drop.mp4">Open MP4<span class="visually-hidden">: Ramp and drop</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="scenario-yaw-sine">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/scenario-yaw-sine.webp" data-src="../media/wbr/clips/scenario-yaw-sine.mp4" controls aria-labelledby="clip-scenario-yaw-sine"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-scenario-yaw-sine">Sine yaw command</strong>
-<p>The biped alternates turning direction with a sinusoidal yaw command.</p><a href="../media/wbr/clips/scenario-yaw-sine.mp4">Open MP4<span class="visually-hidden">: Sine yaw command</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="outage-3d">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/outage-3d.webp" data-src="../media/wbr/clips/outage-3d.mp4" controls aria-labelledby="clip-outage-3d"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-outage-3d">Communications outage</strong>
-<p>Simulated packet loss, jitter and retries affect the age of pilot commands.</p><a href="../media/wbr/clips/outage-3d.mp4">Open MP4<span class="visually-hidden">: Communications outage</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="burst-run">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/burst-run.webp" data-src="../media/wbr/clips/burst-run.mp4" controls aria-labelledby="clip-burst-run"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-burst-run">Burst loss replay</strong>
-<p>One archived burst-loss run from the communications impairment study.</p><a href="../media/wbr/clips/burst-run.mp4">Open MP4<span class="visually-hidden">: Burst loss replay</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="nominal-vs-worst-3d">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/nominal-vs-worst-3d.webp" data-src="../media/wbr/clips/nominal-vs-worst-3d.mp4" controls aria-labelledby="clip-nominal-vs-worst-3d"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-nominal-vs-worst-3d">Domain randomization comparison</strong>
-<p>Nominal and worst archived simulation conditions for an unchanged controller.</p><a href="../media/wbr/clips/nominal-vs-worst-3d.mp4">Open MP4<span class="visually-hidden">: Domain randomization comparison</span></a></figcaption>
-</figure><figure class="tile clip" data-clip="nominal-vs-worst">
-<video autoplay loop muted playsinline preload="none" poster="../media/wbr/clips/nominal-vs-worst.webp" data-src="../media/wbr/clips/nominal-vs-worst.mp4" controls aria-labelledby="clip-nominal-vs-worst"></video>
-<figcaption><span class="eyebrow">Simulation</span><strong id="clip-nominal-vs-worst">Perturbation-stage comparison</strong>
-<p>Alternate view of the nominal and worst perturbation runs.</p><a href="../media/wbr/clips/nominal-vs-worst.mp4">Open MP4<span class="visually-hidden">: Perturbation-stage comparison</span></a></figcaption>
-</figure></div>
-<details class="disclosure"><summary>Simulation stills</summary><div class="media-grid"><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/models/wbr_cad/wbr_cad_hero.png] -->
-<a href="../media/wbr/stills/wbr-cad-hero.png" aria-label="Open full image: Articulated CAD robot in MuJoCo"><img src="../media/wbr/stills/wbr-cad-hero.png" alt="Articulated CAD robot in MuJoCo" loading="lazy" decoding="async"></a>
-<figcaption><strong>Articulated CAD robot in MuJoCo</strong><a href="../media/wbr/stills/wbr-cad-hero.png">Open full image<span class="visually-hidden">: Articulated CAD robot in MuJoCo</span></a></figcaption>
-</figure><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/media/figures/simscape.png] -->
-<a href="../media/wbr/stills/simscape.png" aria-label="Open full image: Simscape Multibody view"><img src="../media/wbr/stills/simscape.png" alt="Simscape Multibody view" loading="lazy" decoding="async"></a>
-<figcaption><strong>Simscape Multibody view</strong><a href="../media/wbr/stills/simscape.png">Open full image<span class="visually-hidden">: Simscape Multibody view</span></a></figcaption>
-</figure><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/comms_impair/demo/hero_3d.png] -->
-<a href="../media/wbr/stills/hero-3d.png" aria-label="Open full image: Pilot command age and communications replay"><img src="../media/wbr/stills/hero-3d.png" alt="Pilot command age and communications replay" loading="lazy" decoding="async"></a>
-<figcaption><strong>Pilot command age and communications replay</strong><a href="../media/wbr/stills/hero-3d.png">Open full image<span class="visually-hidden">: Pilot command age and communications replay</span></a></figcaption>
-</figure><figure class="tile "><!-- [FROM FILE: wheel-biped-sim/studies/physical_ai/dr_ablation/demo/hero_3d.png] -->
-<a href="../media/wbr/stills/studies-physical-ai-dr-ablation-demo-hero-3d.png" aria-label="Open full image: Domain-randomization comparison still"><img src="../media/wbr/stills/studies-physical-ai-dr-ablation-demo-hero-3d.png" alt="Domain-randomization comparison still" loading="lazy" decoding="async"></a>
-<figcaption><strong>Domain-randomization comparison still</strong><a href="../media/wbr/stills/studies-physical-ai-dr-ablation-demo-hero-3d.png">Open full image<span class="visually-hidden">: Domain-randomization comparison still</span></a></figcaption>
-</figure></div></details></section>
+
 <section class="shell section" id="lessons"><h2>What failed / lessons</h2><div class="lessons"><div><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><h3>Nominal is not robust</h3><p>The first obstacle controller passed five of five trials with no added delay and failed all five trials at each tested delay setting. The separate Simscape mission used a delay-aware controller.</p></div><div><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><h3>Slip remains an open case</h3><p>The traction governor was a partial fix: two low-friction cases still fell. Grip-aware braking needs a floor hint or a prior slip observation.</p></div><div><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><h3>Different plants are not parity</h3><p>The simplified reference and CAD variants differ in plant and controller setup. Geometry, mass distribution, friction and other physical inputs are assumptions unless the study states otherwise.</p></div></div></section>
 <section class="shell section prose" id="code"><h2>Code</h2><p>The simulation builds on DM-jump and cross-checks against dmBots/wheel-legged. Only rendered media is included here, not the CAD meshes.</p>
 <a class="button" href="https://github.com/KaiserRichard/wheel-biped-sim">View public repository <span aria-hidden="true">↗</span></a> <a class="text-link" href="../electronics.html">Browse electronics</a></section>
