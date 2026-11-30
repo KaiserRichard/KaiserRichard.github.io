@@ -256,3 +256,10 @@ h3 { font-size: 1.43rem; }
   .reading-header h2 { font-size: 2rem; }
   .note-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.cv-projects { list-style: none; padding: 0; display: grid; gap: 14px; }
+.cv-projects li { max-width: 80ch; }
+.cv-projects .eyebrow { display: block; margin-bottom: 2px; }
+.skills { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: 6px 18px; max-width: 80ch; }
+.skills dt { font-weight: 600; }
+.skills dd { margin: 0; }
+@media (max-width: 560px) { .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 8px; } }
