@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Headless PX4 SITL runner and controller scorecard | Robotics Portfolio</title>
+<meta name="description" content="Packaged a headless PX4 v1.18.0 Gazebo x500 runner that records hover, offboard roll-step and 12 m square flights, checks every lifecycle stage (ready, airborne, scenario, land, disarm) against the flight log, and scores the firmware controller against the independent PID plant on matched inputs.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">PX4 <span aria-hidden="true">/</span> <time datetime="2026-11-30">2026-11-30</time></p><h1 id="entry-px4-2026-11-30-headless-sitl-runner-and-controller-scorecard">Headless PX4 SITL runner and controller scorecard</h1><p class="lede">Packaged a headless PX4 v1.18.0 Gazebo x500 runner that records hover, offboard roll-step and 12 m square flights, checks every lifecycle stage (ready, airborne, scenario, land, disarm) against the flight log, and scores the firmware controller against the independent PID plant on matched inputs.</p><p class="progress-meta"><span>done</span> <span aria-hidden="true">·</span> PX4, Gazebo, Python, MAVLink</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation / design view</h2><img class="progress-media" src="../media/px4/stills/px4-sitl-roll-step.png" alt="Airborne roll step: two SITL runs and the independent plant following a 10 degree, 1.5 s pulse." loading="lazy" decoding="async"></section>
+
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Plots and diagrams</h2><p class="section-intro">No plot is attached to this unit; the project results page carries the wider evidence set.</p><ul class="evidence-links"><li><a href="../projects/px4.html#results">Project results</a></li></ul></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">Roll step rise time (10-90%)</th><td>0.37 s SITL / 0.19 s plant</td><td>10 degree pulse at about 4.4 m</td></tr><tr><th scope="row">Settling into 2 degree band</th><td>0.37 s on, 0.30-0.35 s off</td><td>both SITL runs</td></tr><tr><th scope="row">Tests</th><td>28 passed</td><td>perturbed trace and wrong firmware pin rejected</td></tr></tbody></table></div></section>
+<section class="shell section" aria-labelledby="log-title"><details class="disclosure"><summary id="log-title">Sanitized log excerpt</summary><pre class="log-excerpt">Archive record dated 2026-11-30.
+Roll-step runs re-recorded after the first pair started on the ground.</pre></details></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
