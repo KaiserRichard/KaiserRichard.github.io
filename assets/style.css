@@ -263,3 +263,7 @@ h3 { font-size: 1.43rem; }
 .skills dt { font-weight: 600; }
 .skills dd { margin: 0; }
 @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 8px; } }
+.cv-projects h3 { margin: 2px 0 4px; }
+.cv-projects p { margin: 4px 0; }
+.cv-result { border-left: 3px solid var(--chip); padding-left: 10px; }
+.cv-links a { margin-right: 14px; }
