@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robotics Portfolio | Robotics Portfolio</title>
+<meta name="description" content="Simulation-first robotics: a wheel biped, OpenArm, PX4 flight verification, and KiCad electronics.">
+
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <div class="nav-progress">
+        <a href="progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="progress/control.html">Control</a><a href="progress/ai.html">AI</a><a href="progress/electronics.html">Electronics</a><a href="progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="notes/index.html">Notes</a>
+      <a href="about.html">Credits</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="home-title">
+<img src="media/wbr/clips/cad-obstacle.webp" alt="The CAD robot clears a raised obstacle in MuJoCo." loading="lazy" decoding="async" fetchpriority="high" class="hero-image">
+<div class="hero-copy shell">
+<p class="eyebrow">Selected engineering work</p>
+<h1 id="home-title">Robotics portfolio</h1>
+<p>Balance, manipulation, and flight. Explore the simulations, control models, and electronics behind each robot.</p>
+<a class="button hero-button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+</div>
+<a class="hero-credit" href="projects/wbr.html#gallery">Wheel-biped obstacle replay <span aria-hidden="true">/</span> Simulation</a>
+</section>
+<dl class="stats shell" aria-label="Portfolio totals"><div><dt>robots</dt><dd>3<!-- [COMPUTED] --></dd></div><div><dt>sim clips</dt><dd>64<!-- [COMPUTED] --></dd></div><div><dt>Simulink models</dt><dd>11<!-- [COMPUTED] --></dd></div><div><dt>KiCad boards</dt><dd>4<!-- [COMPUTED] --></dd></div></dl>
+<section class="shell section" id="projects" aria-labelledby="projects-title">
+<p class="eyebrow">Project archive</p><h2 id="projects-title">Robots in simulation</h2>
+<div class="project-grid"><article class="project-card">
+<a class="cover" href="projects/wbr.html" aria-label="Open Wheel-biped simulation"><img src="media/wbr/clips/cad-obstacle.webp" alt="The CAD robot clears a raised obstacle in MuJoCo." loading="lazy" decoding="async"></a>
+<div class="card-copy"><p class="eyebrow">Balance &amp; locomotion</p>
+<h3><a href="projects/wbr.html">Wheel-biped simulation</a></h3>
+<p>A wheel-legged biped digital twin, now the base of a research paper on delay- and actuator-aware balance; the baseline is validated at 5.1, 6.4 and 7.5 kg.</p><ul class="tags" aria-label="Project tools"><li>MuJoCo</li><li>Simscape</li><li>LQR</li><li>Firmware-in-the-loop</li></ul></div>
+</article><article class="project-card">
+<a class="cover" href="projects/openarm.html" aria-label="Open OpenArm engineering handbook"><img src="media/openarm/clips/bimanual-handover.webp" alt="Two arms pick up, pass, and place a box in MuJoCo." loading="lazy" decoding="async"></a>
+<div class="card-copy"><p class="eyebrow">Manipulation &amp; contact</p>
+<h3><a href="projects/openarm.html">OpenArm engineering handbook</a></h3>
+<p>A simulated OpenArm pairs torque-controlled manipulation with a Simscape twin for checking joint dynamics and actuator demands.</p><ul class="tags" aria-label="Project tools"><li>MuJoCo</li><li>Simscape</li><li>Impedance / OSC</li><li>ACT / BC</li><li>CAN-FD</li></ul></div>
+</article><article class="project-card">
+<a class="cover" href="projects/px4.html" aria-label="Open PX4 flight verification"><img src="media/px4/clips/sih-ulog.webp" alt="MuJoCo replay of an archived PX4 ULog, not a Gazebo capture." loading="lazy" decoding="async"></a>
+<div class="card-copy"><p class="eyebrow">Flight dynamics &amp; verification</p>
+<h3><a href="projects/px4.html">PX4 flight verification</a></h3>
+<p>An independent quadrotor plant and sampled ESC model complement archived PX4 software-in-the-loop replays and a Simulink/Simscape cross-check.</p><ul class="tags" aria-label="Project tools"><li>PX4 SITL</li><li>SIH</li><li>Python plant</li><li>Simulink / Simscape</li></ul></div>
+</article></div>
+</section>
+<section class="shell section prose" id="all-projects" aria-labelledby="all-projects-title"><p class="eyebrow">Selected projects &amp; research</p><h2 id="all-projects-title">All projects</h2><ol class="cv-projects"><li><p class="eyebrow">01 <span aria-hidden="true">/</span> 01/2026 – Present</p><h3>Wheel-Biped Robot &amp; Digital Twin</h3><p>Research paper study on delay- and actuator-aware balance, built on a CAD-based digital twin; baseline validated at 5.1, 6.4 and 7.5 kg.</p><p class="cv-result">Simulated baseline: 10.6 dB gain margin and 11–15 ms linear delay margin across 5.1 / 6.4 / 7.5 kg, with Monte Carlo robustness tests.</p><p class="cv-links"><a href="projects/wbr.html">Project page</a> <a href="https://github.com/KaiserRichard/wheel-biped-sim">GitHub</a></p></li><li><p class="eyebrow">02 <span aria-hidden="true">/</span> 07/2026 – Present</p><h3>OpenArm Engineering Handbook</h3><p>Open, tool-based tutorial for a 7-DOF torque-controlled arm: kinematics, dynamics, impedance and operational-space control, CAN-FD timing.</p><p class="cv-links"><a href="projects/openarm.html">Project page</a></p></li><li><p class="eyebrow">03 <span aria-hidden="true">/</span> 07/2026 – Present</p><h3>PX4 Drone — Simulation &amp; Flight Verification</h3><p>PX4 software-in-the-loop flights scored against numeric gates, with power, wind, GNSS-loss and link-quality studies.</p><p class="cv-links"><a href="projects/px4.html">Project page</a></p></li><li><p class="eyebrow">04 <span aria-hidden="true">/</span> 09/2026 – Present</p><h3>Edge-AI Runtime &amp; RTP/RTCP Video</h3><p>Raspberry Pi 5 + STM32 FreeRTOS pipeline with FRESH/HOLD/FAILSAFE supervision and RTP/RTCP video streaming with edge inference.</p><p class="cv-result">Measured on hardware: latest-value delivery cut mean AI-result age from 0.623 s to 0.204 s (5 runs per setting); a killed heartbeat drives the STM32 to FAILSAFE in about 100 ms.</p><p class="cv-links"><a href="https://github.com/KaiserRichard/edge-ai-video-runtime">Runtime + RTP/RTCP repo</a> <a href="https://github.com/KaiserRichard/heterogeneous-edge-ai-os">OS project repo</a></p></li><li><p class="eyebrow">05 <span aria-hidden="true">/</span> 01/2026 – 06/2026</p><h3>Adaptive Traffic Light Control — Edge AI &amp; STM32</h3><p>Custom STM32 controller board, YOLO vehicle counting and green-time scheduling over a PLAN/ACK/STATUS UART protocol.</p><p class="cv-result">Validated: full PC-to-STM32 UART demo (PLAN/ACK/STATUS, FSM, traffic LEDs, countdown display); Raspberry Pi deployment still being benchmarked.</p><p class="cv-links"><a href="https://github.com/KaiserRichard/adaptive-traffic-light-control">GitHub</a></p></li><li><p class="eyebrow">06 <span aria-hidden="true">/</span> 2025 – 2026</p><h3>Energy-Aware GPU Scheduling &amp; MORL</h3><p>Scheduler-log analysis of a distributed GPU system and multi-objective RL trade-offs. Private repository.</p></li></ol></section>
+<section class="shell section next-band">
+<div><p class="eyebrow">Design only</p><h2>Electronics</h2><p>Browse the KiCad layouts, archived renders, and schematic studies.</p></div>
+<a class="button" href="progress/electronics.html">View electronics <span aria-hidden="true">→</span></a>
+</section>
+<section class="shell section latest-progress" id="latest-progress" aria-labelledby="latest-progress-title"><p class="eyebrow">Simulation &amp; design only</p><h2 id="latest-progress-title">Latest media</h2><div class="progress-latest-grid"><article class="progress-latest-card" data-entry="wbr-2026-11-30-control-link-telecommunications-study-can-fd-load-age-of-information-radio-stop-deadlines">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/telecom-control-links.mp4" poster="media/wbr/clips/telecom-control-links.webp" aria-labelledby="progress-wbr-2026-11-30-control-link-telecommunications-study-can-fd-load-age-of-information-radio-stop-deadlines"><span>Packet age under burst loss next to the simulated balance pitch.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-11-30">2026-11-30</time></p><h3 id="progress-wbr-2026-11-30-control-link-telecommunications-study-can-fd-load-age-of-information-radio-stop-deadlines"><a href="progress/wbr-2026-11-30-control-link-telecommunications-study-can-fd-load-age-of-information-radio-stop-deadlines.html">Control-link telecom study: CAN-FD load, age of information, radio stop deadlines</a></h3></div>
+</article><article class="progress-latest-card" data-entry="px4-2026-11-30-release-gate-offline-numeric-quick-start-ci-for-plant-and-esc-units-citation-and-sim-to-r">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/px4/clips/gazebo-x500-square.mp4" poster="media/px4/clips/gazebo-x500-square.webp" aria-labelledby="progress-px4-2026-11-30-release-gate-offline-numeric-quick-start-ci-for-plant-and-esc-units-citation-and-sim-to-r"><span>PX4 SITL x500 square flight in Gazebo.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">PX4 <span aria-hidden="true">/</span> <time datetime="2026-11-30">2026-11-30</time></p><h3 id="progress-px4-2026-11-30-release-gate-offline-numeric-quick-start-ci-for-plant-and-esc-units-citation-and-sim-to-r"><a href="progress/px4-2026-11-30-release-gate-offline-numeric-quick-start-ci-for-plant-and-esc-units-citation-and-sim-to-r.html">PX4 release gate, offline quick start and CI</a></h3></div>
+</article><article class="progress-latest-card" data-entry="wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/cad-model-turntable.mp4" poster="media/wbr/clips/cad-model-turntable.webp" aria-labelledby="progress-wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly"><span>Wheel-biped CAD assembly turntable in simulation.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly"><a href="progress/wbr-2026-11-29-wheel-biped-cad-model-and-mujoco-assembly.html">Wheel-biped CAD model and MuJoCo assembly</a></h3></div>
+</article><article class="progress-latest-card" data-entry="wbr-2026-11-29-mesh-free-domain-randomization-comparison">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/nominal-vs-worst.mp4" poster="media/wbr/clips/nominal-vs-worst.webp" aria-labelledby="progress-wbr-2026-11-29-mesh-free-domain-randomization-comparison"><span>Mesh-free domain-randomization comparison replay.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-wbr-2026-11-29-mesh-free-domain-randomization-comparison"><a href="progress/wbr-2026-11-29-mesh-free-domain-randomization-comparison.html">Mesh-free domain-randomization comparison</a></h3></div>
+</article><article class="progress-latest-card" data-entry="wbr-2026-11-29-communication-impairment-replay">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/wbr/clips/burst-run.mp4" poster="media/wbr/clips/burst-run.webp" aria-labelledby="progress-wbr-2026-11-29-communication-impairment-replay"><span>Communication-impairment replay.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-wbr-2026-11-29-communication-impairment-replay"><a href="progress/wbr-2026-11-29-communication-impairment-replay.html">Communication-impairment replay</a></h3></div>
+</article><article class="progress-latest-card" data-entry="px4-2026-11-29-simulation-first-project-gallery-refresh">
+<div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="media/px4/clips/sih-ulog.mp4" poster="media/px4/clips/sih-ulog.webp" aria-labelledby="progress-px4-2026-11-29-simulation-first-project-gallery-refresh"><span>Archived PX4 SIH ULog replay.</span></video></div>
+<div class="progress-card-copy"><p class="eyebrow">PX4 <span aria-hidden="true">/</span> <time datetime="2026-11-29">2026-11-29</time></p><h3 id="progress-px4-2026-11-29-simulation-first-project-gallery-refresh"><a href="progress/px4-2026-11-29-simulation-first-project-gallery-refresh.html">Simulation-first project gallery refresh</a></h3></div>
+</article></div></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
