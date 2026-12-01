@@ -388,3 +388,15 @@ body { background-image: radial-gradient(1100px 560px at 85% -8%, var(--glow), t
 @keyframes sl-pan-y{from{transform:translateY(0)}to{transform:translateY(calc(-100% + min(62vh,520px)))}}
 @keyframes sl-pan-x{from{transform:translateX(0)}to{transform:translateX(calc(-100% + min(88vw,760px)))}}
 @media (prefers-reduced-motion: reduce){.sl-img{animation:none!important}}
+
+/* contact row in the profile card */
+.me-contact{display:grid;gap:8px;margin-top:4px}
+.me-contact-title{margin:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.me-social{display:flex;gap:10px;flex-wrap:wrap}
+.me-social .soc{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--tile, rgba(255,255,255,.06));border:1px solid var(--line, rgba(255,255,255,.12));transition:transform .2s ease, box-shadow .2s ease}
+.me-social .soc:hover,.me-social .soc:focus-visible{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.me-social .sk-mask{width:20px;height:20px}
+.me-social .soc-mail{color:#0078d4}
+.me-social .soc-mail svg{width:22px;height:22px}
+.me-mail{margin:0;font-size:.85rem;color:var(--muted);user-select:all;overflow-wrap:anywhere}
+@media (prefers-reduced-motion: reduce){.me-social .soc{transition:none}}
