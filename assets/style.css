@@ -374,3 +374,17 @@ body { background-image: radial-gradient(1100px 560px at 85% -8%, var(--glow), t
 .sk-wide img { width: 100%; height: 100%; object-fit: contain; }
 .sk-wide { overflow: hidden; }
 .sk-wide img[alt="MuJoCo logo"] { transform: scale(1.9); }
+
+/* simulink_tour: auto-panning Simulink canvases */
+.sl-strip{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem}
+.sl-frame{flex:0 0 min(88%,760px);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.sl-view{height:min(62vh,520px);overflow:auto;border-radius:14px;background:#f4f6f9;box-shadow:var(--shadow, 0 8px 30px rgba(0,0,0,.25));outline-offset:3px}
+.sl-img{display:block;max-width:none}
+.sl-tall .sl-img{width:100%;height:auto;animation:sl-pan-y 60s ease-in-out infinite alternate}
+.sl-wide .sl-img{height:100%;width:auto;animation:sl-pan-x 45s ease-in-out infinite alternate}
+.sl-view:hover .sl-img,.sl-view:focus .sl-img{animation-play-state:paused}
+.sl-frame figcaption{display:flex;flex-direction:column;gap:.2rem}
+.sl-frame figcaption span{opacity:.8;font-size:.92rem}
+@keyframes sl-pan-y{from{transform:translateY(0)}to{transform:translateY(calc(-100% + min(62vh,520px)))}}
+@keyframes sl-pan-x{from{transform:translateX(0)}to{transform:translateX(calc(-100% + min(88vw,760px)))}}
+@media (prefers-reduced-motion: reduce){.sl-img{animation:none!important}}
