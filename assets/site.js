@@ -89,13 +89,25 @@
   function chartColors() {
     const styles = getComputedStyle(root);
     const color = name => styles.getPropertyValue(name).trim();
-    return {paper_bgcolor: color('--surface'), plot_bgcolor: color('--surface'),
-      'font.color': color('--fg'), 'xaxis.gridcolor': color('--line'), 'yaxis.gridcolor': color('--line'),
-      'xaxis.zerolinecolor': color('--line'), 'yaxis.zerolinecolor': color('--line')};
+    const axes = {gridcolor: color('--line'), zerolinecolor: color('--line')};
+    return {paper_bgcolor: color('--surface'), plot_bgcolor: color('--surface'), ink: color('--fg'), axes};
+  }
+
+  function traceColors() {
+    const styles = getComputedStyle(root);
+    return ['--fg', '--muted', '--chart-mid'].map(name => styles.getPropertyValue(name).trim());
   }
 
   function recolorCharts() {
-    for (const chart of graphs) window.Plotly.relayout(chart, chartColors());
+    const colors = traceColors();
+    const {ink, axes, ...surfaces} = chartColors();
+    for (const chart of graphs) {
+      const tracePalette = chart.data.map((trace, index) => colors[index % colors.length]);
+      window.Plotly.update(chart, {'marker.color': tracePalette, 'line.color': tracePalette}, {
+        ...surfaces, 'font.color': ink, 'xaxis.gridcolor': axes.gridcolor, 'yaxis.gridcolor': axes.gridcolor,
+        'xaxis.zerolinecolor': axes.zerolinecolor, 'yaxis.zerolinecolor': axes.zerolinecolor
+      });
+    }
   }
 
   theme.addEventListener('change', recolorCharts);
@@ -110,10 +122,13 @@
       loadPlotly().then(library => {
         const data = JSON.parse(section.querySelector('[data-chart]').textContent);
         graph.hidden = false;
-        return library.newPlot(graph, data.traces, {
-          autosize: true, margin: {l: 56, r: 14, t: 24, b: 72}, height: 350,
-          colorway: ['#d56530', '#2b8f92', '#8169b5'], font: {family: 'IBM Plex Sans, sans-serif'},
-          xaxis: {title: {text: data.x}, automargin: true}, yaxis: {title: {text: data.y}, automargin: true},
+        const traces = data.traces.map((trace, index) => trace.type === 'bar' ? trace :
+          {...trace, line: {dash: ['solid', 'dash', 'dot'][index % 3]}, marker: {symbol: ['circle', 'square', 'diamond'][index % 3]}});
+        const {ink, axes, ...surfaces} = chartColors();
+        return library.newPlot(graph, traces, {
+          ...surfaces, autosize: true, margin: {l: 56, r: 14, t: 40, b: 72}, height: 350,
+          colorway: traceColors(), font: {color: ink, family: getComputedStyle(root).getPropertyValue('--display').trim()},
+          xaxis: {...axes, title: {text: data.x}, automargin: true}, yaxis: {...axes, title: {text: data.y}, automargin: true},
           legend: {orientation: 'h', y: 1.12}
         }, {responsive: true, displaylogo: false, displayModeBar: false});
       }).then(() => {

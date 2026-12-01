@@ -7,7 +7,7 @@
 <meta name="description" content="Simulation-first robotics: a wheel biped, OpenArm, PX4 flight verification, and KiCad electronics.">
 
 <script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/style.css?v=20261201b">
+<link rel="stylesheet" href="assets/style.css?v=editorial">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <script src="assets/site.js" defer></script>
 </head>
@@ -32,16 +32,12 @@
   </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="home-title">
-<img src="media/wbr/clips/cad-obstacle.webp" alt="The CAD robot clears a raised obstacle in MuJoCo." loading="lazy" decoding="async" fetchpriority="high" class="hero-image">
-<div class="hero-copy shell">
+<header class="shell page-heading" aria-labelledby="home-title">
 <p class="eyebrow">Selected engineering work</p>
 <h1 id="home-title">Robotics portfolio</h1>
-<p>Balance, manipulation, and flight. Explore the simulations, control models, and electronics behind each robot.</p>
-<a class="button hero-button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-</div>
-<a class="hero-credit" href="projects/wbr.html#gallery">Wheel-biped obstacle replay <span aria-hidden="true">/</span> Simulation</a>
-</section>
+<p class="lede">Balance, manipulation, and flight. Explore the simulations, control models, and electronics behind each robot.</p>
+<a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+</header>
 <dl class="stats shell" aria-label="Portfolio totals"><div><dt>robots</dt><dd>3<!-- [COMPUTED] --></dd></div><div><dt>sim clips</dt><dd>67<!-- [COMPUTED] --></dd></div><div><dt>Simulink models</dt><dd>11<!-- [COMPUTED] --></dd></div><div><dt>KiCad boards</dt><dd>4<!-- [COMPUTED] --></dd></div></dl>
 <section class="shell section" id="projects" aria-labelledby="projects-title">
 <p class="eyebrow">Project archive</p><h2 id="projects-title">Robots in simulation</h2>
@@ -61,6 +57,10 @@
 <h3><a href="projects/px4.html">PX4 flight verification</a></h3>
 <p>An independent quadrotor plant and sampled ESC model complement archived PX4 software-in-the-loop replays and a Simulink/Simscape cross-check.</p><ul class="tags" aria-label="Project tools"><li>PX4 SITL</li><li>SIH</li><li>Python plant</li><li>Simulink / Simscape</li></ul></div>
 </article></div>
+<figure class="project-cover archive-replay">
+<img src="media/wbr/clips/cad-obstacle.webp" alt="The CAD robot clears a raised obstacle in MuJoCo." loading="lazy" decoding="async">
+<figcaption><a href="projects/wbr.html#gallery">Wheel-biped obstacle replay <span aria-hidden="true">/</span> Simulation</a></figcaption>
+</figure>
 </section>
 <section class="shell section prose" id="all-projects" aria-labelledby="all-projects-title"><p class="eyebrow">Selected projects &amp; research</p><h2 id="all-projects-title">All projects</h2><ol class="cv-projects"><li><p class="eyebrow">01 <span aria-hidden="true">/</span> 01/2026 – Present</p><h3>Wheel-Biped Robot &amp; Digital Twin</h3><p>Research paper study on delay- and actuator-aware balance, built on a CAD-based digital twin; baseline validated at 5.1, 6.4 and 7.5 kg.</p><p class="cv-result">Simulated baseline: 10.6 dB gain margin and 11–15 ms linear delay margin across 5.1 / 6.4 / 7.5 kg, with Monte Carlo robustness tests.</p><p class="cv-links"><a href="projects/wbr.html">Project page</a> <a href="https://github.com/KaiserRichard/wheel-biped-sim">GitHub</a> <a href="https://tnkr.ai/projects/central-docs/283158b2-2fb7-475d-be9a-ff1e3a50238b">3D CAD (Tnkr)</a></p></li><li><p class="eyebrow">02 <span aria-hidden="true">/</span> 07/2026 – Present</p><h3>OpenArm Engineering Handbook</h3><p>Open, tool-based tutorial for a 7-DOF torque-controlled arm: kinematics, dynamics, impedance and operational-space control, CAN-FD timing.</p><p class="cv-links"><a href="projects/openarm.html">Project page</a></p></li><li><p class="eyebrow">03 <span aria-hidden="true">/</span> 07/2026 – Present</p><h3>PX4 Drone — Simulation &amp; Flight Verification</h3><p>PX4 software-in-the-loop flights scored against numeric gates, with power, wind, GNSS-loss and link-quality studies.</p><p class="cv-links"><a href="projects/px4.html">Project page</a></p></li><li><p class="eyebrow">04 <span aria-hidden="true">/</span> 09/2026 – Present</p><h3>Edge-AI Runtime &amp; RTP/RTCP Video</h3><p>Raspberry Pi 5 + STM32 FreeRTOS pipeline with FRESH/HOLD/FAILSAFE supervision and RTP/RTCP video streaming with edge inference.</p><p class="cv-result">Measured on hardware: latest-value delivery cut mean AI-result age from 0.623 s to 0.204 s (5 runs per setting); a killed heartbeat drives the STM32 to FAILSAFE in about 100 ms.</p><p class="cv-links"><a href="https://github.com/KaiserRichard/edge-ai-video-runtime">Runtime + RTP/RTCP repo</a> <a href="https://github.com/KaiserRichard/heterogeneous-edge-ai-os">OS project repo</a></p></li><li><p class="eyebrow">05 <span aria-hidden="true">/</span> 01/2026 – 06/2026</p><h3>Adaptive Traffic Light Control — Edge AI &amp; STM32</h3><p>Custom STM32 controller board, YOLO vehicle counting and green-time scheduling over a PLAN/ACK/STATUS UART protocol.</p><p class="cv-result">Validated: full PC-to-STM32 UART demo (PLAN/ACK/STATUS, FSM, traffic LEDs, countdown display); Raspberry Pi deployment still being benchmarked.</p><p class="cv-links"><a href="https://github.com/KaiserRichard/adaptive-traffic-light-control">GitHub</a></p></li><li><p class="eyebrow">06 <span aria-hidden="true">/</span> 2025 – 2026</p><h3>Energy-Aware GPU Scheduling &amp; MORL</h3><p>Scheduler-log analysis of a distributed GPU system and multi-objective RL trade-offs. Private repository.</p></li></ol></section>
 <section class="shell section next-band">
