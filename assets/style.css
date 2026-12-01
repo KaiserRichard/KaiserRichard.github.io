@@ -312,3 +312,4 @@ h3 { font-size: 1.43rem; }
 .me-num { font-family: var(--mono); color: var(--accent); margin-right: 10px; font-size: .9rem; }
 .me-tech { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin: 6px 0 0; }
 .me-proj ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.me-note { color: var(--muted); max-width: 70ch; margin: 0 0 16px; font-style: italic; }
