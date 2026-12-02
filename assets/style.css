@@ -393,3 +393,5 @@ h3 { font-size: 1.43rem; }
 .me-1col { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
 @media (max-width: 820px) { .hero2 { grid-template-columns: minmax(0, 1fr); } .hero2-photo { justify-self: start; max-width: 340px; } }
 
+.sl-fit .sl-view{height:auto;overflow:visible;background:#f5f7fb}
+.sl-fit .sl-img{width:100%;height:auto;max-width:100%;animation:none}
