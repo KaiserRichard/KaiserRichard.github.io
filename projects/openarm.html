@@ -134,6 +134,14 @@
 <video autoplay loop muted playsinline preload="none" poster="../media/openarm/clips/gravity-hold-verification.webp" data-src="../media/openarm/clips/gravity-hold-verification.mp4" controls aria-labelledby="clip-gravity-hold-verification"></video>
 <figcaption><span class="eyebrow">Simulation</span><strong id="clip-gravity-hold-verification">Verification replay: gravity hold</strong>
 <p>Verification archive view of the gravity-compensated hold.</p><a href="../media/openarm/clips/gravity-hold-verification.mp4">Open MP4<span class="visually-hidden">: Verification replay: gravity hold</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="bc-vs-scripted-verification">
+<video autoplay loop muted playsinline preload="none" poster="../media/openarm/clips/bc-vs-scripted-verification.webp" data-src="../media/openarm/clips/bc-vs-scripted-verification.mp4" controls aria-labelledby="clip-bc-vs-scripted-verification"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-bc-vs-scripted-verification">State-only behavior cloning: pick-and-place simulation</strong>
+<p>Simulation replay comparing state-only behavior cloning with a scripted pick-and-place controller.</p><a href="../media/openarm/clips/bc-vs-scripted-verification.mp4">Open MP4<span class="visually-hidden">: State-only behavior cloning: pick-and-place simulation</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="compliance">
+<video autoplay loop muted playsinline preload="none" poster="../media/openarm/clips/compliance.webp" data-src="../media/openarm/clips/compliance.mp4" controls aria-labelledby="clip-compliance"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-compliance">Force-pulse compliance simulation</strong>
+<p>Simulation replay comparing the arm response to force pulses at different impedance stiffness settings and with joint control.</p><a href="../media/openarm/clips/compliance.mp4">Open MP4<span class="visually-hidden">: Force-pulse compliance simulation</span></a></figcaption>
 </figure></div>
 <details class="disclosure"><summary>Simulation stills</summary><div class="media-grid"><figure class="tile "><!-- [FROM FILE: openarm-handbook-clean/results/DEMO/hero.png] -->
 <a href="../media/openarm/stills/hero.png" aria-label="Open full image: Cartesian tracking demo still"><img src="../media/openarm/stills/hero.png" alt="Cartesian tracking demo still" loading="lazy" decoding="async"></a>
@@ -165,6 +173,9 @@
 </figure><figure class="tile "><!-- [FROM FILE: openarm-handbook-clean/media/stills/reach-push.png] -->
 <a href="../media/openarm/stills/reach-push.png" aria-label="Open full image: Reach and push task still"><img src="../media/openarm/stills/reach-push.png" alt="Reach and push task still" loading="lazy" decoding="async"></a>
 <figcaption><strong>Reach and push task still</strong><a href="../media/openarm/stills/reach-push.png">Open full image<span class="visually-hidden">: Reach and push task still</span></a></figcaption>
+</figure><figure class="tile "><!-- [FROM FILE: openarm-handbook-clean/experiments/OA21/results/compliance_hero.png] -->
+<a href="../media/openarm/stills/compliance-hero.png" aria-label="Open full image: Force-pulse response in simulation"><img src="../media/openarm/stills/compliance-hero.png" alt="Force-pulse response in simulation" loading="lazy" decoding="async"></a>
+<figcaption><strong>Force-pulse response in simulation</strong><a href="../media/openarm/stills/compliance-hero.png">Open full image<span class="visually-hidden">: Force-pulse response in simulation</span></a></figcaption>
 </figure></div></details></section>
 <section class="shell section prose" id="problem"><h2>Problem</h2><p>A tracking controller can have small Cartesian position error and still miss the required tool orientation. Contact, actuation limits, and network delay also need separate checks.</p></section>
 <section class="shell section" id="approach"><h2>Approach</h2><ul class="approach-list"><li><strong>MuJoCo</strong> replays Cartesian impedance, operational-space control, contact fixtures, two-arm handover, and learned policies.</li><li><strong>Simscape Multibody and Simulink</strong> compare prescribed-motion inverse dynamics, model current-limited actuated tracking, and exercise field-oriented control and delayed teleoperation.</li><li><strong>KiCad</strong> captures a dual CAN-FD to USB interface layout and separate schematic studies; none was fabricated.</li></ul>
@@ -373,6 +384,12 @@
 </figure><figure class="tile plot"><!-- [FROM FILE: openarm-handbook-clean/results/OA14/fault_matrix.png] -->
 <a href="../media/openarm/plots/fault-matrix.png" aria-label="Open full figure: Simulated command admission"><img src="../media/openarm/plots/fault-matrix.png" alt="Simulated command admission" loading="lazy" decoding="async"></a>
 <figcaption><strong>Simulated command admission</strong><a href="../media/openarm/plots/fault-matrix.png">Open full figure<span class="visually-hidden">: Simulated command admission</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: openarm-handbook-clean/experiments/OA19/results/success_bars.png] -->
+<a href="../media/openarm/plots/success-bars.png" aria-label="Open full figure: Held-out pick-and-place success in simulation"><img src="../media/openarm/plots/success-bars.png" alt="Held-out pick-and-place success in simulation" loading="lazy" decoding="async"></a>
+<figcaption><strong>Held-out pick-and-place success in simulation</strong><a href="../media/openarm/plots/success-bars.png">Open full figure<span class="visually-hidden">: Held-out pick-and-place success in simulation</span></a></figcaption>
+</figure><figure class="tile plot"><!-- [FROM FILE: openarm-handbook-clean/experiments/OA21/results/deflection_vs_stiffness.png] -->
+<a href="../media/openarm/plots/deflection-vs-stiffness.png" aria-label="Open full figure: Simulated peak tool deflection versus stiffness"><img src="../media/openarm/plots/deflection-vs-stiffness.png" alt="Simulated peak tool deflection versus stiffness" loading="lazy" decoding="async"></a>
+<figcaption><strong>Simulated peak tool deflection versus stiffness</strong><a href="../media/openarm/plots/deflection-vs-stiffness.png">Open full figure<span class="visually-hidden">: Simulated peak tool deflection versus stiffness</span></a></figcaption>
 </figure></div></details>
 </section>
 <section class="shell section" id="lessons"><h2>What failed / lessons</h2><div class="lessons"><div><!-- [FROM FILE: openarm-handbook-clean/README.md] --><h3>Orientation needed its own gate</h3><p>The original operational-space controller missed the 0.02 rad orientation gate on every frozen path. Corrected results apply to contact-free tracking and do not qualify contact tasks.</p></div><div><!-- [FROM FILE: openarm-handbook-clean/README.md] --><h3>A fixture replay is not a task score</h3><p>The peg, wipe, and grasp fixture clips are unscored scene checks. Bus occupancy and execution time limits are modeled, not measured.</p></div><div><!-- [FROM FILE: openarm-handbook-clean/README.md] --><h3>Prescribed motion is not actuated tracking</h3><p>The Mechanics Explorer showcase is an archived export of prescribed motion. The actuated-twin clip draws archived joint positions; neither is footage of a physical arm.</p></div></div></section>
