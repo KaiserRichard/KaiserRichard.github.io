@@ -777,18 +777,12 @@
 <figcaption><strong>Sensor packets</strong><a href="../media/wbr/diagrams/M16/M16_real_sensor_packets.png">Click to view full diagram<span class="visually-hidden">: Sensor packets</span></a></figcaption>
 </figure></div></details></div></section>
 <section class="shell section" id="simulink"><h2>Simulink canvases</h2>
-<p class="section-intro">The real model canvases (MATLAB R2026b, Simulink + Simscape), re-routed with orthogonal wiring and named main signals. Each layout change passed an equivalence check: every logged signal identical to the original model. Scroll sideways for more.</p>
-<div class="sl-strip"><figure class="sl-frame sl-fit">
-<div class="sl-view" tabindex="0" aria-label="Full-robot estimator loop"><img class="sl-img" src="../media/wbr/simulink/m13-root.webp" alt="Simulink model diagram, Full-robot estimator loop" loading="lazy" decoding="async"></div>
-<figcaption><strong>Full-robot estimator loop</strong><span>Root canvas: Sensors, Estimator, Controller, Actuators and Plant left to right, Mission and Power below, feedback along the bottom.</span><a class="text-link" href="../media/wbr/simulink/m13-root.webp">Open full size</a></figcaption></figure><figure class="sl-frame sl-fit">
-<div class="sl-view" tabindex="0" aria-label="Nominal mission loop"><img class="sl-img" src="../media/wbr/simulink/m14-root.webp" alt="Simulink model diagram, Nominal mission loop" loading="lazy" decoding="async"></div>
-<figcaption><strong>Nominal mission loop</strong><span>The full-robot model set up for the nominal mission scenario, same root layout.</span><a class="text-link" href="../media/wbr/simulink/m14-root.webp">Open full size</a></figcaption></figure><figure class="sl-frame sl-fit">
-<div class="sl-view" tabindex="0" aria-label="Estimator"><img class="sl-img" src="../media/wbr/simulink/m13-estimator.webp" alt="Simulink model diagram, Estimator" loading="lazy" decoding="async"></div>
-<figcaption><strong>Estimator</strong><span>IMU and encoder packets through separate delay channels into the packet estimator, with workspace logs.</span><a class="text-link" href="../media/wbr/simulink/m13-estimator.webp">Open full size</a></figcaption></figure><figure class="sl-frame sl-fit">
-<div class="sl-view" tabindex="0" aria-label="Controller"><img class="sl-img" src="../media/wbr/simulink/m13-controller.webp" alt="Simulink model diagram, Controller" loading="lazy" decoding="async"></div>
-<figcaption><strong>Controller</strong><span>Sampled estimate and readiness into the balance controller; outputs split to the torque channels.</span><a class="text-link" href="../media/wbr/simulink/m13-controller.webp">Open full size</a></figcaption></figure><figure class="sl-frame sl-fit">
-<div class="sl-view" tabindex="0" aria-label="Sensors"><img class="sl-img" src="../media/wbr/simulink/m13-sensors.webp" alt="Simulink model diagram, Sensors" loading="lazy" decoding="async"></div>
-<figcaption><strong>Sensors</strong><span>Sensor block producing the IMU and encoder packets.</span><a class="text-link" href="../media/wbr/simulink/m13-sensors.webp">Open full size</a></figcaption></figure></div></section>
+<p class="section-intro">The real model canvases (MATLAB R2026b, Simulink + Simscape), every block on one canvas with orthogonal wiring; the layout was checked to leave every logged signal unchanged. They pan on their own; hover to pause, scroll to explore.</p>
+<div class="sl-strip"><figure class="sl-frame sl-tall">
+<div class="sl-view" tabindex="0" aria-label="Full-robot estimator loop"><img class="sl-img" src="../media/wbr/simulink/full-robot-loop.webp" alt="Simulink model diagram, Full-robot estimator loop" loading="lazy" decoding="async"></div>
+<figcaption><strong>Full-robot estimator loop</strong><span>Sensors, packet delays, estimator, balance controller, drive bank, battery and the Simscape Multibody plant in one Simulink canvas.</span><a class="text-link" href="../media/wbr/simulink/full-robot-loop.webp">Open full size</a></figcaption></figure><figure class="sl-frame sl-tall">
+<div class="sl-view" tabindex="0" aria-label="Nominal mission loop"><img class="sl-img" src="../media/wbr/simulink/nominal-mission-loop.webp" alt="Simulink model diagram, Nominal mission loop" loading="lazy" decoding="async"></div>
+<figcaption><strong>Nominal mission loop</strong><span>The full-robot model set up for the nominal mission scenario, on one canvas.</span><a class="text-link" href="../media/wbr/simulink/nominal-mission-loop.webp">Open full size</a></figcaption></figure></div></section>
 <section class="shell section" id="results"><h2>Results</h2>
 <p class="section-intro">Archived simulation evidence from the project; not physical validation.</p>
 <dl class="metrics"><div class="metric" data-metric><!-- [FROM FILE: wheel-biped-sim/docs/RESULTS.md] --><dt>Simscape mission</dt>
