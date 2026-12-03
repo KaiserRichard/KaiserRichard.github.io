@@ -433,15 +433,16 @@ a.tl-label:hover .tl-name { color: var(--accent); text-decoration: underline; }
 .tl-love-label { color: var(--tl-silver-ink); }
 .tl-love-name { font-size: .86rem; font-weight: 600; }
 .tl-love-period { font: .7rem/1.3 var(--mono); color: var(--muted); }
-.tl-love-line { position: absolute; top: 0; height: 34px; padding: 0; border: 0; background: none; cursor: help; color: var(--tl-silver-ink); --gap: 84px; }
-.tl-love-seg { position: absolute; top: 15px; height: 5px; border-radius: 999px; background: linear-gradient(180deg, var(--tl-silver-ink), var(--tl-silver)); }
+.tl-love-line { position: absolute; top: 0; height: 34px; padding: 0; border: 0; background: none; cursor: help; color: var(--tl-silver-ink); --gap: 70px; }
+.tl-love-seg { position: absolute; top: 16px; height: 0; border-top: 2px dashed var(--tl-silver); }
 .tl-love-seg-a { left: 0; width: calc(var(--break) - var(--gap)); }
 .tl-love-seg-b { left: calc(var(--break) + var(--gap)); right: 0; }
 .tl-love-seg-full { left: 0; right: 0; }
-.tl-love-seg-a::after, .tl-love-seg-b::before { content: ""; position: absolute; top: -4px; width: 3px; height: 13px; border-radius: 2px; background: var(--tl-silver); }
-.tl-love-seg-a::after { right: -1px; }
-.tl-love-seg-b::before { left: -1px; }
-.tl-love-gap { position: absolute; top: 5px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font: 600 .7rem/1 var(--mono); letter-spacing: .04em; }
+.tl-love-gap { position: absolute; top: 4px; height: 26px; width: calc(var(--gap) * 2); transform: translateX(-50%); display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; font: 600 .7rem/1 var(--mono); letter-spacing: .04em; isolation: isolate; }
+.tl-love-gap::before { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; border-top: 2px dashed var(--tl-silver); z-index: -1; }
+.tl-love-gap > * { background: var(--bg-2); }
+.tl-love-gap .tl-heart { padding: 0 1px 0 4px; box-sizing: content-box; }
+.tl-love-gap .tl-love-status { padding: 0 4px 0 1px; }
 .tl-heart { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tl-love-line:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .tl-joke { margin: 10px 2px 0; color: var(--muted); font-size: .92rem; }
@@ -455,6 +456,7 @@ a.tl-label:hover .tl-name { color: var(--accent); text-decoration: underline; }
   .tl-name { font-size: .78rem; }
   .tl-label { padding-inline: 10px 8px; }
   .tl-dates, .tl-love-period { font-size: .62rem; white-space: nowrap; }
+  .tl-love-line { --gap: 66px; }
 }
 @media (prefers-reduced-motion: reduce) { .tl-bar { transition: none; } .tl-bar:hover, .tl-bar:focus-visible { transform: none; } }
 

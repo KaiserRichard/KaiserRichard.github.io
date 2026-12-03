@@ -214,5 +214,14 @@
   if (love) root.appendChild(el('p', 'tl-joke', love.joke));
   root.appendChild(tip);
   // Start scrolled to the present on narrow screens.
-  requestAnimationFrame(() => { scroll.scrollLeft = scroll.scrollWidth; });
+  requestAnimationFrame(() => {
+    scroll.scrollLeft = scroll.scrollWidth;
+    // Keep the Love Life break clear of the sticky label column.
+    const gap = root.querySelector('.tl-love-gap');
+    const label = root.querySelector('.tl-love-label');
+    if (gap && label) {
+      const hidden = label.getBoundingClientRect().right - gap.getBoundingClientRect().left + 6;
+      if (hidden > 0) scroll.scrollLeft -= hidden;
+    }
+  });
 })();
