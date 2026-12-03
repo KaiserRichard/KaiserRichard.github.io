@@ -491,3 +491,6 @@ textarea.gb-input { resize: vertical; min-height: 112px; }
 .gb-text { margin: 6px 0 0; white-space: pre-wrap; font-size: .95rem; }
 .gb-empty { margin: 0; padding: 28px 18px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
 @media (max-width: 820px) { .gb-layout { grid-template-columns: minmax(0, 1fr); } }
+.tl-pause { position: absolute; top: 4px; height: 26px; display: grid; place-items: center; background: var(--bg-2); color: var(--muted); font: .64rem/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; pointer-events: none; }
+.tl-pause::before { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; border-top: 2px dashed var(--accent); opacity: .5; z-index: -1; }
+.tl-pause { isolation: isolate; }

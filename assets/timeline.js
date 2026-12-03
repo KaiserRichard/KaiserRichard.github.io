@@ -133,7 +133,10 @@
   });
   scroll.addEventListener('scroll', hideTip, {passive: true});
 
-  const rows = [...cfg.projects].sort((a, b) => idx({y: a.start.y, m: a.start.m || 1}) - idx({y: b.start.y, m: b.start.m || 1}));
+  // Newest first: latest start on top; on equal starts, the one that ends later (or is still active) first.
+  const startKey = p => idx({y: p.start.y, m: p.start.m || 1});
+  const endKey = p => (p.end ? idx({y: p.end.y, m: p.end.m || 12}) : Infinity);
+  const rows = [...cfg.projects].sort((a, b) => startKey(b) - startKey(a) || endKey(b) - endKey(a));
   for (const p of rows) {
     const active = !p.end || (p.precision !== 'year' && idx(p.end) >= nowIndex);
     const approx = p.precision === 'year';
@@ -151,13 +154,22 @@
     bar.href = p.href;
     bar.style.left = pct(a);
     bar.style.width = pct(b - a);
-    bar.setAttribute('aria-label', `${p.name}: ${dates}, ${status}`);
+    const pauses = (p.pauses || []).map(q => ({...q, text: `Paused ${fmt(q.start)} – ${fmt(q.end)}${q.reason ? ` (${q.reason})` : ''}`}));
+    bar.setAttribute('aria-label', `${p.name}: ${dates}, ${status}${pauses.map(q => `; ${q.text}`).join('')}`);
     bindTip(bar, () => {
-      const lines = [el('strong', '', p.name), el('span', 'tl-tip-dates', dates), el('span', 'tl-tip-status', status)];
+      const lines = [el('strong', '', p.name), el('span', 'tl-tip-dates', dates), el('span', 'tl-tip-status', status),
+                     ...pauses.map(q => el('span', 'tl-tip-dates', q.text))];
       if (p.note) lines.push(el('span', 'tl-tip-note', p.note));
       return lines;
     });
     track.appendChild(bar);
+    for (const q of pauses) {  // a visible break in the bar, drawn over it
+      const gap = el('span', 'tl-pause', q.reason || '');
+      gap.setAttribute('aria-hidden', 'true');
+      gap.style.left = pct(idx(q.start) / total);
+      gap.style.width = pct((idx(q.end) + 1 - idx(q.start)) / total);
+      track.appendChild(gap);
+    }
     row.appendChild(track);
     body.appendChild(row);
   }
