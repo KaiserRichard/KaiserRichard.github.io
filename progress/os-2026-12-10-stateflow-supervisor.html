@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stateflow supervisor tests and November replays | Robotics Portfolio</title>
+<meta name="description" content="The OS course supervisor runs in Stateflow at 1 kHz. It can enter HOLD and latch FAILSAFE. An explicit rearm request clears the latch once the inputs have stayed healthy. All 8 designed scenarios passed. Selected transitions in the November hardware replays matched within 0.11 ms.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">OS course <span aria-hidden="true">/</span> <time datetime="2026-12-10">2026-12-10</time></p><h1 id="entry-os-2026-12-10-stateflow-supervisor">Stateflow supervisor tests and November replays</h1><p class="lede">The OS course supervisor runs in Stateflow at 1 kHz. It can enter HOLD and latch FAILSAFE. An explicit rearm request clears the latch once the inputs have stayed healthy. All 8 designed scenarios passed. Selected transitions in the November hardware replays matched within 0.11 ms.</p><p class="progress-meta"><span>done</span> <span aria-hidden="true">·</span> Stateflow</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/telecom.html">Telecommunications</a></li></ul></header>
+<section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation / design view</h2><img class="progress-media" src="../media/os/progress/november-fault-replay.png" alt="The November replay compares the chart&#x27;s HOLD and FAILSAFE transitions with the board&#x27;s event times." loading="lazy" decoding="async"></section>
+
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Plots and diagrams</h2><div class="media-grid"><figure class="tile plot"><a href="../media/os/progress/november-fault-replay.png"><img src="../media/os/progress/november-fault-replay.png" alt="Stateflow and board transitions in a November replay" loading="lazy" decoding="async"></a><figcaption><strong>Stateflow and board transitions in a November replay</strong><a href="../media/os/progress/november-fault-replay.png">Open full evidence</a></figcaption></figure></div><ul class="evidence-links"></ul></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">Designed scenarios</th><td>8/8 pass</td><td>The tests check transitions, latch behavior and rearm.</td></tr><tr><th scope="row">November replay timing difference</th><td>Within 0.11 ms</td><td>Comparison uses selected transitions and reconstructed heartbeats.</td></tr></tbody></table></div></section>
+<section class="shell section" aria-labelledby="log-title"><details class="disclosure"><summary id="log-title">Sanitized log excerpt</summary><pre class="log-excerpt">Fresh inputs alone leave FAILSAFE latched. After the healthy interval, the rearm request returns the chart to INIT.</pre></details></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

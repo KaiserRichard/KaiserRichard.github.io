@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 8 ms delay redesign still fails the roll check | Robotics Portfolio</title>
+<meta name="description" content="The native Simscape check leaves the 8 ms redesign failed. The evidence points to a closed-loop roll oscillation near 16.5 Hz. A pulse with the controller off did not produce sustained ringing in that band. A roll notch moved the peak to 12.70 Hz, but the oscillation still grew. Next, model the sampled estimator and changing wheel contact.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-12-10">2026-12-10</time></p><h1 id="entry-wbr-2026-12-10-delay-roll-mode">The 8 ms delay redesign still fails the roll check</h1><p class="lede">The native Simscape check leaves the 8 ms redesign failed. The evidence points to a closed-loop roll oscillation near 16.5 Hz. A pulse with the controller off did not produce sustained ringing in that band. A roll notch moved the peak to 12.70 Hz, but the oscillation still grew. Next, model the sampled estimator and changing wheel contact.</p><p class="progress-meta"><span>done</span> <span aria-hidden="true">·</span> MATLAB, Simscape</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/telecom.html">Telecommunications</a></li></ul></header>
+<section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation / design view</h2><div class="progress-media progress-media-empty"><span>Text update</span></div></section>
+
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Plots and diagrams</h2><p class="section-intro">No plot is attached to this unit; the project results page carries the wider evidence set.</p><ul class="evidence-links"><li><a href="../progress/wbr-2026-12-09-delay-root-cause.html">Previous delay study</a></li></ul></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">Archived redesign roll peak before clipping</th><td>16.42 Hz</td><td>Native roll-rate trace, reprocessed with corrected angles.</td></tr><tr><th scope="row">Roll peak with the notch</th><td>12.70 Hz</td><td>Pre-clip peak in the native run. Roll still grew.</td></tr></tbody></table></div></section>
+<section class="shell section" aria-labelledby="log-title"><details class="disclosure"><summary id="log-title">Sanitized log excerpt</summary><pre class="log-excerpt">The controller-off pulse did not reproduce the sustained roll oscillation. The native notch run failed the clipping and angle checks.</pre></details></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
