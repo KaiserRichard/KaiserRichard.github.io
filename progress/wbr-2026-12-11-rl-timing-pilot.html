@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every command order survived the first RL timing pilot | Robotics Portfolio</title>
+<meta name="description" content="The preregistered comparison for a policy with no observation history met the below-threshold rule. A follow-up found a survival ceiling across the entire pushed panel.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-12-11">2026-12-11</time></p><h1 id="entry-wbr-2026-12-11-rl-timing-pilot">Every command order survived the first RL timing pilot</h1><p class="progress-meta"><span>Simulation only</span> <span aria-hidden="true">·</span> MuJoCo, PPO</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/ai.html">AI</a></li><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/telecom.html">Telecommunications</a></li></ul></header>
+<section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation</h2><figure class="tile wide"><img class="progress-media" src="../media/wbr/progress/timing-pilot-survival.png" alt="Survival bars reach 100 percent for every plotted command order and phase." loading="lazy" decoding="async"><figcaption>All 36 order and phase conditions reached 100% survival in the plotted passes. <a href="../media/wbr/progress/timing-pilot-survival.png">Open full figure</a></figcaption></figure></section>
+<section class="shell section prose" aria-labelledby="writeup-title"><h2 id="writeup-title">What the simulation showed</h2><p>The preregistered test compared command orders using three independently trained policies, two torso mass and inertia variants, and eight matched resets. All policies passed nominal validation. The difference in pushed survival between the nominated easy and hard orders was 0.00 percentage points, with a recorded 95% interval of [0.00, 0.00], at both time resolutions. This met the registered rule for an effect below the 10-point engineering threshold.</p><p>The exploratory follow-up found 8/8 survivors in every pushed cell. The push raised mean peak pitch by 1.404 mrad versus matching clean runs at the primary resolution, but survival could not rank the orders. The zero-width interval reflects the tied observations. The result leaves order effects under stronger or different pushes open.</p></section>
+
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Plots and data</h2><div class="media-grid"><figure class="tile plot"><a href="../media/wbr/progress/timing-pilot-selection.png"><img src="../media/wbr/progress/timing-pilot-selection.png" alt="Training and preregistered survival contrast" loading="lazy" decoding="async"></a><figcaption><strong>Training and preregistered survival contrast</strong><a href="../media/wbr/progress/timing-pilot-selection.png">Open full evidence</a></figcaption></figure><figure class="tile plot"><a href="../media/wbr/progress/timing-pilot-survival-ceiling.png"><img src="../media/wbr/progress/timing-pilot-survival-ceiling.png" alt="The survival ceiling in all 648 pushed cells" loading="lazy" decoding="async"></a><figcaption><strong>The survival ceiling in all 648 pushed cells</strong><a href="../media/wbr/progress/timing-pilot-survival-ceiling.png">Open full evidence</a></figcaption></figure><figure class="tile plot"><a href="../media/wbr/progress/timing-pilot-order-contrasts.png"><img src="../media/wbr/progress/timing-pilot-order-contrasts.png" alt="Exploratory pitch and torque contrasts" loading="lazy" decoding="async"></a><figcaption><strong>Exploratory pitch and torque contrasts</strong><a href="../media/wbr/progress/timing-pilot-order-contrasts.png">Open full evidence</a></figcaption></figure></div><ul class="evidence-links"><li><a href="../media/wbr/progress/timing-pilot-survival-cells.txt">Pushed survival and recovery by condition (tab-separated text)</a></li></ul></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">Preregistered survival contrast</th><td>0.00 percentage points</td><td>95% interval [0.00, 0.00] at both 200 and 100 µs with serial stalls enabled.</td></tr><tr><th scope="row">Primary pushed survival</th><td>1,728/1,728</td><td>The 20 N fore-aft push lasted 40 ms.</td></tr><tr><th scope="row">Survival ceiling</th><td>648/648 cells at 8/8</td><td>Across primary, finer-step and stall-free pushed passes. Resets were matched across conditions.</td></tr><tr><th scope="row">Matched push response</th><td>+1.404 mrad peak pitch</td><td>Whole-episode peak pitch, pushed minus clean, with a 95% interval of [0.972, 1.777] mrad.</td></tr></tbody></table></div></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

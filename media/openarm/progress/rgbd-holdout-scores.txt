@@ -1,0 +1,65 @@
+scene	arm	actual_class	eligible	hidden_fraction	admit	error_mm	task_started	task_success	eligible_e2e_success	true_center_pick_success
+1	clean	clear	True	0.0	True	0.01538304183992457	True	True	True	True
+1	shifted	clear	True	0.0	True	0.07474219837937898	True	True	True	True
+2	clean	partial	True	0.004044489383215333	True	0.08344904161070638	True	True	True	True
+2	shifted	partial	True	0.004044489383215333	True	0.08109212405435268	True	True	True	True
+3	clean	clear	True	0.0	True	0.00706687031970526	True	True	True	True
+3	shifted	clear	True	0.0	True	0.051364013578428555	True	True	True	True
+4	clean	clear	True	0.0	True	0.010355693225455343	True	True	True	True
+4	shifted	clear	True	0.0	True	0.049794490062433874	True	True	True	True
+5	clean	partial	True	0.024254674077817118	True	0.5450597560818174	True	True	True	True
+5	shifted	partial	True	0.024254674077817118	True	0.5870363646113876	True	True	True	True
+6	clean	clear	True	0.0	True	0.006316361460037991	True	True	True	True
+6	shifted	clear	True	0.0	True	0.0733615961108743	True	True	True	True
+7	clean	clear	True	0.0	True	0.01475784069552752	True	True	True	True
+7	shifted	clear	True	0.0	True	0.044219049891126926	True	True	True	True
+8	clean	partial	True	0.006575619625695528	True	0.15063227696696374	True	True	True	True
+8	shifted	partial	True	0.006575619625695528	True	0.14204202451280526	True	True	True	True
+9	clean	clear	True	0.0	True	0.006454104454408302	True	False	False	False
+9	shifted	clear	True	0.0	True	0.04441700848174356	True	False	False	False
+10	clean	clear	True	0.0	True	0.01521976421537907	True	True	True	True
+10	shifted	clear	True	0.0	True	0.006459742441672278	True	True	True	True
+11	clean	clear	True	0.0	True	0.10401162665945417	True	True	True	True
+11	shifted	clear	True	0.0	True	0.13884337203699004	True	True	True	True
+12	clean	partial	True	0.07283763277693478	True	1.2660262247305618	True	True	True	True
+12	shifted	partial	True	0.07283763277693478	True	1.2854511179643897	True	True	True	True
+13	clean	clear	True	0.0	True	0.058355636552113434	True	True	True	True
+13	shifted	clear	True	0.0	True	0.18611592313360156	True	True	True	True
+14	clean	partial	True	0.06376518218623484	True	1.1997788935015106	True	True	True	True
+14	shifted	partial	True	0.06376518218623484	True	1.2438712752989602	True	True	True	True
+15	clean	partial	True	0.08434343434343439	True	1.560637119632393	True	True	True	True
+15	shifted	partial	True	0.08434343434343439	True	1.5619701536711301	True	False	False	True
+16	clean	partial	True	0.09114183307731694	True	1.5935616559361256	True	True	True	True
+16	shifted	partial	True	0.09114183307731694	True	1.6112725648868014	True	True	True	True
+17	clean	heavy	False	0.4807692307692307	False	8.637251641189541	False			
+17	shifted	heavy	False	0.4807692307692307	False	8.682993732631047	False			
+18	clean	heavy	False	0.6263902932254803	False	11.275820786844987	False			
+18	shifted	heavy	False	0.6263902932254803	False	11.28950427708167	False			
+19	clean	heavy	False	0.4832995951417004	False	8.68678509841098	False			
+19	shifted	heavy	False	0.4832995951417004	False	8.65908920338313	False			
+20	clean	heavy	False	0.5111223458038423	False	9.2063163054464	False			
+20	shifted	heavy	False	0.5111223458038423	False	9.212792844075599	False			
+21	clean	heavy	False	0.5748230535894843	False	10.365697214328275	False			
+21	shifted	heavy	False	0.5748230535894843	False	10.371544363959137	False			
+22	clean	heavy	False	0.5597771023302938	False	10.04302998455109	False			
+22	shifted	heavy	False	0.5597771023302938	False	10.08861976721239	False			
+23	clean	heavy	False	0.5615813482007096	False	10.073047091278946	False			
+23	shifted	heavy	False	0.5615813482007096	False	10.131510306277137	False			
+24	clean	heavy	False	0.6311268317331986	False	10.831949021435703	False			
+24	shifted	heavy	False	0.6311268317331986	False	10.806199645119653	False			
+25	clean	absent	False		False		False			
+25	shifted	absent	False		False		False			
+26	clean	absent	False		False		False			
+26	shifted	absent	False		False		False			
+27	clean	absent	False		False		False			
+27	shifted	absent	False		False		False			
+28	clean	absent	False		False		False			
+28	shifted	absent	False		False		False			
+29	clean	absent	False		False		False			
+29	shifted	absent	False		False		False			
+30	clean	absent	False		False		False			
+30	shifted	absent	False		False		False			
+31	clean	absent	False		False		False			
+31	shifted	absent	False		False		False			
+32	clean	absent	False		False		False			
+32	shifted	absent	False		False		False			

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenArm’s RGB-D filter matched eligibility on all holdout views | Robotics Portfolio</title>
+<meta name="description" content="Across 32 held-out scenes, both clean and shifted RGB-D views admitted all 16 eligible targets and refused every ineligible view. Scripted pick success was 15/16 and 14/16.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">OpenArm <span aria-hidden="true">/</span> <time datetime="2026-12-11">2026-12-11</time></p><h1 id="entry-openarm-2026-12-11-rgbd-holdout-pick">OpenArm’s RGB-D filter matched eligibility on all holdout views</h1><p class="progress-meta"><span>Simulation only</span> <span aria-hidden="true">·</span> RGB-D</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/ai.html">AI</a></li><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation</h2><figure class="tile wide"><img class="progress-media" src="../media/openarm/progress/rgbd-holdout-clear.png" alt="Clean and shifted simulator camera images showing estimated and reference cube centers." loading="lazy" decoding="async"><figcaption>Paired clean and shifted camera overlays from the clear-scene fixture group. <a href="../media/openarm/progress/rgbd-holdout-clear.png">Open full figure</a></figcaption></figure></section>
+<section class="shell section prose" aria-labelledby="writeup-title"><h2 id="writeup-title">What the simulation showed</h2><p>Each scene was scored from a clean view and from the same view with RGB scaled to 75% and 5% of valid depth samples masked. Eligibility used simulator visibility and required the cube to be present and at most 15% hidden. Both image conditions admitted 16 of 16 eligible views and rejected 16 of 16 ineligible views, including all eight absent targets per condition.</p><p>A fixed scripted pick using the estimated center succeeded in 15/16 eligible clean scenes and 14/16 shifted scenes. The same script using the true center succeeded in 15/16. Both arms passed the preset simulation criteria. The test covers one bundled image shift, so it leaves the individual effects of dimming and depth masking unresolved.</p></section>
+
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Plots and data</h2><div class="media-grid"><figure class="tile plot"><a href="../media/openarm/progress/rgbd-holdout-partial.png"><img src="../media/openarm/progress/rgbd-holdout-partial.png" alt="Partial-occlusion overlays" loading="lazy" decoding="async"></a><figcaption><strong>Partial-occlusion overlays</strong><a href="../media/openarm/progress/rgbd-holdout-partial.png">Open full evidence</a></figcaption></figure><figure class="tile plot"><a href="../media/openarm/progress/rgbd-holdout-heavy.png"><img src="../media/openarm/progress/rgbd-holdout-heavy.png" alt="Heavy-occlusion overlays" loading="lazy" decoding="async"></a><figcaption><strong>Heavy-occlusion overlays</strong><a href="../media/openarm/progress/rgbd-holdout-heavy.png">Open full evidence</a></figcaption></figure><figure class="tile plot"><a href="../media/openarm/progress/rgbd-holdout-absent.png"><img src="../media/openarm/progress/rgbd-holdout-absent.png" alt="Target-absent overlays" loading="lazy" decoding="async"></a><figcaption><strong>Target-absent overlays</strong><a href="../media/openarm/progress/rgbd-holdout-absent.png">Open full evidence</a></figcaption></figure></div><ul class="evidence-links"><li><a href="../media/openarm/progress/rgbd-holdout-scores.txt">Per-view admission and pick scores (tab-separated text)</a></li></ul></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">Admission per condition</th><td>16/16 eligible admitted · 0/16 ineligible admitted</td><td>Clean and shifted views used the same scenes.</td></tr><tr><th scope="row">Maximum admitted center error</th><td>Clean 1.594 mm · shifted 1.611 mm</td><td>3D distance from the true cube center.</td></tr><tr><th scope="row">Eligible pick success</th><td>Clean 15/16 · shifted 14/16 · true center 15/16</td><td>The denominator is all eligible scenes.</td></tr></tbody></table></div></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

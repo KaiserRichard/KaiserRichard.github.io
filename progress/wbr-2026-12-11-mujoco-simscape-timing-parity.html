@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MuJoCo reproduced one of seven Simscape timing outcomes | Robotics Portfolio</title>
+<meta name="description" content="Both simulators stayed upright at baseline. Simscape fell in the other six pushed timing cases and MuJoCo stayed upright in all seven.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-12-11">2026-12-11</time></p><h1 id="entry-wbr-2026-12-11-mujoco-simscape-timing-parity">MuJoCo reproduced one of seven Simscape timing outcomes</h1><p class="progress-meta"><span>Open comparison · simulation only</span> <span aria-hidden="true">·</span> MuJoCo, Simscape</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/telecom.html">Telecommunications</a></li></ul></header>
+<section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation</h2><figure class="tile wide"><img class="progress-media" src="../media/wbr/progress/parity-simscape-reference.png" alt="Simscape pitch and roll rates and spectra for the matched 3 ms case that fell." loading="lazy" decoding="async"><figcaption>Simscape reference trace for the matched 3 ms loop and holds with simultaneous commands. The MuJoCo outcome for this schedule is in the comparison below. <a href="../media/wbr/progress/parity-simscape-reference.png">Open full figure</a></figcaption></figure></section>
+<section class="shell section prose" aria-labelledby="writeup-title"><h2 id="writeup-title">What the simulation showed</h2><p>The replay used the same seven loop, hold and slot configurations and the same 2 N push and speed ramp. Timing traces confirmed command delivery times and applied torques against an independent calculation. Only the 2 ms baseline agreed on upright versus fall. MuJoCo never clipped a controller command in the seven pushed runs.</p><p>This was a closed-loop comparison. Controller gains, estimator inputs, mechanics, contact and motor-drive dynamics differ between the two environments. The experiment leaves the cause of the discrepancy open, and the MuJoCo environment missed the preset agreement gate for a timing study.</p></section>
+
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Comparison data</h2><ul class="evidence-links"><li><a href="../media/wbr/progress/timing-parity-cases.txt">All seven paired timing cases (tab-separated text)</a></li><li><a href="../progress/wbr-2026-12-11-native-firmware-timing.html">Simscape firmware timing study</a></li></ul></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">Agreement on pushed cases</th><td>1/7</td><td>The preset requirement was at least 6/7.</td></tr><tr><th scope="row">Falls</th><td>Simscape 6/7 · MuJoCo 0/7</td><td>The 2 ms loop and 2 ms holds were the only shared upright result.</td></tr><tr><th scope="row">MuJoCo peak pitch</th><td>About 1.63°</td><td>Across the seven pushed runs, with no controller clipping.</td></tr></tbody></table></div></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
