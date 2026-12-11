@@ -1,0 +1,35 @@
+Run	Screen	Variant	Loop (ms)	Hold (ms)	Command slots (ms)	Push (N)	Mass (kg)	Peak absolute pitch (deg)	Peak absolute roll (deg)	MuJoCo outcome	Archived Simscape outcome
+1	One-factor screen	Unchanged	2	2	0/0/0	2	5.100000	1.631351	0.005465	Upright	Upright
+2	One-factor screen	Unchanged	3	3	0/0/0	2	5.100000	1.631392	0.005450	Upright	Fall
+3	One-factor screen	Unchanged	2	3	0/0/0	2	5.100000	1.631390	0.005432	Upright	Fall
+4	One-factor screen	Unchanged	2	2	0/0/0	0	5.100000	1.631001	0.005465	Upright	Not scored
+5	One-factor screen	Unchanged	3	3	0/0/0	0	5.100000	1.631043	0.005450	Upright	Not scored
+6	One-factor screen	Lower mass	2	2	0/0/0	2	3.615507	1.572818	0.005112	Upright	Upright
+7	One-factor screen	Lower mass	3	3	0/0/0	2	3.615507	1.572856	0.005092	Upright	Fall
+8	One-factor screen	Lower mass	2	3	0/0/0	2	3.615507	1.572825	0.005071	Upright	Fall
+9	One-factor screen	Older observation	2	2	0/0/0	2	5.100000	1.631438	0.005572	Upright	Upright
+10	One-factor screen	Older observation	3	3	0/0/0	2	5.100000	1.631477	0.005624	Upright	Fall
+11	One-factor screen	Older observation	2	3	0/0/0	2	5.100000	1.631522	0.005674	Upright	Fall
+12	One-factor screen	Drive lag	2	2	0/0/0	2	5.100000	1.631766	0.005659	Upright	Upright
+13	One-factor screen	Drive lag	3	3	0/0/0	2	5.100000	1.631804	0.005646	Upright	Fall
+14	One-factor screen	Drive lag	2	3	0/0/0	2	5.100000	1.631843	0.005631	Upright	Fall
+15	Estimator and feedback screen	Truth baseline	2	2	0/0/0	2	5.100000	1.631351	0.005465	Upright	Upright
+16	Estimator and feedback screen	Truth baseline	3	3	0/0/0	2	5.100000	1.631392	0.005450	Upright	Fall
+17	Estimator and feedback screen	Truth baseline	2	3	0/0/0	2	5.100000	1.631390	0.005432	Upright	Fall
+18	Estimator and feedback screen	Truth baseline	3	2	0/1/2	2	5.100000	1.631603	0.005456	Upright	Fall
+19	Estimator and feedback screen	Sensor estimator	2	2	0/0/0	2	5.100000	1.724065	0.007706	Upright	Upright
+20	Estimator and feedback screen	Sensor estimator	3	3	0/0/0	2	5.100000	1.724822	0.010819	Upright	Fall
+21	Estimator and feedback screen	Sensor estimator	2	3	0/0/0	2	5.100000	1.724859	0.009445	Upright	Fall
+22	Estimator and feedback screen	Sensor estimator	3	2	0/1/2	2	5.100000	1.723891	0.008863	Upright	Fall
+23	Estimator and feedback screen	Estimator + lower mass + lag	2	2	0/0/0	2	3.615507	1.654003	0.009083	Upright	Upright
+24	Estimator and feedback screen	Estimator + lower mass + lag	3	3	0/0/0	2	3.615507	1.654730	0.012062	Upright	Fall
+25	Estimator and feedback screen	Estimator + lower mass + lag	2	3	0/0/0	2	3.615507	1.654809	0.011353	Upright	Fall
+26	Estimator and feedback screen	Estimator + lower mass + lag	3	2	0/1/2	2	3.615507	1.654116	0.010589	Upright	Fall
+27	Estimator and feedback screen	Auxiliary gains only	2	2	0/0/0	2	5.100000	1.631512	0.003825	Upright	Upright
+28	Estimator and feedback screen	Auxiliary gains only	3	3	0/0/0	2	5.100000	1.631553	0.003762	Upright	Fall
+29	Estimator and feedback screen	Auxiliary gains only	2	3	0/0/0	2	5.100000	1.631552	0.003691	Upright	Fall
+30	Estimator and feedback screen	Auxiliary gains only	3	2	0/1/2	2	5.100000	1.631766	0.003739	Upright	Fall
+31	Estimator and feedback screen	Estimator + lower mass + lag + auxiliary gains	2	2	0/0/0	2	3.615507	1.653891	0.017665	Upright	Upright
+32	Estimator and feedback screen	Estimator + lower mass + lag + auxiliary gains	3	3	0/0/0	2	3.615507	1.654280	0.019923	Upright	Fall
+33	Estimator and feedback screen	Estimator + lower mass + lag + auxiliary gains	2	3	0/0/0	2	3.615507	1.654447	0.019132	Upright	Fall
+34	Estimator and feedback screen	Estimator + lower mass + lag + auxiliary gains	3	2	0/1/2	2	3.615507	1.653927	0.018455	Upright	Fall

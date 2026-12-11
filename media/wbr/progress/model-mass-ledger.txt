@@ -1,0 +1,13 @@
+Simulation configuration	Total mass (kg)	Scope or mass assignment
+Native Simscape CAD	3.615506	Original CAD solids and inertia; balance and mission runs. Retain as a diagnostic.
+MuJoCo CAD import	3.724035	Separate mesh assembly with its own explicit inertias.
+Raw primitive MuJoCo	4.39	Unballasted model with a 3.03 kg torso. Also used by some older learning and predictive-control simulations.
+Nominal primitive MuJoCo	5.10	Timing replay, nominal linear balance models and station-keeping simulations. Torso mass is 3.74 kg. Recommended benchmark.
+Primitive Simscape surrogate	5.10	Carries the primitive model inertias in a separate cross-simulator comparison.
+CAD inertias in the guided Simscape fixture	3.724035	Uses the MuJoCo CAD import inertias with a vertical guide and held hips.
+MuJoCo CAD import with chassis ballast	5.192578	Adds 1.468543 kg at the chassis center of mass for a 3.50 kg chassis.
+Primitive benchmark load sensitivity	6.40 / 7.50	Recommended sensitivity points achieved with a 5.04 or 6.14 kg torso.
+Primitive learning pilot load variants	4.726 / 5.474	Varies the 3.74 kg nominal torso mass and inertia by ten percent.
+Native Simscape CAD with uniform load scaling	5.10	Scales masses and inertia tensors together while preserving geometry and mass fractions.
+Native Simscape CAD with replacement battery ballast	5.10 / 6.40 / 7.50	Development configurations replace the CAD battery placeholder with a uniform box at its center of mass.
+Primitive MuJoCo with uniform load scaling	3.615507	Follow-up screen preserves the original primitive mass fractions and geometry.

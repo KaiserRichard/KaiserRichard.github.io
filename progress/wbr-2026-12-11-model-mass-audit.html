@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which mass does each wheel-biped simulation use? | Robotics Portfolio</title>
+<meta name="description" content="The native CAD model is 3.615506 kg, the unballasted primitive model is 4.39 kg, and the nominal timing replay uses 5.10 kg. The audit recommends 5.10 kg as a shared simulation benchmark.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-12-11">2026-12-11</time></p><h1 id="entry-wbr-2026-12-11-model-mass-audit">Which mass does each wheel-biped simulation use?</h1><p class="progress-meta"><span>Simulation only</span> <span aria-hidden="true">·</span> MuJoCo, Simscape</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation</h2><figure class="tile wide"><img class="progress-media" src="../media/wbr/progress/model-mass-audit.png" alt="The native Simscape CAD model and the MuJoCo CAD import differ in mass. The raw primitive model is 4.39 kg. The nominal primitive model and the separate Simscape surrogate are both 5.10 kg." loading="lazy" decoding="async"><figcaption>Archived total masses for five model configurations. The two 5.10 kg models are distinct from the native 3.615506 kg Simscape CAD model. <a href="../media/wbr/progress/model-mass-audit.png">Open full figure</a></figcaption></figure></section>
+<section class="shell section prose" aria-labelledby="writeup-title"><h2 id="writeup-title">What the simulation showed</h2><p>The native Simscape CAD balance and mission runs use 3.615506 kg. The separate MuJoCo CAD import uses 3.724035 kg. The raw primitive MuJoCo model totals 4.39 kg. The nominal timing replay and several balance and learning studies raise torso mass and inertia to reach 5.10 kg. A separate primitive Simscape surrogate also uses 5.10 kg.</p><p>The audit recommends 5.10 kg as the common simulation benchmark, 6.40 and 7.50 kg for load sensitivity, and the original 3.615506 kg CAD model as a diagnostic case. Record where the load is applied. Adding torso ballast changes the mass distribution, while uniform mass-and-inertia scaling preserves the relative mass of each component. Both methods leave other differences between the models, including geometry and contact.</p><p>The timing reproduction used a separate reconstruction of the 3.615506 kg Simscape CAD model in MuJoCo. Its two mass-scaling runs used the same relative distribution at 5.10 kg and stayed upright in settings that fell at the original CAD loading.</p></section>
+
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Comparison data</h2><ul class="evidence-links"><li><a href="../media/wbr/progress/model-mass-ledger.txt">Model mass ledger and loading conventions (tab-separated text)</a></li><li><a href="../progress/wbr-2026-12-11-plant-comparison.html">Side-by-side plant audit</a></li><li><a href="../progress/wbr-2026-12-11-mujoco-fall-reproduction.html">CAD mass and drive tests</a></li></ul></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">Recommended common benchmark</th><td>5.10 kg</td><td>Nominal primitive simulation reference.</td></tr><tr><th scope="row">Recommended load sensitivity</th><td>6.40 and 7.50 kg</td><td>Report the ballast or scaling method with each result.</td></tr><tr><th scope="row">Native CAD diagnostic</th><td>3.615506 kg</td><td>Retain the original CAD load for comparison with native runs.</td></tr></tbody></table></div></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

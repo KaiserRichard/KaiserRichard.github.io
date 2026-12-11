@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two OpenArm grippers hand off a cube | Robotics Portfolio</title>
+<meta name="description" content="The left arm passed a cube to the right arm in mid-air in all 20 simulated trials. The largest slip during transfer was 0.479 mm.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">OpenArm <span aria-hidden="true">/</span> <time datetime="2026-12-11">2026-12-11</time></p><h1 id="entry-openarm-2026-12-11-bimanual-handover">Two OpenArm grippers hand off a cube</h1><p class="progress-meta"><span>Simulation only</span> <span aria-hidden="true">·</span> MuJoCo</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation</h2><figure class="tile wide"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="../media/openarm/progress/openarm-handover.mp4" poster="../media/openarm/progress/openarm-handover.webp" aria-labelledby="entry-openarm-2026-12-11-bimanual-handover"><span>A wide view shows both arms exchanging a cube. The close-up shows two jaws per gripper and their contact forces.</span></video><figcaption>Recorded simulation replay with a cube close-up and normal force on each jaw. <a href="../media/openarm/progress/openarm-handover.mp4">Open video</a></figcaption></figure></section>
+<section class="shell section prose" aria-labelledby="writeup-title"><h2 id="writeup-title">What the simulation showed</h2><p>The scene uses simulated cube pose at handoff and a measured in-hand offset for placement. Grasp depth and the nominal target were tuned using exploratory runs from the same seed range. The results cover the tested offsets, masses and friction values in simulation.</p></section>
+
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Plots and data</h2><div class="media-grid"><figure class="tile plot"><a href="../media/openarm/progress/openarm-handover-grip.png"><img src="../media/openarm/progress/openarm-handover-grip.png" alt="Both grippers engaged during the transfer" loading="lazy" decoding="async"></a><figcaption><strong>Both grippers engaged during the transfer</strong><a href="../media/openarm/progress/openarm-handover-grip.png">Open full evidence</a></figcaption></figure></div><ul class="evidence-links"><li><a href="../media/openarm/progress/openarm-handover-replay.webp">Watch the animated replay</a></li></ul></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Metrics</h2><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Measure</th><th>Value</th><th>Source note</th></tr></thead><tbody><tr><th scope="row">What</th><td>Pick, meet in mid-air, switch grips and place</td><td>The trials varied start and target positions, cube yaw, mass and fingertip friction.</td></tr><tr><th scope="row">How</th><td>Frictional grasp and measured contact gates</td><td>With the original OpenArm meshes, the donor opens after both grippers hold the free cube. The receiver opens after detecting table support.</td></tr><tr><th scope="row">Results</th><td>20/20 passed all four stages</td><td>Each cycle took 12.14 s. Maximum slip was 0.479 mm and maximum final horizontal error was 3.283 mm. No inter-arm contacts were recorded.</td></tr></tbody></table></div></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

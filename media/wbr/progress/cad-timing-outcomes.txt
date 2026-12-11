@@ -1,0 +1,13 @@
+Wheel-biped pushed timing cases (simulation only)
+The archived Simscape cases and the CAD replay used a 2 N push of 50 ms at the chassis center of mass.
+A fall is the first crossing of 45 degrees in absolute pitch or roll. Time is in seconds.
+
+issue_hold_ms	command_slots	Simscape	CAD_25_us	CAD_12.5_us	CAD_12.5_us_lag_bypassed	CAD_25_us_mass_inertia_scaled_to_5.1_kg
+2 / 2	Simultaneous	Upright	Upright	Upright	Untested	Untested
+3 / 3	Simultaneous	Fall at 1.1689 s	Fall at 1.2302 s	Fall at 1.1791 s	Upright	Upright
+2 / 3	Simultaneous	Fall at 0.6938 s	Fall at 0.5838 s	Fall at 0.7235 s	Upright	Upright
+3 / 2	Staggered	Fall at 0.6306 s	Fall at 0.6996 s	Fall at 0.7067 s	Upright	Untested
+
+CAD mass: 3.615506 kg. Drive lag: 5 ms. Lag bypass retained power and torque limits.
+Mass scaling preserved the relative mass distribution and changed both weight and inertia.
+The staggered case used front hip, rear hip and wheel slots at 0, 1 and 2 ms, mirrored between sides.

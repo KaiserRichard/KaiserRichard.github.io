@@ -1,0 +1,14 @@
+Setting	Native Simscape CAD	Primitive MuJoCo replay
+Total mass (kg)	3.615506	5.100000
+Chassis or torso mass (kg)	1.936930	3.740000
+Mass per wheel (kg)	0.658227	0.460000
+Whole-model center of mass above ground (mm)	131.542 (saved assembly pose)	243.139 (supported equilibrium)
+Chassis or torso center of mass above ground (mm)	179.177	289.866
+Wheel contact	60.3008 mm spherical proxy radius; compliant plane contact	80 mm cylinder radius; MuJoCo constraint contact
+Leg geometry	CAD five-bar; 0.12 to 0.14 m controller range	Primitive five-bar with soft closure; 0.18 m controller target
+Observations	Registered 1 ms IMU and encoder estimator with startup bias calibration	Simulator state with synthetic readiness
+Drive	5 ms shaft lag updated every 50 microseconds; speed, current and battery protection	Direct torque on 1 ms physics tick; speed-limited request and motor caps
+Hip and wheel torque caps (N m)	7 and 2, with further shaft limits	11 and 2 at zero speed
+Balance controller	Length-scheduled discrete LQR designed at 2 ms	Separate length-scheduled LQR from a continuous reduced design
+Auxiliary gains (P/D)	Height 1500/60; roll 250/25; leg sync 10/1	Height 800/50; roll 40/5; leg sync 30/2
+Integration	Variable step, maximum 50 microseconds	Fixed 1 ms
