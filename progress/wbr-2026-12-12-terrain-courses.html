@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wheel-legged robot crosses eight simulated terrain courses | Robotics Portfolio</title>
+<meta name="description" content="The simulated wheel-biped cleared and parked on all ten runs on each of eight courses, including ramps, steps, rough ground and a slick strip.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">← All progress</a><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-12-12">2026-12-12</time></p><h1 id="entry-wbr-2026-12-12-terrain-courses">Wheel-legged robot crosses eight simulated terrain courses</h1><p class="progress-meta"><span>Simulation only</span> <span aria-hidden="true">·</span> MuJoCo</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation</h2><figure class="tile wide"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="../media/wbr/progress/wheel-biped-terrain-courses.mp4" poster="../media/wbr/progress/wheel-biped-terrain-courses.webp" aria-labelledby="entry-wbr-2026-12-12-terrain-courses"><span>CAD replay of a simulated wheel-biped on ramps, steps, rough ground and a low-friction strip.</span></video><figcaption>Simulation replay at real speed, rendered from scored poses with 21 CAD meshes. The montage shows all eight courses. <a href="../media/wbr/progress/wheel-biped-terrain-courses.mp4">Open video</a></figcaption></figure></section>
+<section class="shell section prose" aria-labelledby="writeup-title"><h2 id="writeup-title">What the simulation showed</h2><p>The simulated wheel-biped uses pitch and wheel-torque adjustments for ramps. To climb a step it crouches, pushes off, tucks its wheels and recovers on landing. A pass requires both wheels to clear the feature and the robot to park within the finish tolerance.</p><p><strong>Limitation.</strong> The controller uses a known course profile and simulator-supplied position and contact data. The model uses ideal torque sources.</p></section>
+
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Replays and figures</h2><div class="media-grid"><figure class="tile plot"><a href="../media/wbr/progress/wheel-biped-terrain-still.png"><img src="../media/wbr/progress/wheel-biped-terrain-still.png" alt="Simulation still of the wheel-biped tucking its wheels on the 6 cm climb" loading="lazy" decoding="async"></a><figcaption><strong>Simulation still of the wheel-biped tucking its wheels on the 6 cm climb</strong><a href="../media/wbr/progress/wheel-biped-terrain-still.png">Open full evidence</a></figcaption></figure></div><ul class="evidence-links"><li><a href="../media/wbr/progress/wheel-biped-terrain-courses.webp">Watch the animated terrain replay</a></li><li><a href="../progress/wbr-2026-12-12-clean-step-up.html">Follow-up scoring for step-ups without riser contact</a></li></ul></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Results</h2><div class="table-wrap"><table class="evidence-table"><caption>Simulated terrain passes</caption><thead><tr><th scope="col">Course</th><th scope="col">Passes</th><th scope="col">Peak pitch (°)</th></tr></thead><tbody><tr><th scope="row">10° uphill</th><td>10/10</td><td>5.28</td></tr><tr><th scope="row">10° downhill</th><td>10/10</td><td>5.27</td></tr><tr><th scope="row">4 cm step up</th><td>10/10</td><td>2.00</td></tr><tr><th scope="row">4 cm step down</th><td>10/10</td><td>2.00</td></tr><tr><th scope="row">6 cm step up</th><td>10/10</td><td>2.00</td></tr><tr><th scope="row">6 cm step down</th><td>10/10</td><td>2.00</td></tr><tr><th scope="row">Random 1 cm heightfield</th><td>10/10</td><td>2.00</td></tr><tr><th scope="row">Slick strip, μ = 0.30</th><td>10/10</td><td>2.00</td></tr></tbody></table></div></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
