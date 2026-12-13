@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OpenArm picks and sorts objects from clutter | Robotics Portfolio</title>
-<meta name="description" content="OpenArm completed 33/40 original cluttered scenes and 106/120 fresh scenes in simulation. The fresh Wilson 95% interval was 81.4–92.9%.">
+<meta name="description" content="OpenArm used simulator-assisted planning to complete 33/40 original clutter scenes and 106/120 fresh scenes (Wilson 95% CI 81.4–92.9%). The safety preview used exact simulator state.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -38,7 +38,7 @@
 <section class="shell section prose" aria-labelledby="writeup-title"><h2 id="writeup-title">What the simulation showed</h2><p>A simulated RGB-D camera locates visible faces of stacked and partly occluded parts. The arm selects a grasp, carries the part to its colour bin and scans again. The same controller and scoring rules ran on the fresh seeds.</p><p>Eleven of the fourteen fresh scene failures left one visible part in the same tray corner.</p><p><strong>Limitation.</strong> The safety check rolls out candidate motions from exact simulator state, and the corner failures show a remaining reachability limit.</p></section>
 
 <section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Comparison data</h2><ul class="evidence-links"><li><a href="../licenses/openarm.txt">OpenArm geometry by Enactic · Apache 2.0 licence</a></li></ul></section>
-<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Results</h2><div class="table-wrap"><table class="evidence-table"><caption>Original and fresh-seed simulated clutter evaluations</caption><thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Fresh</th><th scope="col">Fresh Wilson 95% CI</th></tr></thead><tbody><tr><th scope="row">Complete scenes</th><td>33/40</td><td>106/120 (88.3%)</td><td>81.4–92.9%</td></tr><tr><th scope="row">Objects sorted</th><td>390/400</td><td>1,173/1,200</td><td></td></tr><tr><th scope="row">Unexpected arm contacts</th><td>0</td><td>0</td><td></td></tr><tr><th scope="row">Executed pushes</th><td>0</td><td>0</td><td></td></tr></tbody></table></div><p class="section-intro">The interval uses the scene as the unit of analysis.</p></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Results</h2><div class="table-wrap"><table class="evidence-table"><caption>Original and fresh simulator-assisted clutter trials</caption><thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Fresh</th><th scope="col">Fresh Wilson 95% CI</th></tr></thead><tbody><tr><th scope="row">Complete scenes</th><td>33/40</td><td>106/120 (88.3%)</td><td>81.4–92.9%</td></tr><tr><th scope="row">Objects sorted</th><td>390/400</td><td>1,173/1,200</td><td></td></tr><tr><th scope="row">Unexpected arm contacts</th><td>0</td><td>0</td><td></td></tr><tr><th scope="row">Executed pushes</th><td>0</td><td>0</td><td></td></tr></tbody></table></div><p class="section-intro">The interval uses the scene as the unit of analysis.</p></section>
 </main>
 <footer class="site-footer shell">
   <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wheel-legged mission with simulated localisation | Robotics Portfolio</title>
-<meta name="description" content="The localised wheel-biped (3.724 kg CAD model) completed 299/300 fresh simulated nine-segment missions (Wilson 95% CI 98.1–99.9%). Dead reckoning alone completed 0/300.">
+<meta name="description" content="At the 3.724 kg CAD mass anchor, the localised controller passed 299/300 fresh missions (Wilson 95% CI 98.1–99.9%). Dead reckoning passed 0/300 and ideal feedback passed 300/300 at the same anchor.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -38,7 +38,7 @@
 <section class="shell section prose" aria-labelledby="writeup-title"><h2 id="writeup-title">What the simulation showed</h2><p>The simulated wheel-biped stands up, drives 3 m, turns 90°, crouches, stands tall, crosses a bump, recovers from a side push, stops and holds station.</p><p>The controller combines wheel odometry and inertial measurements with delayed, noisy position and heading updates from a model of a camera observing ceiling fiducials. The same 50 trial settings were used in both conditions.</p><p>The fresh trial set used the same controllers and scoring rules. The only localised miss was heading recovery after the side push.</p><p><strong>Limitation.</strong> The fiducial localisation source is simulated, and the comparison combines localisation with a change to route tracking.</p></section>
 
 <section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Comparison data</h2><ul class="evidence-links"><li><a href="../progress/wbr-2026-12-13-push-recovery-map.html">Standing and driving push-recovery maps</a></li></ul></section>
-<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Results</h2><div class="table-wrap"><table class="evidence-table"><caption>Full nine-segment mission with original and fresh seeds</caption><thead><tr><th scope="col">Feedback</th><th scope="col">Original</th><th scope="col">Fresh</th><th scope="col">Fresh Wilson 95% CI</th></tr></thead><tbody><tr><th scope="row">Ideal simulator state</th><td>50/50</td><td>300/300</td><td>98.7–100%</td></tr><tr><th scope="row">Wheel odometry and IMU alone</th><td>0/50</td><td>0/300</td><td>0–1.3%</td></tr><tr><th scope="row">Simulated fiducials, wheel odometry and IMU</th><td>50/50</td><td>299/300 (99.7%)</td><td>98.1–99.9%</td></tr></tbody></table></div></section>
+<section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Results</h2><div class="table-wrap"><table class="evidence-table"><caption>Original and fresh nine-segment missions at the 3.724 kg CAD anchor, with seeded mass variation</caption><thead><tr><th scope="col">Feedback</th><th scope="col">Original</th><th scope="col">Fresh</th><th scope="col">Fresh Wilson 95% CI</th></tr></thead><tbody><tr><th scope="row">Ideal simulator state</th><td>50/50</td><td>300/300</td><td>98.7–100%</td></tr><tr><th scope="row">Wheel odometry and IMU alone</th><td>0/50</td><td>0/300</td><td>0–1.3%</td></tr><tr><th scope="row">Simulated fiducials, wheel odometry and IMU</th><td>50/50</td><td>299/300 (99.7%)</td><td>98.1–99.9%</td></tr></tbody></table></div></section>
 </main>
 <footer class="site-footer shell">
   <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
