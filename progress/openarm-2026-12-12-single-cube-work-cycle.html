@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OpenArm work cycle, stage 1 | Robotics Portfolio</title>
-<meta name="description" content="Two simulated OpenArm arms completed the single-cube pick, handover and placement cycle in 20/20 trials with zero collisions.">
+<meta name="description" content="Two simulated OpenArm arms completed the single-cube pick, handover and placement cycle in 20/20 trials with zero collisions. These runs were simulator-assisted: a safety preview read exact simulator state.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -36,7 +36,7 @@
 <section class="shell section progress-entry-media" aria-labelledby="media-title"><h2 id="media-title">Simulation</h2><figure class="tile wide"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="../media/openarm/progress/openarm-single-cube-work-cycle.mp4" poster="../media/openarm/progress/openarm-single-cube-work-cycle.png" aria-labelledby="entry-openarm-2026-12-12-single-cube-work-cycle"><span>Two simulated OpenArm grippers pick up a red cube, hand it over and place it in a red tray.</span></video><figcaption>CAD replay from one scored stage 1 trial. The first arm picks up the cube, the second takes it in mid-air and places it in a matching tray. <a href="../media/openarm/progress/openarm-single-cube-work-cycle.mp4">Open video</a></figcaption></figure></section>
 <section class="shell section prose" aria-labelledby="writeup-title"><h2 id="writeup-title">What the simulation showed</h2><p>In stage 1, the simulated OpenArm pair uses RGB-D observations to locate a single cube, gripper-force feedback to confirm the handover, and tray support to verify placement.</p><p><strong>Limitation.</strong> This result covers one cube at a time. Multi-cube stages are still in progress.</p></section>
 
-<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Comparison data</h2><ul class="evidence-links"><li><a href="../licenses/openarm.txt">OpenArm geometry by Enactic · Apache 2.0 licence</a></li><li><a href="../progress/openarm-2026-12-11-bimanual-handover.html">Earlier closed-loop handover</a></li></ul></section>
+<section class="shell section" aria-labelledby="plots-title"><h2 id="plots-title">Comparison data</h2><ul class="evidence-links"><li><a href="../licenses/openarm.txt">OpenArm geometry by Enactic · Apache 2.0 licence</a></li><li><a href="../progress/openarm-2026-12-11-bimanual-handover.html">Earlier closed-loop handover</a></li><li><a href="../progress/openarm-2026-12-13-integrated-work-cell.html">Integrated work cell status</a></li><li><a href="../progress/openarm-2026-12-13-clutter-picking.html">Clutter-picking benchmark and fresh-seed replication</a></li></ul></section>
 <section class="shell section" aria-labelledby="metrics-title"><h2 id="metrics-title">Results</h2><div class="table-wrap"><table class="evidence-table"><caption>Stage 1 single-cube work cycle in simulation</caption><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Completed pick, handover and placement cycles</th><td>20/20</td></tr><tr><th scope="row">Recorded collision events</th><td>0</td></tr></tbody></table></div></section>
 </main>
 <footer class="site-footer shell">
