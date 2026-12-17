@@ -38,7 +38,7 @@
 <section class="shell section prose" aria-labelledby="go2-push">
 <h2 id="go2-push">The same push, with late messages</h2>
 <p>The robot walks at 0.5 m/s while its controller runs on a remote computer, so sensor data and commands both arrive late. Each walk gets one 0.1 s sideways push on the body. Every controller gets the same 30 starts and pushes.</p>
-<p>Walks that ended in a real fall, out of 30. A fall means the body dropped below 0.15 m or tilted more than about 70°. “MPC + pred.” is MPC with prediction and “RL” is the learned policy.</p>
+<p>Walks that ended in a real fall, out of 30. A fall means the body dropped below 0.15 m or tilted more than about 70°. Counting stops 3.1 s after the push starts, or at the same moment when there is no push. “MPC + pred.” is MPC with prediction and “RL” is the learned policy.</p>
 <div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Delay each way</th><th>Push</th><th>Plain MPC</th><th>MPC + pred.</th><th>RL</th></tr></thead>
 <tbody><tr><td>0 ms</td><td>200 N</td><td>0</td><td>0</td><td>15</td></tr>
 <tr><td>28 ms</td><td>none</td><td>0</td><td>0</td><td>0</td></tr>
