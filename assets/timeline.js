@@ -47,7 +47,7 @@
       return [a, b];
     }
     const a = idx(p.start) / total;
-    const b = p.end ? (idx(p.end) + 1) / total : todayFrac;
+    const b = p.end ? (idx(p.end) >= nowIndex ? todayFrac : (idx(p.end) + 1) / total) : todayFrac;
     return [a, b];
   }
 
@@ -138,7 +138,7 @@
   const endKey = p => (p.end ? idx({y: p.end.y, m: p.end.m || 12}) : Infinity);
   const rows = [...cfg.projects].sort((a, b) => startKey(b) - startKey(a) || endKey(b) - endKey(a));
   for (const p of rows) {
-    const active = !p.end || (p.precision !== 'year' && idx(p.end) >= nowIndex);
+    const active = !p.done && (!p.end || (p.precision !== 'year' && idx(p.end) >= nowIndex));
     const approx = p.precision === 'year';
     const status = approx ? 'Year-level dates (months not recorded)' : active ? 'Active' : 'Completed';
     const dates = approx ? `${p.start.y} – ${p.end ? p.end.y : 'Present'} (approx.)` : `${fmt(p.start)} – ${p.end ? fmt(p.end) : 'Present'}`;
