@@ -47,9 +47,13 @@
 <tr><td>36 ms</td><td>200 N</td><td>27</td><td>1</td><td>23</td></tr>
 <tr><td>36 ms</td><td>280 N</td><td>29</td><td>21</td><td>30</td></tr></tbody></table></div>
 <h2>What it means</h2>
-<ul><li><strong>Plain MPC loses its balance margin quickly.</strong> At 36 ms each way it often falls without any push.</li>
+<ul><li><strong>Plain MPC loses its balance margin quickly.</strong> At 36 ms each way it can no longer walk normally, even without a push.</li>
 <li><strong>Prediction gives most of it back.</strong> The controller replays its own recent commands to work out where the robot will be when the next command arrives.</li>
 <li><strong>The policy hardly reacts to delay, mostly because of how it is built.</strong> It corrects a hand-made trot and stiff joint springs on the robot hold it up. The same trot with learning switched off also walks under delay. It practised only with small pushes, so this is not a ranking of learning against MPC.</li></ul>
+<h2>Does it depend on the feet?</h2>
+<p>The public robot model has soft feet that sink about 12 mm into the floor. I repeated the MPC tests with firm feet that sink about 1 mm, using the same starts and pushes.</p>
+<ul><li><strong>The main result holds.</strong> At 28 ms and 200 N, plain MPC fell in 18/30 walks and MPC with prediction in 0/30.</li>
+<li><strong>The exact limits change.</strong> At 36 ms without a push, plain MPC fell in 2/30 walks instead of 19/30, but still never walked normally. At 36 ms and 240 N, MPC with prediction fell in 24/30 instead of 6/30.</li></ul>
 <h2>When messages stop completely</h2>
 <p>Prediction does not help with a long gap. On a harder robot with extra load, low friction, motor lag, sensor noise and pushes, 20 ms delay and a 340 ms gap left plain MPC passing 1/40 walks and prediction 2/40. Prediction together with a small balance layer on the robot passed 29/40. Late messages and missing messages need different protection.</p>
 <h2>What did not help</h2>
