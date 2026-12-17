@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Go2 keeps its balance under delay when MPC predicts ahead | Robotics Portfolio</title>
+<meta name="description" content="With 28 ms delay each way and a 200 N sideways push, plain MPC fell in 20/30 simulated walks. With prediction it fell in none.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-17">2026-12-17</time></p><h1>Go2 keeps its balance under delay when MPC predicts ahead</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/ai.html">AI</a></li></ul></header>
+<section class="shell section"><video class="progress-media" style="width:100%;border-radius:12px" autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/go2-push.mp4" poster="../media/showcase/go2-push.webp" aria-label="Simulated Go2 pushed sideways with 200 N: plain MPC falls, MPC with prediction keeps walking."></video></section>
+<section class="shell section prose" aria-labelledby="go2-push">
+<h2 id="go2-push">The same push, with late messages</h2>
+<p>The robot walks at 0.5 m/s while its controller runs on a remote computer, so sensor data and commands both arrive late. Each walk gets one 0.1 s sideways push on the body. Every controller gets the same 30 starts and pushes.</p>
+<p>Walks that ended in a real fall, out of 30. A fall means the body dropped below 0.15 m or tilted more than about 70°. “MPC + pred.” is MPC with prediction and “RL” is the learned policy.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Delay each way</th><th>Push</th><th>Plain MPC</th><th>MPC + pred.</th><th>RL</th></tr></thead>
+<tbody><tr><td>0 ms</td><td>200 N</td><td>0</td><td>0</td><td>15</td></tr>
+<tr><td>28 ms</td><td>none</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>28 ms</td><td>200 N</td><td>20</td><td>0</td><td>23</td></tr>
+<tr><td>36 ms</td><td>none</td><td>19</td><td>0</td><td>0</td></tr>
+<tr><td>36 ms</td><td>200 N</td><td>27</td><td>1</td><td>23</td></tr>
+<tr><td>36 ms</td><td>280 N</td><td>29</td><td>21</td><td>30</td></tr></tbody></table></div>
+<h2>What it means</h2>
+<ul><li><strong>Plain MPC loses its balance margin quickly.</strong> At 36 ms each way it often falls without any push.</li>
+<li><strong>Prediction gives most of it back.</strong> The controller replays its own recent commands to work out where the robot will be when the next command arrives.</li>
+<li><strong>The policy hardly reacts to delay, mostly because of how it is built.</strong> It corrects a hand-made trot and stiff joint springs on the robot hold it up. The same trot with learning switched off also walks under delay. It practised only with small pushes, so this is not a ranking of learning against MPC.</li></ul>
+<h2>When messages stop completely</h2>
+<p>Prediction does not help with a long gap. On a harder robot with extra load, low friction, motor lag, sensor noise and pushes, 20 ms delay and a 340 ms gap left plain MPC passing 1/40 walks and prediction 2/40. Prediction together with a small balance layer on the robot passed 29/40. Late messages and missing messages need different protection.</p>
+<h2>What did not help</h2>
+<p>Estimating the command delay while walking gave 144 passes out of 180, against 143 for the best fixed guess. A reasonable fixed value is enough here.</p>
+<h2>Limits</h2>
+<p>All results are simulated, on flat ground and mostly straight walking. The delay in the push test is constant and the predicting controller is told its value. Delay prediction and local protection are established methods, used here as references. New policies that practise with strong pushes, turning and extra load are being trained next.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
