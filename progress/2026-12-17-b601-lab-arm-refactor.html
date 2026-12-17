@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B601-RS lab robot refactor: from the lab model to a checked simulation | Robotics Portfolio</title>
+<meta name="description" content="The lab arm was rebuilt in simulation with a 1.26 mm tool-position error against the reference model and cross-checked in three physics tools.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">B601-RS lab arm <span aria-hidden="true">/</span> <time datetime="2026-12-17">2026-12-17</time></p><h1>B601-RS lab robot refactor: from the lab model to a checked simulation</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><video class="progress-media" style="width:100%;border-radius:12px" autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/b601.mp4" poster="../media/showcase/b601.webp" aria-label="Simulated B601-RS six-joint lab arm in motion."></video></section>
+<section class="shell section prose" aria-labelledby="b601-refactor">
+<h2 id="b601-refactor">Rebuild first, then the real arm</h2>
+<p>The B601-RS is the lab's six-joint arm with RobStride motors on a 1 Mbit/s CAN bus. The refactor rebuilds its software in simulation before anything moves on the real arm.</p>
+<ul><li>The rebuilt model matches the lab's reference with a 1.26 mm tool-position error.</li><li>Its dynamics were cross-checked between MuJoCo, Pinocchio and Simscape.</li><li>ROS 2 Jazzy and MoveIt 2 run on mock hardware.</li><li>Joint J2 exceeds its rated torque at full extension, even with no load.</li></ul>
+<h2>Limits</h2>
+<p>All results are from simulation. Real mass, friction, grip force and bus timing still need measurements on the arm.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
