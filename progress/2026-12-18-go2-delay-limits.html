@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Go2 under delay: ground, speed, pushes and a second simulator | Robotics Portfolio</title>
+<meta name="description" content="Delay-predicting MPC walked at 36 ms each way on bumps, slopes, every tested speed and while turning; plain MPC stopped at 16-24 ms. The same C++ controller also walks in Simscape and runs as ROS 2 nodes.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1>Go2 under delay: ground, speed, pushes and a second simulator</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-delay-limits.png" alt="Summary chart: largest delay each controller tolerates on each ground, speed and motor lag, and the largest push it survives." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="go2-limits">
+<h2 id="go2-limits">How much delay each controller tolerates</h2>
+<p>The controller runs away from the robot, so sensor data and commands both arrive late. Each number is the largest delay each way at which all three simulated walks still walk (36 ms was the largest tested). Blue is plain MPC, orange is MPC that predicts where the robot will be when its command arrives.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Test</th><th>Plain MPC</th><th>MPC + prediction</th></tr></thead>
+<tbody><tr><td>Flat ground, 0.5 m/s</td><td>24 ms</td><td>36 ms</td></tr>
+<tr><td>Bumps 0-3 cm; ramps 2.5&deg; and 5&deg;</td><td>24 ms</td><td>36 ms</td></tr>
+<tr><td>Row of 2-4 cm steps</td><td>16 ms</td><td>28 ms</td></tr>
+<tr><td>0.75 and 1.0 m/s, or sideways</td><td>16 ms</td><td>36 ms</td></tr>
+<tr><td>Walking while turning</td><td>24 ms</td><td>36 ms</td></tr>
+<tr><td>Largest sideways push survived at 24 ms (0.1 s)</td><td>100 N</td><td>250 N</td></tr></tbody></table></div>
+<h2>Motors that respond late too</h2>
+<p>A motor model with speed limits from Unitree's robot description, a first-order lag and a battery shows that motor lag eats into the same margin. With Unitree's own low joint damping, a 5 ms motor lag halves what plain MPC tolerates (16 to 8 ms), and a 25 ms lag leaves none. Prediction still walked at 24 ms in that worst case.</p>
+<p><img src="../media/showcase/go2-terrain.png" alt="The four simulated grounds: flat, a row of steps, random bumps and a ramp." loading="lazy" style="width:100%;height:auto;border-radius:12px"></p>
+<h2>A second simulator and ROS 2</h2>
+<ul><li><strong>Simscape Multibody.</strong> The same C++ controller, compiled as a Simulink block, walks a Simscape model of the Go2. With prediction it walked at every delay tried up to 56 ms each way, like the MuJoCo robot. Without prediction both robots lose the walk between 28 and 36 ms, in different ways.</li>
+<li><strong>ROS 2 Jazzy.</strong> The controller runs as a ROS 2 node with Unitree's message types, behind a safety supervisor: a late command holds the last one, a silent controller or lost robot data switches to damping and needs a reset, an emergency stop latches. 17 robot tests and 14 C++ tests run in CI.</li></ul>
+<h2>What went wrong on the way</h2>
+<p>Three first results were wrong and were fixed before this page: a fall rule that counted walking up a ramp as falling, a turning rule that failed walks for the trot's normal sway, and a push table that counted a lucky pass above a failure.</p>
+<h2>Limits</h2>
+<p>All results are simulated, with three walks per cell and a constant delay that the predicting controller is told. The controller does not see the ground. Delay prediction is an established method, used here as a reference.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
