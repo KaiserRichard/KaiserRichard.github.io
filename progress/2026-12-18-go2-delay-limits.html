@@ -42,8 +42,9 @@
 <tbody><tr><td>Flat ground, 0.5 m/s</td><td>24 ms</td><td>36 ms</td></tr>
 <tr><td>Bumps 0-3 cm; ramps 2.5&deg; and 5&deg;</td><td>24 ms</td><td>36 ms</td></tr>
 <tr><td>Row of 2-4 cm steps</td><td>16 ms</td><td>28 ms</td></tr>
-<tr><td>0.75 and 1.0 m/s, or sideways</td><td>16 ms</td><td>36 ms</td></tr>
-<tr><td>Walking while turning</td><td>24 ms</td><td>36 ms</td></tr>
+<tr><td>Slow walk, 0.25 m/s</td><td>28 ms</td><td>36 ms</td></tr>
+<tr><td>0.75 and 1.0 m/s</td><td>16 ms</td><td>36 ms</td></tr>
+<tr><td>Walking while turning, or sideways 0.2 m/s</td><td>24 ms</td><td>36 ms</td></tr>
 <tr><td>Largest sideways push survived at 24 ms (0.1 s)</td><td>100 N</td><td>250 N</td></tr></tbody></table></div>
 <h2>Motors that respond late too</h2>
 <p>A motor model with speed limits from Unitree's robot description, a first-order lag and a battery shows that motor lag eats into the same margin. With Unitree's own low joint damping, a 5 ms motor lag halves what plain MPC tolerates (16 to 8 ms), and a 25 ms lag leaves none. Prediction still walked at 24 ms in that worst case.</p>
@@ -52,7 +53,13 @@
 <ul><li><strong>Simscape Multibody.</strong> The same C++ controller, compiled as a Simulink block, walks a Simscape model of the Go2. With prediction it walked at every delay tried up to 56 ms each way, like the MuJoCo robot. Without prediction both robots lose the walk between 28 and 36 ms, in different ways.</li>
 <li><strong>ROS 2 Jazzy.</strong> The controller runs as a ROS 2 node with Unitree's message types, behind a safety supervisor: a late command holds the last one, a silent controller or lost robot data switches to damping and needs a reset, an emergency stop latches. 17 robot tests and 14 C++ tests run in CI.</li></ul>
 <h2>What went wrong on the way</h2>
-<p>Three first results were wrong and were fixed before this page: a fall rule that counted walking up a ramp as falling, a turning rule that failed walks for the trot's normal sway, and a push table that counted a lucky pass above a failure.</p>
+<p>Three first results were wrong and were fixed before this page: a fall rule that counted walking up a ramp as falling, a turning rule that failed walks for the trot's normal sway, and a push table that counted a lucky pass above a failure. A later outside review of the code found that the speed and push rules still judged step-by-step sway and world-frame speed; after fixing them and rerunning, plain MPC gained 4-8 ms at slow and sideways walking, and one push cell dropped from 300 N to 250 N. The numbers above are the corrected ones.</p>
+<h2>Later the same day: jitter, lost packets, steps and load</h2>
+<p><img src="../media/showcase/go2-robustness.png" alt="Charts: largest jitter, step height and payload each controller handles, and heavy-load pass counts." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></p>
+<ul><li><strong>Jitter.</strong> With delay varying by &plusmn;8 ms around 24 ms, plain MPC failed every walk; prediction passed all. Random loss of 5-20% of messages was harmless.</li>
+<li><strong>Lost packets in bursts</strong> were the real danger: the robot kept applying a command up to about 0.2 s old. Sending a short plan (the next 25-50 control ticks) in each packet, instead of one command, lifted the predicting controller from 22 to 30 of 30 burst walks.</li>
+<li><strong>Steps.</strong> Both controllers crossed a 6 cm step without delay; at 24 ms each way plain MPC managed 3 cm and prediction 4 cm. Feet tripped on the step edge.</li>
+<li><strong>Load.</strong> Both carried 14 kg on the body with ideal motors, without being told about it, which says more about the controller than about the real robot's motors.</li></ul>
 <h2>Limits</h2>
 <p>All results are simulated, with three walks per cell and a constant delay that the predicting controller is told. The controller does not see the ground. Delay prediction is an established method, used here as a reference.</p>
 </section>
