@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Go2 keeps walking when packets are lost | Robotics Portfolio</title>
-<meta name="description" content="With rough ground, changing delay, lost packets and sensor noise together, sending a 50-step plan in every packet gave 10/10 simulated walks at 40 ms each way. Sending one command gave 4/10.">
+<meta name="description" content="With rough ground, changing delay, lost packets and sensor noise together, sending a 50-step plan in every packet gave 10/10 simulated walks at 40 ms each way. Sending one command gave 4/10. On 20 new starts the plan gave 19/20 and one command gave 9/20.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -44,6 +44,12 @@
 <tr><td>MPC + prediction</td><td>one command</td><td>4/10</td></tr>
 <tr><td>MPC + prediction</td><td>the next 25 steps</td><td>4/10</td></tr>
 <tr><td>MPC + prediction</td><td>the next 50 steps</td><td><strong>10/10</strong></td></tr></tbody></table></div>
+<h2>Checked on new starts</h2>
+<p>The first table uses ten starting conditions seen during development. I then fixed the pass rule and ran both versions, at the same 40 ms, on 20 starting conditions that had not been used before.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Each packet carries</th><th>Walks passed, new starts</th></tr></thead>
+<tbody><tr><td>one command</td><td>9/20</td></tr>
+<tr><td>the next 50 steps</td><td><strong>19/20</strong></td></tr></tbody></table></div>
+<p>The plan fell once, in a start where the single command also fell. It never lost to the single command.</p>
 <h2>Limits</h2>
 <p>At 48 ms each way the 50-step plan passed 7/10, and no version walked at 72 ms. All results are simulated. The video shows a simpler case: flat ground, 24 ms each way and a 25-step plan.</p>
 </section>
