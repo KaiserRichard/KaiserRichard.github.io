@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can a Go2 motor driver brake a falling leg in time? | Robotics Portfolio</title>
+<meta name="description" content="Ramped braking cut overspeed to 48 of 103 simulated falls. Every fall with low passive damping still exceeded the speed limit.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-19">2026-12-19</time></p><h1 id="post-title">Can a Go2 motor driver brake a falling leg in time?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-driver-brake.png" alt="Ramped damping limited overspeed to 1 of 56 stock falls. All 47 falls with low damping exceeded the limit. The clamp shortened the time over the limit." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The problem</h2>
+<p>By the time Go2 detects a fall, a leg may already be spinning too fast. What if each motor driver watches its own speed and starts braking while the robot is still trying to walk?</p>
+<h2>Two ways to slow a leg</h2>
+<p>Every 2 ms the driver checked the gearbox output speed. The ramp began adding torque against the motion above 24 rad/s and reached full braking at 30 rad/s. The clamp simply cut accelerating torque above 90% of the limit. A falling body can still drive the leg when the motor stops pushing.</p>
+<h2>Which brake passed?</h2>
+<p>We set the target before testing. The brake had to halve the fraction of falls over 30 rad/s and preserve walking and push recovery. We counted each fall once, from the disturbance through one second after detection, with the walking controller running throughout.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Driver rule</th><th>Falls over the limit</th><th>Mean time over per fall</th></tr></thead>
+<tbody><tr><td>No brake</td><td>107/107</td><td>542.71 ms</td></tr>
+<tr><td>Ramped damping</td><td>48/103</td><td>65.30 ms</td></tr>
+<tr><td>Clamp</td><td>102/102</td><td>204.08 ms</td></tr></tbody></table></div>
+<p>Only the ramp passed. Each rule scored 20/20 in every walking and push recovery test, with no increase in mean speed error. But the ramp worked very differently across models. Just 1 of 56 falls with stock damping exceeded the limit. All 47 falls with low damping did. The figure labels that setting “Matched”.</p>
+<p>The rules also changed which trials ended in a fall. Counting every eligible disturbance, including recoveries, gives 61/118 over the limit with the ramp against 118/118 without it. At 51.7%, the ramp missed the halving target on that count.</p>
+<h2>Limits</h2>
+<p>Simulation only. A joint could cross the entire braking range between samples. The model assumed that braking torque was available immediately. The voltage estimates in the figure come from speed. We did not model the electrical system or test a real driver.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

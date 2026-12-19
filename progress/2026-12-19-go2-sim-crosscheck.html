@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can MuJoCo and Simscape reproduce the same Go2 trot? | Robotics Portfolio</title>
+<meta name="description" content="Matching static foot loads delayed a 1 cm gap by only 12 ms when Simscape replayed motor torques from a MuJoCo trot.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-19">2026-12-19</time></p><h1 id="post-title">Can MuJoCo and Simscape reproduce the same Go2 trot?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-sim-crosscheck.png" alt="In the original replay, foot support peaks earlier in Simscape. Its base drops below 0.20 m at 1.020 s while MuJoCo stays upright." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The problem</h2>
+<p>We recorded the motor torques from a Go2 trotting at 0.50 m/s in MuJoCo. Replaying them in MuJoCo reproduced every recorded state. Would the same torques keep the robot upright in Simscape?</p>
+<h2>Where the paths separated</h2>
+<p>Simscape started from the same pose and velocities and applied each recorded command for 2 ms. No controller could change the next command. Right at the start, the feet pushed up with 130.3 N in Simscape and 176.0 N in MuJoCo. The figure shows how the timing of the next force peak differed.</p>
+<p>By 0.250 s the two base positions were 1 cm apart. At 1.020 s the Simscape base dropped below the 0.20 m height limit.</p>
+<h2>What changed when the foot loads matched?</h2>
+<p>We adjusted the spring under each Simscape foot to match its load in a quiet stand. Both models held the same total load to the precision shown, 149.175 N. Back at the moving start, Simscape support fell to 82.3 N, even farther from MuJoCo.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>First crossing</th><th>Original springs</th><th>Fitted springs</th></tr></thead>
+<tbody><tr><td>1 cm between bases</td><td>0.250 s</td><td>0.262 s</td></tr>
+<tr><td>10 cm between bases</td><td>0.704 s</td><td>0.712 s</td></tr>
+<tr><td>Fall threshold</td><td>1.020 s</td><td>0.994 s</td></tr></tbody></table></div>
+<p>The first centimetre of drift came just 12 ms later. The robot fell 26 ms earlier. At rest the damper contributes no force. During a step, Simscape uses springs, dampers and sliding friction. MuJoCo solves contact constraints that also resist rolling and twisting. A small shift in foot placement changes the next step, and the recorded torques cannot respond.</p>
+<h2>Limits</h2>
+<p>Simulation only. Joint friction and integration also differ, and only the feet can collide in this Simscape model. Open-loop replay cannot validate one simulator against the other or tell us how well the robot would walk with feedback.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
