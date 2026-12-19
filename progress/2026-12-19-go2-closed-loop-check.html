@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do MuJoCo and Simscape trot the same Go2 under one controller? | Robotics Portfolio</title>
+<meta name="description" content="A simulation-only closed-loop comparison of a Go2 trot in MuJoCo and Simscape under one controller.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-19">2026-12-19</time></p><h1 id="post-title">Do MuJoCo and Simscape trot the same Go2 under one controller?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-closed-loop-check.png" alt="Gap between MuJoCo and Simscape for each of the 26 closed-loop checks, as a percentage of its limit. Only mean trot height exceeds its limit." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#101316"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The question</h2>
+<p>When the same controller closes the loop around two plants, do they produce the same trot? This eight-second simulation trial used seed 1000 and scored 2,500 consecutive motor intervals from 3 to 8 seconds. There was no phase shift and no stride selection.</p>
+<h2>What matched</h2>
+<p><strong>25 of 26 checks passed.</strong> MuJoCo averaged 0.503 m/s and Simscape 0.502 m/s. Standing height and all four standing foot loads were identical at the displayed precision. Foot-contact timing passed all four checks, with a largest gap of 3.04%. All 12 motor RMS torque checks passed the 15% limit; the largest relative gap was 8.33%, while pooled torque differed by 1.33%.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Measure</th><th>MuJoCo</th><th>Simscape</th><th>Gap</th><th>Limit</th><th>Result</th></tr></thead><tbody><tr><td>Forward speed (m/s)</td><td>0.503</td><td>0.502</td><td>0.318%</td><td>10%</td><td>PASS</td></tr><tr><td>Mean trot height (mm)</td><td>302.962</td><td>292.401</td><td>10.561</td><td>5</td><td><strong>FAIL</strong></td></tr><tr><td>Height SD (mm)</td><td>0.916</td><td>0.766</td><td>0.150</td><td>2</td><td>PASS</td></tr><tr><td>Pitch SD (deg)</td><td>0.195</td><td>0.187</td><td>0.009</td><td>1</td><td>PASS</td></tr><tr><td>Pooled torque RMS (N m)</td><td>7.558</td><td>7.457</td><td>1.326%</td><td>10%</td><td>PASS</td></tr></tbody></table></div>
+<h2>The remaining difference</h2>
+<p>Simscape trotted 10.56 mm lower than MuJoCo, beyond the 5 mm height limit. The stance analysis shows a posture difference: Simscape was about 3.3 degrees more flexed at the calf and about 1.5 degrees higher at the thigh.</p>
+<p>A diagnostic split attributes about 7.5 mm to a different controller-equivalent posture command, 1.7 mm to tracking beyond that equivalent command, 0.9 mm to extra contact sink and 0.5 mm to a frame residual. This split is not proof of the cause because joint targets and estimator height were not logged.</p>
+<h2>Limits</h2>
+<p>This is one flat-ground simulation trial, not a hardware result. It supports close agreement in speed, standing loads, contact timing and motor effort under feedback. It does not establish that the plants are physically identical, explain the full moving-height difference, or predict performance across seeds, terrain, disturbances or hardware.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
