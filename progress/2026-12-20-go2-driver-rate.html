@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The brake was fast enough. The driver was checking too slowly. | Robotics Portfolio</title>
+<meta name="description" content="In simulated Go2 falls, an early brake passed at 2 kHz with a shorter delay. A leg could still reach 90.28 rad/s.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">The brake was fast enough. The driver was checking too slowly.</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-driver-rate.png" alt="Low-damping falls above 30 rad/s with the early ramp and E3 respectively. At 500 Hz both crossed in 51 of 51. At 2 kHz, 7 of 50 and 6 of 52. At 10 kHz, 6 of 49 and 7 of 49. At 20 kHz, 7 of 48 and 9 of 50." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The question</h2>
+<p>How much warning does a motor driver get before a falling leg goes too fast? In <strong>35 of 40</strong> low-damping falls where the hybrid brake missed the limit, the same gearbox output read at most 24 rad/s on one check and more than 30 rad/s on the next. Those readings were just 2 ms apart.</p>
+<h2>What the electrical brake bought</h2>
+<p>I tried shorting the motor windings, returning energy to the battery and adding a resistor to absorb excess energy. The best electrical result came from combining two actions. The hybrid brake, E3, started opposing motion at 18 rad/s and switched to a protected short above 24 rad/s.</p>
+<p>With E3 the average time over the limit fell to 7.84 ms per low-damping fall, down from 9.02 ms with the early ramp alone. Yet E3 crossed in <strong>40 of 49</strong> falls and the ramp alone in 36 of 47. A brake can shorten a burst of overspeed even when it misses the first crossing.</p>
+<h2>Four checks per robot tick</h2>
+<p>I kept the walking controller at 500 Hz and let the motor driver check speed locally. For this comparison the simulation checked for overspeed every 50 microseconds. I also added a delay of one driver period plus 50 microseconds between reading speed and applying the brake.</p>
+<p>At 500 Hz that delay was 2.05 ms. If the leg passed the trigger just after a reading, it could wait nearly 4.05 ms for a response. At 2 kHz the delay fell to 0.55 ms and the same wait could approach 1.05 ms.</p>
+<p>With the longer delay, both early brakes crossed in 51 of 51 low-damping falls. At 2 kHz the starting speed made a striking difference. Each fall counts once if any output went above 30 rad/s.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Brake at 2 kHz</th><th>Low damping</th><th>Stock damping</th></tr></thead><tbody><tr><td>Ramp from 24 rad/s</td><td>47 of 48</td><td>0 of 60</td></tr><tr><td>Ramp from 18 rad/s</td><td>7 of 50</td><td>0 of 60</td></tr><tr><td>Early ramp with short (E3)</td><td>6 of 52</td><td>0 of 60</td></tr></tbody></table></div>
+<h2>Did the short help?</h2>
+<p>Both early brakes passed at <strong>2 kHz</strong>, the slowest tested rate to do so. They kept low-damping crossings at or below half of all falls, kept stock crossings at zero and preserved every walking and push recovery success. Speed errors stayed within tolerance.</p>
+<p>The brake changed which trials ended in a fall. Among the low-damping cases that ended in a fall under every setting tested with protection, both early brakes crossed in <strong>6 of 43</strong> at 2 kHz. The ramp alone also lost less energy as winding heat on average. I would keep it in the comparison.</p>
+<h2>Limits</h2>
+<p>Checking at 10 or 20 kHz gave no consistent further gain. The checks came more often and the delay shrank at the same time, so this test cannot separate their effects. The motor constants were assumed, the model imposed a 40 A ceiling on the short and no hardware was tested. Even with E3 at 2 kHz, the front-right calf output reached <strong>90.28 rad/s</strong> during a fall.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
