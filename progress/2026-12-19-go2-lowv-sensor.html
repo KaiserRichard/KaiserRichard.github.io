@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which low-battery rule survives a bad current sensor? | Robotics Portfolio</title>
+<meta name="description" content="An online voltage estimate passed all 54 simulated sensor and resistance combinations when the rule could trip up to two seconds early.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-19">2026-12-19</time></p><h1 id="post-title">Which low-battery rule survives a bad current sensor?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-lowv-sensor.png" alt="Green squares show passes. K passed all 54 combinations. B failed the two highest resistance columns on drain timing." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The problem</h2>
+<p>A push makes Go2 draw more current. The battery voltage dips just when the robot needs power to recover. Rule C tries to undo the dip by adding 0.050 Ω times the measured current to the bus voltage. What happens if the sensor is wrong and the pack has more resistance than expected?</p>
+<h2>What changed under load?</h2>
+<p>We varied pack and harness resistance from 0.5 to 3 times the assumed value. We combined gain errors up to ±10% with offsets up to ±2 A and added 1 A rms noise. Across 54 combinations, C passed none when it had to trip in the first two seconds after the battery crossed 24.8 V.</p>
+<p>Rule K learns how much voltage drops as current rises. It uses recursive least squares to estimate the voltage at zero current and trips when that estimate stays below 24.8 V for half a second.</p>
+<h2>How early is too early?</h2>
+<p>The simulated pack crossed 24.8 V at 36 s. For the five-rule comparison we allowed a little reserve for stopping, so a trip from 34 to 38 s counted. Each combination also had to avoid false trips at 25.0 V or higher and flag every 24.5 V start within two seconds.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Rule</th><th>False trips</th><th>Drains on time</th><th>Combinations passed</th></tr></thead>
+<tbody><tr><td>B. Raw voltage</td><td>0</td><td>720/1,080</td><td>36/54</td></tr>
+<tr><td>C. Fixed correction</td><td>1,795</td><td>208/1,080</td><td>5/54</td></tr>
+<tr><td>G. Filter and margin</td><td>1,685</td><td>116/1,080</td><td>0/54</td></tr>
+<tr><td>H. Slow down and recheck</td><td>0</td><td>175/1,080</td><td>7/54</td></tr>
+<tr><td>K. Online estimate</td><td>0</td><td>1,080/1,080</td><td>54/54</td></tr></tbody></table></div>
+<p>Raw voltage tripped too early on every drain at 100 and 150 mΩ. K caught all 1,080 drains between 34.85 and 37.10 s, avoided false trips in 8,640 fixed-voltage trials and flagged all 2,160 low starts.</p>
+<p>The timing allowance matters. K tripped before the crossing on 81 drains. Score the same trips with the original 36–38 s window and K passes 36/54. C drops back to 0/54.</p>
+<h2>Limits</h2>
+<p>Simulation only. We reused recordings across sensor settings. K assumes accurate bus voltage and known current noise variance. It treats standing current as sensor offset, so real load at startup can pull the estimate down. We recorded when the rule would ask to stop. We did not test a startup interlock, an actual stop or a real battery.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

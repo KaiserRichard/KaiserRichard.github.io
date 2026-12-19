@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why a torque brake cannot save every falling Go2 leg | Robotics Portfolio</title>
+<meta name="description" content="Earlier braking cut average time over the speed limit to 9.02 ms per low-damping fall. A leg still exceeded the limit in 36 of 47 simulated falls.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-19">2026-12-19</time></p><h1 id="post-title">Why a torque brake cannot save every falling Go2 leg</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-brake-limit.png" alt="The reference ramp allowed overspeed in 0 of 58 stock falls and 49 of 49 low-damping falls. The early ramp reduced the latter fraction to 36 of 47." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The problem</h2>
+<p>The same brake kept every leg within the speed limit in 58 simulated falls with stock damping. With less passive damping, a leg went over the limit in all 49 falls. Could the driver catch it by braking sooner?</p>
+<h2>How far can a leg accelerate in one tick?</h2>
+<p>Every 2 ms each driver checked its own speed. The reference ramp started braking at 80% of the 30 rad/s limit. We tried starting at 60%, predicting the speed one tick ahead and asking for a stronger brake. The motor torque cap stayed the same.</p>
+<p>Even with the early ramp, the gearbox output was at or below 24 rad/s just one tick before it crossed 30 rad/s in 30 of 36 low-damping crossings.</p>
+<h2>Did earlier braking work?</h2>
+<p>A replacement had to halve the share of low-damping falls over the limit and keep stock crossings at zero. We counted each fall once from the disturbance through one second after detection. The rules changed which trials ended in a fall.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Driver rule</th><th>Stock falls over limit</th><th>Low-damping falls over limit</th></tr></thead>
+<tbody><tr><td>No brake</td><td>58/58</td><td>51/51</td></tr>
+<tr><td>Reference ramp</td><td>0/58</td><td>49/49</td></tr>
+<tr><td>Early ramp</td><td>1/58</td><td>36/47</td></tr>
+<tr><td>Predicted ramp</td><td>0/58</td><td>48/49</td></tr>
+<tr><td>Higher peak request</td><td>1/56</td><td>53/53</td></tr></tbody></table></div>
+<p>The early ramp cut mean time over the limit from 158.04 to 9.02 ms per low-damping fall, including falls that stayed within the limit. Yet 76.6% of falls still went over, and one stock fall did too. None of the alternatives passed.</p>
+<p>Every rule scored 20/20 in each walking and push recovery test on both models. Mean speed errors stayed within the allowed margin.</p>
+<h2>Limits</h2>
+<p>Simulation only. Controller settings and push-test delays also differed between models. The driver knew the exact speed and could apply torque immediately. We did not model electrical braking or test a real motor driver.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
