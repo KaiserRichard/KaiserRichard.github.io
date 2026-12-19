@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Go2 keeps its balance under delay when MPC predicts ahead | Robotics Portfolio</title>
-<meta name="description" content="With 28 ms delay each way and a 200 N sideways push, plain MPC fell in 20/30 simulated walks. With prediction it fell in none.">
+<meta name="description" content="With 28 ms delay each way and a 200 N sideways push, plain MPC fell in 21/30 simulated walks. With prediction it fell in none.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -42,10 +42,11 @@
 <div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Delay each way</th><th>Push</th><th>Plain MPC</th><th>MPC + pred.</th><th>RL</th></tr></thead>
 <tbody><tr><td>0 ms</td><td>200 N</td><td>0</td><td>0</td><td>15</td></tr>
 <tr><td>28 ms</td><td>none</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>28 ms</td><td>200 N</td><td>20</td><td>0</td><td>23</td></tr>
+<tr><td>28 ms</td><td>200 N</td><td>21</td><td>0</td><td>23</td></tr>
 <tr><td>36 ms</td><td>none</td><td>19</td><td>0</td><td>0</td></tr>
 <tr><td>36 ms</td><td>200 N</td><td>27</td><td>1</td><td>23</td></tr>
-<tr><td>36 ms</td><td>280 N</td><td>29</td><td>21</td><td>30</td></tr></tbody></table></div>
+<tr><td>36 ms</td><td>280 N</td><td>29</td><td>20</td><td>30</td></tr></tbody></table></div>
+<p>This table was run again on 19 December after code fixes. Two cells moved by one walk and the conclusions stayed the same. The firm-feet numbers below are from the earlier run.</p>
 <h2>What it means</h2>
 <ul><li><strong>Plain MPC loses its balance margin quickly.</strong> At 36 ms each way it can no longer walk normally, even without a push.</li>
 <li><strong>Prediction gives most of it back.</strong> The controller replays its own recent commands to work out where the robot will be when the next command arrives.</li>
