@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Go2 quadruped simulation | Robotics Portfolio</title>
+<meta name="description" content="How does a quadruped keep walking when sensor data or commands arrive late or go missing? I use a simulated Unitree Go2 to test what the remote controller can predict and what the robot must do on its own.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell project-header">
+<div><a class="back" href="../projects.html#projects">← All projects</a>
+<p class="eyebrow">Simulation only</p><h1>Go2 quadruped simulation</h1>
+<p class="lede">How does a quadruped keep walking when sensor data or commands arrive late or go missing? I use a simulated Unitree Go2 to test what the remote controller can predict and what the robot must do on its own.</p><ul class="tags" aria-label="Project tools"><li>MuJoCo</li><li>MPC</li><li>ROS 2 Jazzy</li><li>Simulink</li><li>Simscape</li></ul></div>
+<figure class="project-cover"><img src="../media/showcase/go2-burst-plan.webp" alt="Simulated Go2 walking under burst packet loss with a single command and with a buffered plan." loading="lazy" decoding="async" fetchpriority="high">
+<figcaption>Simulation / Burst packet loss</figcaption></figure>
+<nav class="section-nav" aria-label="On this page"><a href="#gallery">Gallery</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#lessons">Lessons</a><a href="#write-up">Write-up</a><a href="#code">Code</a></nav>
+</header>
+<section class="shell section" id="gallery"><h2>Gallery</h2>
+<p class="section-intro">MuJoCo replays show how the same disturbance affects different controllers.</p>
+<div class="media-grid clip-grid"><figure class="tile clip" data-clip="go2">
+<video autoplay loop muted playsinline preload="metadata" poster="../media/showcase/go2.webp" data-src="../media/showcase/go2.mp4" controls aria-labelledby="clip-go2"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-go2">Walking on flat ground</strong>
+<p>The force-based MPC runs on the left and the learned policy on the right.</p><a href="../media/showcase/go2.mp4">Open MP4<span class="visually-hidden">: Walking on flat ground</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="go2-push">
+<video autoplay loop muted playsinline preload="metadata" poster="../media/showcase/go2-push.webp" data-src="../media/showcase/go2-push.mp4" controls aria-labelledby="clip-go2-push"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-go2-push">Sideways push</strong>
+<p>Plain MPC loses balance while the controller with prediction recovers.</p><a href="../media/showcase/go2-push.mp4">Open MP4<span class="visually-hidden">: Sideways push</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="go2-high-step">
+<video autoplay loop muted playsinline preload="metadata" poster="../media/showcase/go2-high-step.webp" data-src="../media/showcase/go2-high-step.mp4" controls aria-labelledby="clip-go2-high-step"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-go2-high-step">Foot clearance</strong>
+<p>A higher foot lift clears the edge that catches the other robot’s foot.</p><a href="../media/showcase/go2-high-step.mp4">Open MP4<span class="visually-hidden">: Foot clearance</span></a></figcaption>
+</figure><figure class="tile clip" data-clip="go2-burst-plan">
+<video autoplay loop muted playsinline preload="metadata" poster="../media/showcase/go2-burst-plan.webp" data-src="../media/showcase/go2-burst-plan.mp4" controls aria-labelledby="clip-go2-burst-plan"></video>
+<figcaption><span class="eyebrow">Simulation</span><strong id="clip-go2-burst-plan">Burst packet loss</strong>
+<p>On flat ground the robot holding a single command falls. The robot following a stored plan keeps walking.</p><a href="../media/showcase/go2-burst-plan.mp4">Open MP4<span class="visually-hidden">: Burst packet loss</span></a></figcaption>
+</figure></div></section>
+<section class="shell section prose" id="problem"><h2>Problem</h2><p>By the time a remote controller receives a measurement, the Go2 may already have shifted its weight to another foot. The command takes time to travel back, too. What happens if the robot gets pushed during that interval, or the next command never arrives?</p></section>
+<section class="shell section" id="approach"><h2>Approach</h2><ul class="approach-list">
+<li><strong>Walking in MuJoCo.</strong> Model predictive control (MPC) plans the forces at the feet. A learned walking policy provides a comparison on the same robot.</li>
+<li><strong>State estimation.</strong> A filter combines motion sensors, joint angles and foot contacts to estimate body speed.</li>
+<li><strong>Communication and prediction.</strong> Separate links delay or drop sensor messages and commands. The predictor replays recent commands to estimate the state when the next command arrives. Each packet can carry a short plan for the robot to follow during a gap.</li>
+<li><strong>ROS 2 Jazzy.</strong> The controller and C++ supervisor run as nodes using Unitree messages. The supervisor checks whether commands and robot data are still arriving.</li>
+<li><strong>Simulink and Simscape.</strong> The C++ controller runs as a Simulink block in a closed loop with the Simscape Multibody robot. Separate studies model motor response, replay joint motion through a battery and drive model, and check the safety logic against recorded inputs.</li>
+</ul></section>
+<section class="shell section" id="results"><h2>Results</h2>
+<p class="section-intro">Simulation only. Delays are measured each way. Each comparison uses the conditions in its linked test.</p>
+<dl class="metrics"><div class="metric" data-metric><dt><a href="../progress/2026-12-18-go2-delay-limits.html">Flat-ground delay</a></dt>
+<dd><strong>36 ms</strong><span>At 0.5 m/s, plain MPC passed through 24 ms. Prediction passed through the largest delay tested, with the controller told the delay.</span></dd></div>
+<div class="metric" data-metric><dt><a href="../progress/2026-12-17-go2-push-under-delay.html">Falls with prediction</a></dt>
+<dd><strong>1</strong><span>In 30 walks with a 200 N push at 36 ms each way, MPC with prediction fell once. Plain MPC fell 27 times.</span></dd></div>
+<div class="metric" data-metric><dt><a href="../progress/2026-12-18-go2-lost-packets.html">Packet loss on new starts</a></dt>
+<dd><strong>19/20</strong><span>At 40 ms each way on rough ground with jitter, packet loss and sensor noise, prediction with a plan of 50 steps passed 19/20 walks. A single command passed 9/20.</span></dd></div>
+<div class="metric" data-metric><dt><a href="../progress/2026-12-19-go2-reconnect.html">Guarded reconnection</a></dt>
+<dd><strong>90/90</strong><span>Waiting for fresh plans and limiting torque changes passed every check after link outages. Immediate handover passed all checks in 0/90 trials.</span></dd></div>
+<div class="metric" data-metric><dt><a href="../progress/2026-12-18-go2-simscape.html">Closed-loop comparison</a></dt>
+<dd><strong>56 ms</strong><span>With prediction and known constant delay, both MuJoCo and Simscape walked at every tested delay through 56 ms each way.</span></dd></div>
+<div class="metric" data-metric><dt><a href="../progress/2026-12-19-go2-battery.html">Battery energy saved</a></dt>
+<dd><strong>61.1%</strong><span>For 10 s of trotting at a nominal 29.6 V, matching the joint damping reduced modelled energy use from 3.797 kJ to 1.476 kJ.</span></dd></div>
+</dl></section>
+<section class="shell section" id="lessons"><h2>What failed / lessons</h2><div class="lessons">
+<div><h3>A held command goes stale</h3><p>Prediction helped while messages kept arriving. During a burst of losses the robot needed a plan it could execute locally. Longer outages required a way to stand and hand control back gradually.</p></div>
+<div><h3>Staying upright can hide a failure</h3><p>The Go2 sometimes stayed upright but stopped walking normally. The opposite happened on ramps, where a change in elevation triggered the original fall check. Walking quality and falls need separate checks.</p></div>
+</div></section>
+<section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary><nav class="reading-toc" aria-label="On this page"><a href="#walking">Walking and estimation</a><a href="#contact">Foot contact and motor response</a><a href="#link">Changing delay and missing commands</a></nav></details></aside>
+<article class="reading-body longform"><header class="reading-header"><p class="eyebrow">Technical write-up</p><p class="reading-intro">The walking tests start with a steady link, then change the terrain, motor response and timing to isolate where a stride breaks down.</p></header>
+<section id="walking" class="reading-section"><h2><a class="anchor" href="#walking" aria-label="Link to Walking and estimation">#</a>Walking and estimation</h2>
+<p><a href="../progress/2026-12-17-go2-walking-baseline.html">Walking baseline</a>. MPC and the learned policy each passed 10/10 flat-ground trials under the same motor limits.</p>
+<p><a href="../progress/2026-12-18-go2-speed-estimate.html">Speed estimation</a>. The filter initially rejected almost every foot-contact correction. Fixing the noise setting cut speed error from 0.91 to 0.03 m/s.</p>
+<p><a href="../progress/2026-12-18-go2-speed-limits.html">Faster walking</a>. At 0.75 and 1.0 m/s, plain MPC tolerated 16 ms and prediction tolerated 36 ms.</p>
+<p><a href="../progress/2026-12-18-go2-payload.html">Unannounced payload</a>. With ideal motors, both controllers carried 14 kg without being told about the load. This test cannot establish hardware capacity.</p>
+</section>
+<section id="contact" class="reading-section"><h2><a class="anchor" href="#contact" aria-label="Link to Foot contact and motor response">#</a>Foot contact and motor response</h2>
+<p><a href="../progress/2026-12-18-go2-step-limits.html">Step height</a>. At 24 ms each way, plain MPC cleared 3 cm and prediction cleared 4 cm. The controller had no view of the step.</p>
+<p><a href="../progress/2026-12-18-go2-foot-height.html">Foot lift</a>. Choosing foot lift from measured delay raised successful crossings from 62/144 to 91/144.</p>
+<p><a href="../progress/2026-12-18-go2-motor-lag.html">Motor response</a>. With low joint damping, a 5 ms motor lag cut the communication delay plain MPC could tolerate from 16 to 8 ms.</p>
+<p><a href="../progress/2026-12-18-go2-push-limits.html">Sideways force</a>. At 24 ms, the largest push survived over 0.1 s was 100 N for plain MPC and 250 N with prediction.</p>
+</section>
+<section id="link" class="reading-section"><h2><a class="anchor" href="#link" aria-label="Link to Changing delay and missing commands">#</a>Changing delay and missing commands</h2>
+<p><a href="../progress/2026-12-18-go2-jitter.html">Changing delay</a>. When delay varied by ±8 ms around 24 ms, plain MPC failed every walk and prediction passed every walk.</p>
+<p><a href="../progress/2026-12-18-go2-burst-loss.html">Bursts of lost packets</a>. Sending a short plan raised the predicting controller’s score from 22 to 30 of 30 walks in the burst test.</p>
+<p><a href="../progress/2026-12-18-go2-lost-packets.html">Plan length on rough ground</a>. At 40 ms each way, the plan covering 25 steps passed 4/10 development walks. Extending it to 50 steps raised the score to 10/10. The gallery shows the simpler flat-ground test at 24 ms each way.</p>
+<p><a href="../progress/2026-12-18-go2-push-lost-packets.html">Push during packet loss</a>. With a 200 N push and burst losses, prediction with a 25-step plan and watchdog passed all five walks.</p>
+<p><a href="../progress/2026-12-18-go2-ros2-supervisor.html">ROS 2 supervision</a>. A late command triggers a hold. If the controller goes silent or robot data stops, the supervisor switches to damping and requires a reset.</p>
+<p><a href="../progress/2026-12-19-go2-safety-logic.html">Safety logic replay</a>. The Simulink supervisor matched the reference mode across 20 traces and 10,187 ticks. Changing the timeout by one tick produced a mismatch at the expected tick.</p>
+<p><a href="../progress/2026-12-19-go2-reconnect.html">Continuous mission</a>. In a 44 s walk with a turn, rough ground, a step, a push and link outages, the full system stayed upright on all 3 starts. The basic controller fell on all 3 during the final outage.</p>
+</section>
+</article></div></section>
+<section class="shell section prose" id="code"><h2>Code</h2><p>The C++ controller runs in both simulators. The supervisor has separate tests for command timeouts, missing robot data and emergency stops.</p>
+<a class="text-link" href="../progress/2026-12-18-go2-ros2-supervisor.html">Read the ROS 2 supervisor checks</a></section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
