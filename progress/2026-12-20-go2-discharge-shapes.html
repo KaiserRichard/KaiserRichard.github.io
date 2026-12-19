@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A battery rule that passed every test, until the battery stopped behaving like a straight line | Robotics Portfolio</title>
+<meta name="description" content="A simulated Go2 battery monitor learned current noise while walking. A change in discharge slope exposed late and false requests for damping.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">A battery rule that passed every test, until the battery stopped behaving like a straight line</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-discharge-shapes.png" alt="V3 passed 54 of 54 combinations on both straight ramps at every starting noise level. At 3 A rms it passed 0 of 54 on the knee, fourfold fall rate, fault step and hold." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The question</h2>
+<p>What should the Go2 do if its battery voltage falls towards 24.8 V and then levels off at 24.9 V? The monitor should stay quiet. At 3 A rms of current noise, the rule that had passed every straight-line test asked for damping on <strong>all 1,080 walks</strong> where the voltage held there.</p>
+<h2>Why the straight line looked so good</h2>
+<p>All three candidate rules learned how noisy the current sensor was while the robot walked. After 30 s, every estimate on the original drains was within 2.2% of the noise put into the simulation. Each rule still needed a separate zero-current reading before the walk.</p>
+<p>V1 used the estimate to correct the voltage fit. V2 also shortened the wait for a low reading to persist. V3 fitted a longer trend and looked ahead by 0.498 s to allow for that wait.</p>
+<p>On a steady fall, V3 passed <strong>54 of 54</strong> combinations of resistance, sensor gain and offset at all 20 noise and load settings. Each combination had to pass every one of 20 seeds and the fixed-voltage checks. The test allowed a request up to 2 s either side of the crossing. Forbid early requests and V3 scored <strong>0 of 54</strong> at every setting. Every combination had at least one early request.</p>
+<h2>When the slope changed</h2>
+<p>The next replay kept the rules unchanged and removed the extra standing load. Even doubling the noise partway through a straight ramp left V3 with a perfect score under the wider window. Changing the voltage curve told a different story.</p>
+<p>At 2 A rms, V3 passed 45 of 54 combinations when the fall gradually steepened into a knee. It passed 0 of 54 when the fall rate quadrupled abruptly or the voltage stepped from 25.0 to 24.6 V. At 3 A rms every request on those three tests came late. After the step, the wait ranged from 4.738 to 11.484 s.</p>
+<p>The earlier, gentler slope still contributes to a long fit when the fall speeds up. The same history can keep predicting a drop after the voltage levels off. V3 changed several parts of the calculation together, so the replay cannot say how much of the error came from the length of the fit alone.</p>
+<h2>Which rule passed all seven cases?</h2>
+<p>At 0.5 A rms starting noise, V1 and V2 both passed every case under the wider window. Only V1 kept that result when early requests failed. The table counts combinations that passed all seven cases together, including the hold and recovery, where any request failed.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Rule at 0.5 A rms</th><th>−2 to +2 s</th><th>0 to +2 s</th></tr></thead><tbody><tr><td>K</td><td>48 of 54</td><td>42 of 54</td></tr><tr><td>V1</td><td>54 of 54</td><td>54 of 54</td></tr><tr><td>V2</td><td>54 of 54</td><td>51 of 54</td></tr><tr><td>V3</td><td>45 of 54</td><td>0 of 54</td></tr></tbody></table></div>
+<h2>Limits</h2>
+<p>No rule passed every case at every noise level. Rule K stays in the supervisor as the baseline. The simulated walks shared current traces and noise samples, so the counts describe test coverage. The gait and current never reacted to the changed voltage or the request for damping. This replay cannot tell us how a physical robot would stop.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
