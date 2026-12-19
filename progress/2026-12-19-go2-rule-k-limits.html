@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How far can the Go2 battery estimator's assumptions be wrong? | Robotics Portfolio</title>
+<meta name="description" content="A simulation-only envelope for the Go2 low-battery estimator when current noise and standing load differ from its assumptions.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-19">2026-12-19</time></p><h1 id="post-title">How far can the Go2 battery estimator's assumptions be wrong?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-rule-k-limits.png" alt="Cells passed out of 54 for rule K and for the calibrated variant, by true current noise and real standing load." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The estimator</h2>
+<p>Rule K estimates the voltage the pack would show at zero current instead of trusting the loaded bus voltage. It fits the bus-voltage/current relationship online, then latches after 250 consecutive estimates below 24.8 V at 500 Hz. The result is a useful simulation rule only when its calibration assumptions hold.</p>
+<h2>Two assumptions</h2>
+<p>K was configured for 1 A rms current noise, or 1 A<sup>2</sup> variance, and it treated the measured standing-current mean as the sensor zero. Those are different failure modes. Wrong noise variance changes the fitted resistance. Real standing load makes the inferred zero-current voltage too low.</p>
+<p>The held-out grid crossed six pack-plus-harness resistances from 25 to 150 milliohms with nine current gain and offset cases. Each cell used 20 held-out seeds. A pass required no false fixed-voltage trip, every drain between 34 and 38 s, and every 24.5 V start latched within 2 s.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>True noise</th><th>0 A load</th><th>0.5 A load</th><th>1 A load</th><th>2 A load</th><th>4 A load</th></tr></thead><tbody><tr><td>0.5 A rms</td><td>48/48</td><td><strong>54/30</strong></td><td>42/9</td><td>21/0</td><td>0/0</td></tr><tr><td>1 A rms</td><td><strong>54/36</strong></td><td>45/9</td><td>30/0</td><td>18/0</td><td>0/0</td></tr><tr><td>2 A rms</td><td>27/0</td><td>24/0</td><td>18/0</td><td>9/0</td><td>0/0</td></tr><tr><td>3 A rms</td><td>12/0</td><td>9/0</td><td>9/0</td><td>3/0</td><td>0/0</td></tr></tbody></table></div>
+<p>Each cell shows passes under the 34-38 s window, followed by the older 36-38 s window. K passes all 54 cells at the nominal point of 1 A rms noise and zero added load under the wider window. The nearest lower-noise case is already late in 100 and 150 milliohm cells. At 2 and 3 A rms, K can latch early and can trip at a healthy voltage. At 0.5 A added load, the 1 A rms row fails nine cells; at 1 A added load, false fixed-voltage trips appear.</p>
+<h2>A calibration alternative</h2>
+<p>A separate zero measurement plus measured variance passed 54/54 at 0.5 A rms for every tested load through 4 A. It did not pass every cell at 1, 2 or 3 A rms. At 1 A rms it passed 48 of 54 cells under both timing windows; at 3 A rms it passed only 6 of 54, and 225 drains were late and the latch range extended to 41.456 s. No tested variant passed the full grid.</p>
+<h2>Limits</h2>
+<p>These are replay results, not a hardware approval. The added load was a real electrical replay load that ended before K's first update; a load that continues into fitting or changes the gait was not tested. The results do not test startup inhibition, stopping dynamics after DAMP, cell-level protection, temperature drift, or a real battery. Hardware work still needs verified zero current, current gain and offset, noise variance in the estimator bandwidth, bus-voltage timing, and resistance checks across pack and harness conditions.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
