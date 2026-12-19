@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motor lag cuts the delay Go2 can tolerate | Robotics Portfolio</title>
+<meta name="description" content="Simulation only. A 5 ms motor lag cut the delay limit for plain MPC from 16 to 8 ms. With 25 ms of lag, prediction still worked at 24 ms each way.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">Motor lag cuts the delay Go2 can tolerate</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/electronics.html">Electronics</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-delay-limits.png" alt="Simulation chart: largest delay each controller tolerates on each ground, speed and motor lag, and the largest push it survives." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="go2-limits">
+<h2 id="go2-limits">When motors respond late</h2>
+<p>A motor model with speed limits from Unitree's robot description, a first-order lag and a battery shows that motor lag eats into the same margin. With Unitree's own low joint damping, a 5 ms motor lag halves what plain MPC tolerates (16 to 8 ms), and a 25 ms lag leaves none. Prediction still walked at 24 ms in that worst case.</p>
+<h2>Limits</h2>
+<p>The motor simulation used three walks per case. The predicting controller knew the communication delay.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

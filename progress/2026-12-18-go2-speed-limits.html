@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Go2 delay limits at different walking speeds | Robotics Portfolio</title>
+<meta name="description" content="Simulation only. At 0.75 and 1.0 m/s, plain MPC tolerated 16 ms each way. Prediction kept the Go2 walking at 36 ms, even while turning.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">Go2 delay limits at different walking speeds</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-delay-limits.png" alt="Simulation chart: largest delay each controller tolerates on each ground, speed and motor lag, and the largest push it survives." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="go2-limits">
+<h2 id="go2-limits">Walking faster, turning and moving sideways</h2>
+<p>Sensor data travels to a remote controller and commands travel back. Plain MPC uses the delayed data. MPC with prediction estimates where the robot will be when the command arrives.</p><p>In the chart, blue shows plain MPC and orange shows MPC with prediction.</p><div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Test</th><th>Plain MPC</th><th>MPC + prediction</th></tr></thead>
+<tbody><tr><td>Slow walk, 0.25 m/s</td><td>28 ms</td><td>36 ms</td></tr>
+<tr><td>0.75 and 1.0 m/s</td><td>16 ms</td><td>36 ms</td></tr>
+<tr><td>Walking while turning, or sideways 0.2 m/s</td><td>24 ms</td><td>36 ms</td></tr></tbody></table></div><p>The first turning rule rejected normal trot sway. A later code review found that the speed and push checks still used step-by-step sway and world-frame speed. After correction and a rerun, plain MPC gained 4-8 ms in slow and sideways walking.</p>
+<h2>Limits</h2>
+<p>The controller cannot see the ground. The predicting controller knows the constant delay. Each delay limit required all three simulated walks to pass. The largest delay tested was 36 ms each way.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

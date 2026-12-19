@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>15 December robotics update | Robotics Portfolio</title>
-<meta name="description" content="The wheel-biped timing test missed its main prediction. OpenArm measured how crowding limits grasps, tested tilted picks, and replicated its simulated work cell.">
+<meta name="description" content="The wheel-biped timing test missed its main prediction. OpenArm measured how crowding limits grasps, tested tilted picks, and replicated its simulator-assisted work cell.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -36,7 +36,7 @@
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Wheel-biped and OpenArm <span aria-hidden="true">/</span> <time datetime="2026-12-15">2026-12-15</time></p><h1>15 December robotics update</h1><p class="progress-meta">Simulation and offline checks</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
 <section class="shell section prose" aria-labelledby="wheel-biped">
 <h2 id="wheel-biped">Wheel-biped timing research study</h2>
-<p>All 7 runs were valid and 5 matched their frozen predictions. At 1 ms drive lag, the 5.10 kg robot stayed upright with wheel-first commands in both simulators, but neither scored the predicted decay. The test therefore failed its own rule. At 2 ms, both simulators agreed: wheel-first fell and front-rear-wheel stayed upright.</p>
+<p>All 7 runs were valid and 5 matched their frozen predictions. At 1 ms drive lag, the 5.10 kg nominal simulation model stayed upright with wheel-first commands in both simulators, but neither scored the predicted decay. The test therefore failed its own rule. At 2 ms, both simulators agreed: wheel-first fell and front-rear-wheel stayed upright.</p>
 <p>Slow pitch drift was present in every Simscape run and dominated the failing Simscape score, rather than the fast oscillation the prediction was about. A follow-up fit did not establish decay of the roughly 48 Hz mode: the 95% intervals in both simulators included zero and the predicted decay rate.</p>
 </section>
 <section class="shell section prose" aria-labelledby="openarm-grasping">
@@ -46,7 +46,7 @@
 </section>
 <section class="shell section prose" aria-labelledby="openarm-cell">
 <h2 id="openarm-cell">OpenArm work-cell replication</h2>
-<p>The unchanged simulated work cell passed <strong>40/40</strong> fresh runs, with zero committed unintended contacts. All 10 repeat runs matched exactly. The safety interlock used exact simulator state; this was not a hardware test.</p>
+<p>The unchanged simulator-assisted work cell passed <strong>40/40</strong> fresh runs, with zero committed unintended contacts. All 10 repeat runs matched exactly. The safety interlock used exact simulator state; this was not a hardware test.</p>
 </section>
 </main>
 <footer class="site-footer shell">
