@@ -39,7 +39,7 @@
 <p class="lede">How does a quadruped keep walking when sensor data or commands arrive late or go missing? I use a simulated Unitree Go2 to test what the remote controller can predict and what the robot must do on its own.</p><ul class="tags" aria-label="Project tools"><li>MuJoCo</li><li>MPC</li><li>ROS 2 Jazzy</li><li>Simulink</li><li>Simscape</li></ul></div>
 <figure class="project-cover"><img src="../media/showcase/go2-burst-plan.webp" alt="Simulated Go2 walking under burst packet loss with a single command and with a buffered plan." loading="lazy" decoding="async" fetchpriority="high">
 <figcaption>Simulation / Burst packet loss</figcaption></figure>
-<nav class="section-nav" aria-label="On this page"><a href="#gallery">Gallery</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#lessons">Lessons</a><a href="#write-up">Write-up</a><a href="#code">Code</a></nav>
+<nav class="section-nav" aria-label="On this page"><a href="#gallery">Gallery</a><a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#power">Power and protection</a><a href="#lessons">Lessons</a><a href="#write-up">Write-up</a><a href="#code">Code</a></nav>
 </header>
 <section class="shell section" id="gallery"><h2>Gallery</h2>
 <p class="section-intro">MuJoCo replays show how the same disturbance affects different controllers.</p>
@@ -83,6 +83,15 @@
 <div class="metric" data-metric><dt><a href="../progress/2026-12-19-go2-battery.html">Battery energy saved</a></dt>
 <dd><strong>61.1%</strong><span>For 10 s of trotting at a nominal 29.6 V, matching the joint damping reduced modelled energy use from 3.797 kJ to 1.476 kJ.</span></dd></div>
 </dl></section>
+<section class="shell section prose" id="power"><h2>Power and protection</h2>
+<p><a href="../progress/2026-12-19-go2-battery.html">Joint damping and energy</a>. Lower damping cut modelled energy use from 3.797 kJ to 1.476 kJ, a 61.1% reduction, over 10 s at 29.6 V.</p>
+<p><a href="../progress/2026-12-19-go2-low-battery.html">Low-battery detection</a>. Correcting the voltage for current draw caught all 20 slow battery drains 48 to 50 ms after the 24.8 V crossing, refused all 40 low starts, and gave no false trips on 100 push runs.</p>
+<p><a href="../progress/2026-12-19-go2-fall-overspeed.html">Fall overspeed</a>. A falling knee generated an estimated 49.46 V while the full-pack model could apply only 19.40 V; 96 of 102 falls exceeded 30 rad/s before detection.</p>
+<p><a href="../progress/2026-12-19-go2-driver-brake.html">Motor-driver braking</a>. The ramp passed 20/20 walking and push-recovery tests, but over-limit falls were 61/118 with the ramp versus 118/118 without it.</p>
+<p><a href="../progress/2026-12-19-go2-safety-logic.html">Safety logic</a>. The six-mode supervisor matched the reference on 20 traces and 10,187 ticks; a one-tick timeout change mismatched at the expected tick.</p>
+<p><a href="../progress/2026-12-19-go2-reconnect.html">Safe reconnect</a>. The guarded robot stood within about 150 ms and tracked commands again within 0.75 s; the full 44 s mission stayed upright on all 3 starts.</p>
+<p><a href="../progress/2026-12-19-go2-sim-crosscheck.html">Simulator cross-check</a>. The two base positions separated by 1 cm at 0.250 s, and Simscape crossed the 0.20 m height limit at 1.020 s.</p>
+</section>
 <section class="shell section" id="lessons"><h2>What failed / lessons</h2><div class="lessons">
 <div><h3>A held command goes stale</h3><p>Prediction helped while messages kept arriving. During a burst of losses the robot needed a plan it could execute locally. Longer outages required a way to stand and hand control back gradually.</p></div>
 <div><h3>Staying upright can hide a failure</h3><p>The Go2 sometimes stayed upright but stopped walking normally. The opposite happened on ramps, where a change in elevation triggered the original fall check. Walking quality and falls need separate checks.</p></div>
