@@ -85,12 +85,20 @@
 </dl></section>
 <section class="shell section prose" id="power"><h2>Power and protection</h2>
 <p><a href="../progress/2026-12-19-go2-battery.html">Joint damping and energy</a>. Lower damping cut modelled energy use from 3.797 kJ to 1.476 kJ, a 61.1% reduction, over 10 s at 29.6 V.</p>
-<p><a href="../progress/2026-12-19-go2-low-battery.html">Low-battery detection</a>. Correcting the voltage for current draw caught all 20 slow battery drains 48 to 50 ms after the 24.8 V crossing, refused all 40 low starts, and gave no false trips on 100 push runs.</p>
+<p><a href="../progress/2026-12-19-go2-low-battery.html">Low-battery detection</a>. The supervisor now uses rule K to estimate open-circuit voltage online. It needs calibrated current sensing.</p>
+<p><a href="../progress/2026-12-19-go2-lowv-sensor.html">Current sensor errors</a>. Rule K passed 54 of 54 combinations when trips counted from 34 to 38 s.
+When trips before the 36 s crossing counted as failures, K passed 36 of 54.</p>
+<p><a href="../progress/2026-12-19-go2-rule-k-limits.html">Rule K calibration</a>. At 1 A rms noise, K passed 54 of 54 cases in the wider window with no added load.
+With 0.5 A of added load during zero calibration, it passed 45 of 54.</p>
 <p><a href="../progress/2026-12-19-go2-fall-overspeed.html">Fall overspeed</a>. A falling knee generated an estimated 49.46 V while the full-pack model could apply only 19.40 V; 96 of 102 falls exceeded 30 rad/s before detection.</p>
 <p><a href="../progress/2026-12-19-go2-driver-brake.html">Motor-driver braking</a>. The ramp passed 20/20 walking and push-recovery tests, but over-limit falls were 61/118 with the ramp versus 118/118 without it.</p>
+<p><a href="../progress/2026-12-19-go2-brake-limit.html">Torque brake limits</a>. Even with earlier braking, a leg exceeded 30 rad/s in 36 of 47 low-damping falls.
+In 30 of those 36 falls, the leg was still at or below 24 rad/s just 2 ms earlier.</p>
 <p><a href="../progress/2026-12-19-go2-safety-logic.html">Safety logic</a>. The six-mode supervisor matched the reference on 20 traces and 10,187 ticks; a one-tick timeout change mismatched at the expected tick.</p>
 <p><a href="../progress/2026-12-19-go2-reconnect.html">Safe reconnect</a>. The guarded robot stood within about 150 ms and tracked commands again within 0.75 s; the full 44 s mission stayed upright on all 3 starts.</p>
 <p><a href="../progress/2026-12-19-go2-sim-crosscheck.html">Simulator cross-check</a>. The two base positions separated by 1 cm at 0.250 s, and Simscape crossed the 0.20 m height limit at 1.020 s.</p>
+<p><a href="../progress/2026-12-19-go2-closed-loop-check.html">Closed-loop trot</a>. With the same controller, MuJoCo and Simscape passed 25 of 26 comparison checks in one flat-ground trial.
+Only mean trot height missed the 5 mm limit. Simscape trotted 10.56 mm lower than MuJoCo.</p>
 </section>
 <section class="shell section" id="lessons"><h2>What failed / lessons</h2><div class="lessons">
 <div><h3>A held command goes stale</h3><p>Prediction helped while messages kept arriving. During a burst of losses the robot needed a plan it could execute locally. Longer outages required a way to stand and hand control back gradually.</p></div>
