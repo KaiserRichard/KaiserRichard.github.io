@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The brake holds up to weaker motors, not to a slower driver | Robotics Portfolio</title>
+<meta name="description" content="In simulated Go2 falls, both brakes passed the individual motor changes, but extra driver delay and a shifted speed trigger caused stock overspeed.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">The brake holds up to weaker motors, not to a slower driver</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-brake-robustness.png" alt="Stock falls above 30 rad/s, early ramp then E3: nominal, 0 of 60 each; 200 microseconds extra, 1 of 60 each; 500 microseconds extra, 0 of 60 each; trigger at 15 rad/s, 1 of 58 each; trigger at 21 rad/s, 2 of 57 and 0 of 58." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The question</h2>
+<p>Would the Go2 brake still work if the motors delivered less torque than assumed? I kept the driver checking at 2 kHz and tested the early ramp and E3 on fresh simulation seeds. Both started braking at 18 rad/s; E3 switched to a protected motor short above 24 rad/s. The driver did not wait for a fall signal.</p>
+<p>Each fall counted once if any output exceeded 30 rad/s. A pass required halving the low-damping crossing share relative to the original ramp on the same seeds, keeping stock crossings at zero, and preserving normal walking and push recovery within tolerance.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Brake at nominal settings</th><th>Low damping</th><th>Stock damping</th></tr></thead><tbody><tr><td>Early ramp</td><td>5 of 49</td><td>0 of 60</td></tr><tr><td>Early ramp with short (E3)</td><td>4 of 49</td><td>0 of 60</td></tr></tbody></table></div>
+<h2>What changed the result</h2>
+<p>Both brakes passed when I changed one motor input at a time: torque constant to 0.8 or 1.2 times nominal, resistance to 0.7 or 1.5 times nominal, or the current limit to 30 A. A calf ratio of 1.0 also passed on its own, but changing the ratio changes how output speed is calculated.</p>
+<p>Timing and trigger speed mattered more. With <strong>200 microseconds of extra delay</strong>, each brake let one stock fall cross, peaking near 57 rad/s. A 15 rad/s trigger gave one stock crossing each at about 30 to 31 rad/s. At 21 rad/s, the early ramp had two stock crossings and peaked near 60 rad/s, while E3 passed.</p>
+<p>At 500 microseconds extra, both brakes passed on these held-out seeds, but E3 failed on the development seeds. The result was not monotonic: 200 microseconds already failed. With the other inputs at nominal, only the <strong>50 microsecond extra delay</strong> passed for both brakes in both sets.</p>
+<h2>A fall score is not a walking score</h2>
+<p>When I combined the stress settings, and again when I changed the gearing in that combination, neither brake met the normal-task requirement. The weaker motor settings changed ordinary walking even with braking off. With the alternate gearing, the low-damping model could not recover from the test push even with the brake off. Few overspeed crossings do not help if the robot cannot walk and recover as before.</p>
+<h2>Limits</h2>
+<p>On a real driver I would verify a local <strong>2 kHz</strong> protection loop that still runs when commands drop out. I'd keep the extra delay budget near <strong>50 microseconds</strong> beyond one driver period and calibrate the trigger near <strong>18 rad/s</strong> at the output. That means measuring when opposing torque arrives under load, not just when the software asks for it.</p>
+<p>The motor constants were assumed, and the simulation did not measure current rise or include timing jitter. The individual passes do not establish a minimum safe current, a safe delay bound, or a hard speed limit on hardware.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
