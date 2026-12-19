@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can the Go2 tell a low battery from a push? | Robotics Portfolio</title>
+<meta name="description" content="At 25.5 V a voltage dip would have stopped every simulated push recovery. Accounting for motor current avoided those trips and caught every drain on time.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html" aria-current="page">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-19">2026-12-19</time></p><h1 id="post-title">Can the Go2 tell a low battery from a push?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-low-battery.png" alt="At 25.5 V the raw voltage trips after the push. At 25.0 V both raw and filtered voltage trip during ordinary walking. The green estimate stays above the limit in both runs." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The problem</h2>
+<p>The push was already over when the low-battery warning came. With the simulated pack fixed at 25.5 V open circuit, the Go2 drew extra current to catch itself. The voltage at the motors dipped below 24.8 V long enough to trigger a stop, 172 ms after the push ended. That happened on all 20 starts. Without the push, all 20 trots finished without a warning.</p>
+<h2>Would waiting longer work?</h2>
+<p>We wrote down the test before trying four rules on new starts. Each rule had to ignore dips at 25.0 V and above, catch a 24.5 V start within 2 s and detect a draining battery within 2 s of crossing 24.8 V. An early warning on the drain counted as a failure.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Rule</th><th>False trips on push runs</th><th>Drains caught on time</th></tr></thead>
+<tbody><tr><td>A. Wait 50 ms</td><td>40/100</td><td>0/20</td></tr>
+<tr><td>B. Wait 500 ms</td><td>0/100</td><td>0/20</td></tr>
+<tr><td>C. Correct for current, then wait 50 ms</td><td>0/100</td><td>20/20</td></tr>
+<tr><td>D. Smooth the voltage over time</td><td>20/100</td><td>0/20</td></tr></tbody></table></div>
+<p>Waiting longer got through the push, but the motors kept drawing current as the robot walked. Rule B still tripped 0.892 s early on every drain. Rule C adds back the voltage drop estimated from the pack current. It tripped 48 to 50 ms after the crossing and caught all 40 low starts. The C++ supervisor now uses this rule when it has a current reading.</p>
+<h2>Limits</h2>
+<p>Simulation only. Rule C uses the same resistance as the battery model, so it cancels the simulated voltage drop by design. The 0.05 ohm resistance and 3.1 V per cell cutoff are assumptions. We have yet to test changes in resistance or temperature, current sensor errors or what happens after a stop. The walking controller kept running while we recorded when each rule would trip.</p>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
