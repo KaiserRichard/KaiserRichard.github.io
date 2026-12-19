@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The feet were sinking: closing the Simscape height gap | Robotics Portfolio</title>
+<meta name="description" content="Tripling foot damping cut the Go2 trot height gap between Simscape and MuJoCo from 10.561 to 2.070 mm. The vertical speed estimate still drifted high in Simscape.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">The feet were sinking: closing the Simscape height gap</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-foot-damping.png" alt="Mean height gaps in mm against a 5 mm limit, original then tripled damping. Both 0.5 m/s repeats went from 10.561 to 2.070. At 0.3 m/s the original was interrupted and tripled damping gave 2.076. At 0.8 m/s the gap fell from 11.726 to 3.591. With a lateral push at 0.5 m/s it fell from 10.361 to 2.626. Completed originals passed 25 of 26 checks and tripled damping passed 26 of 26."" loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">The question</h2>
+<p>Why did the Go2 trot 10.561 mm lower in Simscape than in MuJoCo when both ran the same controller? The standing foot loads agreed. Once the robot started walking at 0.5 m/s, mean base height was the only check that failed. The limit was 5 mm.</p>
+<p>The first clue came while the robot was still standing. Both controllers asked for 257.577 N of vertical support. The ground supplied 214.992 N in MuJoCo and 149.175 N in Simscape. By the next update, the Simscape base was rising more slowly, yet its controller thought it was rising faster and asked for less support.</p>
+<h2>What the feet told the controller</h2>
+<p>The estimator assumes a foot on the ground stays still. If the leg extends, the estimator reads that as the body moving up. In Simscape, some of that extension came from the foot sinking into the ground.</p>
+<p>I tried one change on the 0.5 m/s trial. I tripled normal damping on all four Simscape feet from 233.662 to 700.985 N·s/m. That made the ground resist the downward motion more strongly while keeping the springs and controller unchanged.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Simscape at 0.5 m/s</th><th>Original damping</th><th>3× damping</th></tr></thead><tbody><tr><td>Foot penetration under load</td><td>16.017 mm</td><td>8.954 mm</td></tr><tr><td>Mean base height</td><td>292.401 mm</td><td>300.892 mm</td></tr><tr><td>Gap to MuJoCo</td><td>10.561 mm</td><td>2.070 mm</td></tr><tr><td>Checks passed</td><td>25 of 26</td><td>26 of 26</td></tr></tbody></table></div>
+<h2>Did the same setting hold up?</h2>
+<p>I kept that damping value for all five conditions. It passed <strong>26 of 26 checks in each</strong>. I compared mean base heights from 3 s up to 8 s. The largest gap was 3.591 mm at 0.8 m/s. At 0.5 m/s with a 200 N sideways push lasting 100 ms, the gap was 2.626 mm.</p>
+<p>At 0.3 m/s the gap was 2.076 mm. The original run stopped before the trot, so I can’t say how much the change helped at that speed. Every completed run with the original damping missed only the height limit.</p>
+<h2>Limits</h2>
+<p>The two new seeds at 0.5 m/s reproduced the tuning trial exactly. The controller ignores the seed and both simulators started from the same fitted pose. Those repeats add no evidence about different starts. I chose one damping value in simulation and haven’t measured it on a real foot.</p>
+<p>The remaining error shows up in <strong>vertical speed</strong>. With tripled damping, the estimator still read about 54 to 57 mm/s too high in Simscape. In MuJoCo it read about 15 to 28 mm/s too low. The two robots now trot at similar heights even though their controllers get different feedback about how fast the body is moving up.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
