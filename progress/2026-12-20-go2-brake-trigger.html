@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Braking earlier: 12 rad/s passes, and it costs almost nothing | Robotics Portfolio</title>
+<meta name="description" content="Both simulated Go2 brakes passed at 12 rad/s, with little estimated walking cost.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">Braking earlier: 12 rad/s passes, and it costs almost nothing</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-brake-trigger.png" alt="Both brakes crossed in 5 of 175 stock falls at 18 rad/s and 0 of 169 at 12. Low-damping crossings fell below half the reference share. At 12 the brake engaged on 413.7 walking ticks per second." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">Why start braking sooner?</h2>
+<p>I called <strong>about 18 rad/s</strong> the trigger in the <a href="2026-12-20-go2-brake-delay.html">earlier brake-delay post</a>. On fresh falls, both rules let a gearbox output exceed 30 rad/s in 5 of 175 qualifying stock falls. At 12 rad/s, neither rule crossed in 169 qualifying stock falls.</p>
+<p>The two earlier crossings had different causes. One calf went over the limit between samples. The other kept accelerating at full ramp torque. Raising E3's current ceiling alone prevented neither crossing. In replays from reset, the earlier trigger changed the motion before the pushes. Both robots fell, but neither crossed the limit. That is not the same as stopping an unchanged impact.</p>
+<h2>What passed on fresh falls?</h2>
+<p>I tested the early ramp and E3, which adds a current-limited motor short at higher speed, on 60 fresh seeds. Passing required no stock crossings, at least halving the low-damping crossing share, and passing the walking and recovery checks. The reference ramp crossed in 138 of 138 low-damping falls.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Trigger</th><th>Stock, per rule</th><th>Low damping, ramp</th><th>Low damping, E3</th><th>Both rules</th></tr></thead><tbody><tr><td>12 rad/s</td><td>0 of 169</td><td>10 of 143</td><td>11 of 143</td><td>Pass</td></tr><tr><td>15 rad/s</td><td>1 of 175</td><td>11 of 137</td><td>17 of 136</td><td>Fail</td></tr><tr><td>18 rad/s</td><td>5 of 175</td><td>14 of 142</td><td>25 of 145</td><td>Fail</td></tr></tbody></table></div>
+<p>At 12 rad/s, six stock attempts per rule were already down before the push and did not count. Among the 167 stock falls that qualified at every setting, each rule still went from four crossings at 18 rad/s to one at 15 and none at 12.</p>
+<h2>Does it get in the way of walking?</h2>
+<p>In ordinary walking, at least one joint was above the 12 rad/s trigger on <strong>413.7 ticks per second</strong>, or 20.7% of driver samples. Counted joint by joint, the brake was engaged for just 3.26% of total joint time.</p>
+<p>All 60 seeds succeeded in each of the eight walking and push-recovery test conditions. Compared with brake off, estimated electrical drive energy per metre was 0.08% to 1.30% lower. The largest extra winding rise in the 60 s estimate was <strong>0.72 K</strong>. But at 1.0 m/s with stock damping, the hottest winding still rose about 39 K above ambient. Little added heat does not mean the winding runs cool.</p>
+<h2>Limits</h2>
+<p>I'd use 12 rad/s as a design target, not a hardware guarantee. The simulations assumed motor and thermal constants and fixed driver timing without jitter. The 60 s winding estimate is an extrapolation, not a measured temperature. The upper end of the 95% Wilson interval is about 2.2% per rule, and that interval does not account for disturbances sharing seeds. Zero observed crossings is not zero risk.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
