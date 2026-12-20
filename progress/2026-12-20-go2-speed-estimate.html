@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fixing the Go2's vertical speed estimate: what worked, and where it stopped | Robotics Portfolio</title>
+<meta name="description" content="A height correction nearly eliminated vertical speed bias on level ground. It also hid a real descent and shifted body height in opposite directions in two simulators.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">Fixing the Go2's vertical speed estimate: what worked, and where it stopped</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="climb">
+<h2 id="climb">Why did the Go2 think it was climbing?</h2>
+<p>At a steady 0.5 m/s trot in Simscape, the Go2 barely changed height. Yet its estimator reported a climb of about <strong>54 mm/s</strong>. In MuJoCo, at the same walking speed, the estimate pointed down.</p>
+<p>The estimator works backwards from the legs. If a foot stays planted and the leg extends, the body must be rising. But in Simscape the foot kept sinking under load. In MuJoCo the estimator rejected the first part of landing and trusted feet that were already bouncing back up. Each simulator fooled the same assumption in a different way.</p>
+<h2>Can the robot check its own speed?</h2>
+<p>I compared the speed from the legs with how fast the robot’s estimated height above its supporting feet was changing. I smoothed the difference with a 400 ms time constant and subtracted it from the speed sent to the controller.</p>
+<p>With the controller using that correction, all six level-ground tests passed in MuJoCo. At 0.5 m/s the average error went from −17.681 to −0.169 mm/s. The robot also trotted a little lower in every run.</p>
+<h2>Where did the descent go?</h2>
+<p>Walk down a ramp and your body can stay the same distance above your feet while losing height with every step. On a 10° descent at 0.5 m/s, the Go2 moved down at <strong>89.56 mm/s</strong>. The correction left just <strong>0.45 mm/s</strong> of that descent in the estimate. It failed the speed-bias check on seven of eight ramps and on a 6 cm drop.</p>
+<p>I added a gate that lets the correction learn only when the supporting feet look level. After 400 ms without an update, the controller gets the raw speed again. On the same slope the gated estimate was 90.58 mm/s downward for a measured descent of 89.50 mm/s.</p>
+<p>The gate passed all 20 MuJoCo cases. On level ground it kept the benefit of correction. On ramps it preserved the raw estimate, including its mistakes. On one gentle climb it still reported a descent.</p>
+</section>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-speed-estimate.png" alt="With continuous correction on, mean body height rises in Simscape and falls in MuJoCo in every pair. Only the push case stays within 5 mm." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"><p>Each panel compares the same walk with continuous correction off and on in both simulators. Simscape used triple foot damping. The gate was off throughout.</p></section>
+<section class="shell section prose" aria-labelledby="height">
+<h2 id="height">What changed when Simscape used the estimate?</h2>
+<p>In Simscape I tested <strong>continuous correction only</strong> against raw speed. Across four runs the upward bias of about 54–57 mm/s fell to at most 0.36 mm/s in either direction. The root mean square error, which also counts errors within each stride, fell from roughly 57–61 to 15–19 mm/s.</p>
+<p>But once the controller acted on that better estimate, the body rode higher in Simscape and lower in MuJoCo. I had set a 5 mm limit on the difference between their average heights. With correction off, all four pairs passed all 26 checks.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Walk</th><th>Height gap, off</th><th>Height gap, on</th><th>Checks passed, on</th></tr></thead><tbody><tr><td>0.3 m/s</td><td>2.076 mm</td><td>5.162 mm</td><td>25 of 26</td></tr><tr><td>0.5 m/s</td><td>2.070 mm</td><td>5.247 mm</td><td>25 of 26</td></tr><tr><td>0.8 m/s</td><td>3.591 mm</td><td>5.052 mm</td><td>25 of 26</td></tr><tr><td>0.5 m/s with a push</td><td>2.626 mm</td><td>4.865 mm</td><td>26 of 26</td></tr></tbody></table></div>
+<p>Height was the only check that failed. At 0.8 m/s the gap was just 0.052 mm over the limit. Under the test plan that ruled out moving on to 1.0 m/s in Simscape.</p>
+<p><strong>Both switches stay off by default.</strong> The gate needs the correction enabled. It helped on slopes in MuJoCo, but I haven’t tested it in Simscape, so I don’t know whether it would change the height result.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
