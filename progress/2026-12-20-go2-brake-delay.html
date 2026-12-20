@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rare impacts beat the Go2 brake even when it acts early | Robotics Portfolio</title>
+<meta name="description" content="A sweep of eight driver delays found no clear trend in simulated Go2 falls. In a replay, the calf kept accelerating even at full braking torque.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">Rare impacts beat the Go2 brake even when it acts early</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-brake-delay.png" alt="Stock crossings for each brake by extra delay in microseconds. At 0, 0 of 115. At 50, 1 of 117. At 100, 0 of 118. At 150, 0 of 116. At 200, 0 of 115. At 300, 0 of 114. At 400, 0 of 116. At 500, 0 of 114." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">Was the driver too slow?</h2>
+<p>In the <a href="2026-12-20-go2-brake-robustness.html">previous test</a>, I blamed a slower driver when a calf went past 30 rad/s at 200 microseconds of extra delay. With 40 new simulation seeds, both brakes passed at 200 microseconds. The only stock crossing came at <strong>50 microseconds</strong>, the setting I had picked for the driver.</p>
+<p>I tested the same seeds at eight delays from 0 to 500 microseconds beyond one driver period. Both rules start braking at 18 rad/s. The early ramp adds opposing torque as speed rises. E3 switches from that ramp to a protected motor short above 24 rad/s.</p>
+<p>Each fall counted once if any output exceeded 30 rad/s. Both brakes crossed in <strong>1 of 117</strong> stock falls at 50 microseconds. It was the same fall both times. A 200 N sideways push on seed 11837 sent the front-right calf to 48.47 rad/s.</p>
+<p>The earlier delay effect now looks mostly like chance. There was no clear trend across the sweep. Even at settings with zero crossings, the upper end of the 95% Wilson interval was about 3.2%. Those intervals are approximate because several disturbances shared each seed.</p>
+<h2>The brake had already acted</h2>
+<p>I replayed the earlier fall on seed 9803 at 200 microseconds extra delay. This time it was the rear-left calf. Between 870 and 871 ms after the push began, the simulated constraint torque jumped from 14 to 122 N m. That signal combines several forces, so I cannot pin the impact on a single contact.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Time from push</th><th>Rear-left calf</th></tr></thead><tbody><tr><td>874.20 ms</td><td>Both brakes began to act on the speed rise.</td></tr><tr><td>875.20 ms</td><td>The ramp reached full opposing torque. E3 switched to the protected short.</td></tr><tr><td>875.35 ms</td><td>Both runs crossed 30 rad/s.</td></tr><tr><td>878.50 ms</td><td>Speed peaked at 56.88 rad/s with the ramp and 57.47 rad/s with E3.</td></tr></tbody></table></div>
+<p>The brake acted <strong>1.15 ms before the crossing</strong>. Even with the ramp delivering 45.43 N m against the motion, the impact kept accelerating the calf. Changing the delay slightly changed the walk before the push. At the instant of the crossing, the calf was moving the opposite way in several other runs. Those runs avoided the speed rise altogether.</p>
+<h2>What still worked</h2>
+<p>With low damping, the original immediate ramp let 93 of 93 falls cross. Across the sweep the two early brakes kept the share between 10.1% and 22.7%, below the 50% target. On both models, each walking and recovery test passed in 40 of 40 trials at every delay, just as it did with braking off. Mean speed error changed by less than 0.00001 m/s.</p>
+<h2>Limits</h2>
+<p>I'd keep the local <strong>2 kHz</strong> loop, the <strong>18 rad/s</strong> trigger and about <strong>50 microseconds</strong> of extra delay. That gives 550 microseconds from sample to torque. The sweep gives me no safe delay limit to quote. Neither brake can guarantee a 30 rad/s ceiling.</p>
+<p>These results come from simulation with assumed motor constants and fixed delay without jitter. On hardware I would measure timing jitter, current rise and the torque the motor can deliver under impact.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
