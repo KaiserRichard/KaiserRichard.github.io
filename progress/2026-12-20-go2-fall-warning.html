@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An earlier fall warning helps, but it must not take over | Robotics Portfolio</title>
+<meta name="description" content="In simulated Go2 falls, earlier damping reduced overspeed. Even with confirmation, it made the robot fall twice when the walking controller could have recovered.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">An earlier fall warning helps, but it must not take over</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-fall-warning.png" alt="Among 36 trials that stayed upright, immediate damping caused 26 falls and confirmation caused 2. The limit was one. Among 320 original falls, 287 exceeded 30 rad/s with present detection, 212 with immediate damping and 220 with confirmation." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
+<section class="shell section prose" aria-labelledby="t">
+<h2 id="t">Could the robot tell sooner?</h2>
+<p>In the <a href="2026-12-20-go2-brake-delay.html">previous brake test</a>, a calf kept accelerating even after the brake reached full torque. I wanted to know how much time the robot had left by the time it detected a fall.</p>
+<p>I started with the first second after detection. The current response, DAMP, resists motion at each joint. A gearbox output exceeded 30 rad/s in <strong>61 of 326</strong> simulated falls. In 60 of those 61, an output was already over the limit when the detector fired.</p>
+<p>Doubling the damping, increasing it with speed and adding a 2 kHz brake all left the same 61 falls over the limit. Tucking the legs added one more.</p>
+<h2>Watching the body and the legs</h2>
+<p>A tipping robot can look quite different depending on whether its legs are still making corrections. I tried a warning called Combined. It predicts body tilt 100 ms ahead and looks for small changes in leg speed. That combination can flag a robot that is tipping while its legs have stopped making corrections.</p>
+<p>On a fresh set of falls, I counted from the start of each push or command loss. This time a crossing counted even if it happened before the detector fired.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Trigger</th><th>Warned before the first crossing</th><th>Over 30 rad/s with DAMP</th></tr></thead><tbody><tr><td>Present detector</td><td>36 of 322</td><td>286 of 322</td></tr><tr><td>Combined</td><td>122 of 322</td><td>200 of 322</td></tr></tbody></table></div>
+<p>That saved 86 crossings. All 322 falls still happened. The warning came early in 84 of 96 falls after command loss, but in <strong>0 of 111</strong> falls after a push with matched damping.</p>
+<h2>What would have happened if I left the controller alone?</h2>
+<p>Combined raised no alarms in 607 walking and recovery controls. But it also warned in 24 of 34 trials where the robot stayed up through a larger push or a command loss. Those trials were outside the control set.</p>
+<p>On new trials, I found 36 where model predictive control (MPC) kept the robot upright. Switching straight to DAMP at the warning turned <strong>26 of 36</strong> into falls. I tried keeping MPC in charge until extra checks on body motion, leg speeds or foot contact confirmed the warning.</p>
+<p>Of the 320 trials where the robot fell under MPC, immediate DAMP prevented 75 speed limit crossings. Confirmation still prevented 67 of those 75. It still caused <strong>2 new falls</strong>. I had set the limit at one before the test.</p>
+<h2>The legs slowed down, but the robot fell</h2>
+<p>Both failures came during a loss of commands. In each case, confirmation accepted the first warning. With MPC, an output crossed the limit 62 ms later and the robot stayed up. With DAMP, the fastest output reached only 12.68 rad/s, but the robot fell 870 ms after the switch.</p>
+<p>I'd keep the warning <strong>advisory</strong> and leave MPC in charge. In those two trials, judging the response by speed alone would have rewarded the controller that let the robot fall.</p>
+<h2>Limits</h2>
+<p>These simulations used assumed motor constants and no sensor noise. Several trials shared starting conditions, so the 95% Wilson intervals in the figure may be too narrow. The tests tell me whether the robot stayed up until observation ended. They cannot establish hardware safety.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
