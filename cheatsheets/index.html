@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheat sheets | Robotics Portfolio</title>
+<meta name="description" content="Quick references from my wheel-legged robot (WBR) simulations, board designs and timing studies.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cheatsheets/index.html" aria-current="page">Cheat sheets</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading">
+<p class="eyebrow">Simulation and design</p>
+<h1>Cheat sheets</h1>
+<p class="lede">Quick references from my wheel-legged robot (WBR) simulations, board designs and timing studies.</p>
+</header>
+<section class="shell section note-index" aria-label="Cheat sheets by area">
+<div class="note-grid">
+<article class="note-card"><h2>Control</h2>
+<ul class="approach-list">
+<li><a href="pid-lqr.html">PID and LQR balance control</a></li>
+<li><a href="state-space.html">State space and linearisation</a></li>
+</ul></article>
+<article class="note-card"><h2>Robot modelling</h2>
+<ul class="approach-list">
+<li><a href="five-bar.html">Five-bar leg kinematics</a></li>
+<li><a href="virtual-work.html">Jacobian and virtual work</a></li>
+<li><a href="mass-inertia.html">Mass and inertia audit</a></li>
+<li><a href="wheel-contact.html">Wheel contact and friction</a></li>
+</ul></article>
+<article class="note-card"><h2>Simulation tools</h2>
+<ul class="approach-list">
+<li><a href="simulink-simscape.html">Simulink and Simscape</a></li>
+<li><a href="mujoco.html">MuJoCo simulation loop</a></li>
+</ul></article>
+<article class="note-card"><h2>Electronics and PCB</h2>
+<ul class="approach-list">
+<li><a href="aux-power.html">Auxiliary power rails</a></li>
+<li><a href="motor-power.html">Motor power and braking</a></li>
+<li><a href="kicad-footprints.html">KiCad footprint editing</a></li>
+</ul></article>
+<article class="note-card"><h2>Communication and timing</h2>
+<ul class="approach-list">
+<li><a href="can-frames.html">CAN and CAN-FD timing</a></li>
+<li><a href="data-age.html">Latency, jitter and data age</a></li>
+</ul></article>
+<article class="note-card"><h2>ROS 2</h2>
+<ul class="approach-list">
+<li><a href="ros2-basics.html">ROS 2 nodes, topics and tf</a></li>
+</ul></article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROS 2 nodes, topics and tf | Robotics Portfolio</title>
+<meta name="description" content="Launch files start nodes with parameters and remappings. Topics carry typed messages. The tf tree relates frames at a given time.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cheatsheets/index.html" aria-current="page">Cheat sheets</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading">
+<a class="back" href="index.html">← All cheat sheets</a>
+<p class="eyebrow">ROS 2 · Cheat sheet</p>
+<h1>ROS 2 nodes, topics and tf</h1>
+<p class="lede">Launch files start nodes with parameters and remappings. Topics carry typed messages. The tf tree relates frames at a given time.</p>
+</header>
+<section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary>
+<nav class="reading-toc" aria-label="On this page">
+<a href="#principle">Follow a joint state</a>
+<a href="#practice">How to use it in practice</a>
+<a href="#project">Where I used it</a>
+</nav></details></aside>
+<article class="reading-body longform">
+<section id="principle" class="reading-section">
+<h2><a class="anchor" href="#principle" aria-label="Link to Follow a joint state">#</a>Follow a joint state</h2>
+<p>p<sub>parent</sub> = R p<sub>child</sub> + t<br>R rotates into the parent axes. The vector t locates the child origin in the parent frame.</p>
+<div class="table-wrap"><table class="evidence-table">
+<thead><tr><th scope="col">Data</th><th scope="col">Check</th><th scope="col">Topic</th></tr></thead>
+<tbody>
+<tr><td>Joints</td><td>Names</td><td><code>/joint_states</code></td></tr>
+<tr><td>Motion</td><td>Time</td><td><code>/tf</code></td></tr>
+<tr><td>Offsets</td><td>Frames</td><td><code>/tf_static</code></td></tr>
+</tbody></table></div>
+</section>
+<section id="practice" class="reading-section">
+<h2><a class="anchor" href="#practice" aria-label="Link to How to use it in practice">#</a>How to use it in practice</h2>
+<ul>
+<li>Check launch remappings against <code>ros2 node list</code> and <code>ros2 topic list -t</code>.</li>
+<li>Inspect publishers, subscribers and QoS with <code>ros2 topic info /joint_states -v</code>.</li>
+<li>Use <code>ros2 bag record</code> with all three topics above. Check counts with <code>ros2 bag info</code> before replay.</li>
+</ul>
+</section>
+<section id="project" class="reading-section">
+<h2><a class="anchor" href="#project" aria-label="Link to Where I used it">#</a>Where I used it</h2>
+<p>In the WBR simulation I traced joint feedback from the broadcaster to the robot state publisher. Effort commands used a separate topic.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Does the early brake survive timing errors? | Robotics Portfolio</title>
+<meta name="description" content="Both brakes passed at only 2 of 12 timing settings. Changing the delay also changed which trials counted as falls, so the tests establish no safe setting.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-21">2026-12-21</time></p><h1 id="post-title">Does the early brake survive timing errors?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="timing">
+<h2 id="timing">What if a speed reading arrives late?</h2>
+<p>The early ramp and E3 both passed at only <strong>2 of 12 timing settings</strong>. Both passes came at a maximum added delay of <strong>500 µs</strong>, with a miss probability of 0 or 0.001.</p>
+<p>I kept the brake trigger at 12 rad/s and added a random delay of up to J to each speed reading. Each reading had a chance p of going missing. When that happened, the driver used the last speed it had received.</p>
+</section>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-brake-timing.png" alt="Both rules failed at maximum delays of 0, 100 and 250 µs for all three miss probabilities. At 500 µs both passed for 0 and 0.001 and failed for 0.01." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"><p>A pass means both brakes met every requirement. Every failure came from a gearbox output exceeding 30 rad/s with stock damping.</p></section>
+<section class="shell section prose" aria-labelledby="falls">
+<h2 id="falls">Were they the same falls?</h2>
+<p>With fixed timing and no missed readings, each brake let a gearbox exceed the limit in <strong>2 of 170</strong> qualifying falls. At 500 µs with no misses, I again counted 170 falls for the early ramp. Only 167 trials counted at both settings.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Early ramp, no misses</th><th>Falls over the limit</th><th>Same trials only</th></tr></thead><tbody><tr><td>Fixed timing</td><td>2 of 170</td><td>1 of 167</td></tr><tr><td>Up to 500 µs added</td><td>0 of 170</td><td>0 of 167</td></tr></tbody></table></div>
+<p>One of the two original crossings disappeared because the trial no longer counted as a fall. The other trial still counted, and the speed stayed within the limit.</p>
+<h2>Limits</h2>
+<p>Both brakes passed the walking, recovery and low-damping checks at every setting. But changing the timing also changed which falls went into the comparison. These <a href="https://github.com/KaiserRichard/go2-delay-lab/blob/main/docs/driver_brake.md#which-timing-settings-passed">simulation results</a> establish <strong>no safe timing setting</strong>.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>

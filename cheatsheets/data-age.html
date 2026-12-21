@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latency, jitter and data age | Robotics Portfolio</title>
+<meta name="description" content="Latency measures a trip between events. Jitter measures timing variation. A held sample gets older even when nothing arrives.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cheatsheets/index.html" aria-current="page">Cheat sheets</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading">
+<a class="back" href="index.html">← All cheat sheets</a>
+<p class="eyebrow">Communication and timing · Cheat sheet</p>
+<h1>Latency, jitter and data age</h1>
+<p class="lede">Latency measures a trip between events. Jitter measures timing variation. A held sample gets older even when nothing arrives.</p>
+</header>
+<section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary>
+<nav class="reading-toc" aria-label="On this page">
+<a href="#principle">Read a single timeline</a>
+<a href="#practice">How to use it in practice</a>
+<a href="#project">Where I used it</a>
+</nav></details></aside>
+<article class="reading-body longform">
+<section id="principle" class="reading-section">
+<h2><a class="anchor" href="#principle" aria-label="Link to Read a single timeline">#</a>Read a single timeline</h2>
+<p>Latency = arrival − capture<br>Age at use = use time − capture time of the sample used</p>
+<figure class="reading-figure plot">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="figure-title" viewBox="0 0 580 184" width="100%" font-family="Inter,system-ui,sans-serif" font-size="21" text-anchor="middle" fill="#162b38">
+<title id="figure-title">A sample captured at zero arrives at three milliseconds. It is used at four milliseconds and reused at eight milliseconds, when its age is eight milliseconds.</title>
+<rect width="580" height="184" fill="#fff"/>
+<path d="M48 88H532" stroke="#375069" stroke-width="3"/>
+<path d="M48 53V45H229.5V53 M48 118V128H532V118" stroke="#14694f" stroke-width="3" fill="none"/>
+<g fill="#14694f"><circle cx="48" cy="88" r="7"/><circle cx="229.5" cy="88" r="7"/><circle cx="290" cy="88" r="7"/><circle cx="532" cy="88" r="7"/></g>
+<text x="139" y="37">3 ms latency</text><text x="290" y="158">8 ms old at second use</text>
+<g font-size="18"><text x="48" y="81" transform="translate(0,-12)">0</text><text x="229.5" y="81" transform="translate(0,-12)">3</text><text x="290" y="69">4</text><text x="532" y="69">8 ms</text>
+<text x="48" y="112">Capture</text><text x="207" y="112">Arrival</text><text x="299" y="112">Use</text><text x="532" y="112">Reuse</text></g>
+</svg>
+<figcaption>Example with one sample used at two control ticks.</figcaption>
+</figure>
+</section>
+<section id="practice" class="reading-section">
+<h2><a class="anchor" href="#practice" aria-label="Link to How to use it in practice">#</a>How to use it in practice</h2>
+<ul>
+<li>Align clocks before subtracting timestamps. Keep the capture time with the sample through every queue.</li>
+<li>For period jitter, subtract the nominal period from each observed interval. A steady delay can coexist with low jitter.</li>
+<li>Plot age at every control tick, including gaps. A repeated sequence number means the held value has aged another tick.</li>
+</ul>
+</section>
+<section id="project" class="reading-section">
+<h2><a class="anchor" href="#project" aria-label="Link to Where I used it">#</a>Where I used it</h2>
+<p>I tracked held-value age in the operating systems project and used the same idea to read delayed WBR feedback.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

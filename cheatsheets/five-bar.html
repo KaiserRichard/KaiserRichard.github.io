@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Five-bar leg kinematics | Robotics Portfolio</title>
+<meta name="description" content="Each hip angle fixes a knee. The two lower links meet at a circle intersection. The assembled leg determines which solution to use.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cheatsheets/index.html" aria-current="page">Cheat sheets</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading">
+<a class="back" href="index.html">← All cheat sheets</a>
+<p class="eyebrow">Robot modelling · Cheat sheet</p>
+<h1>Five-bar leg kinematics</h1>
+<p class="lede">Each hip angle fixes a knee. The two lower links meet at a circle intersection. The assembled leg determines which solution to use.</p>
+</header>
+<section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary>
+<nav class="reading-toc" aria-label="On this page">
+<a href="#principle">Find the axle</a>
+<a href="#practice">How to use it in practice</a>
+<a href="#project">Where I used it</a>
+</nav></details></aside>
+<article class="reading-body longform">
+<section id="principle" class="reading-section">
+<h2><a class="anchor" href="#principle" aria-label="Link to Find the axle">#</a>Find the axle</h2>
+<p>For equal lower links of length b and knee spacing d, the offset from the knee midpoint is <strong>h = √(b² − d²/4)</strong>.</p>
+<figure class="reading-figure plot">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="figure-title" viewBox="0 0 580 230" width="100%" font-family="Inter,system-ui,sans-serif" font-size="21" text-anchor="middle" fill="#162b38">
+<title id="figure-title">Five-bar leg with two equal lower links meeting below the knee midpoint. The axle lies a distance h below the knee line.</title>
+<rect width="580" height="230" fill="#fff"/>
+<path d="M218 38H362" stroke="#192934" stroke-width="11"/>
+<path d="M218 38L133 104L290 200L447 104L362 38" stroke="#1b6b55" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<path d="M133 104H447 M290 104V200" stroke="#486481" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+<path d="M290 117h13v-13" fill="none" stroke="#486481" stroke-width="2"/>
+<g fill="#fff" stroke="#192934" stroke-width="4"><circle cx="218" cy="38" r="7"/><circle cx="362" cy="38" r="7"/><circle cx="133" cy="104" r="7"/><circle cx="447" cy="104" r="7"/><circle cx="290" cy="200" r="11"/></g>
+<text x="290" y="24">Fixed hips</text><text x="81" y="111">Knee</text><text x="499" y="111">Knee</text><text x="290" y="92">d</text><text x="309" y="157">h</text><text x="189" y="166">b</text><text x="391" y="166">b</text><text x="338" y="212">Axle</text>
+</svg>
+<figcaption>In this pose the right triangle has sides d/2, h and b.</figcaption>
+</figure>
+</section>
+<section id="practice" class="reading-section">
+<h2><a class="anchor" href="#practice" aria-label="Link to How to use it in practice">#</a>How to use it in practice</h2>
+<ul>
+<li>Compute the knees in one body frame. Measure d between knees, independently of the fixed hip spacing.</li>
+<li>Move by h perpendicular to the knee line, choosing the lower branch here. Check both distances back to the knees.</li>
+<li>Flag d &gt; 2b as unreachable. At d = 2b the branches meet. At d = 0 the two circles coincide.</li>
+</ul>
+</section>
+<section id="project" class="reading-section">
+<h2><a class="anchor" href="#project" aria-label="Link to Where I used it">#</a>Where I used it</h2>
+<p>I checked the WBR leg against its CAD pivots and restored both leg closures after import. The hips are 79 mm apart.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

@@ -25,6 +25,13 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">Fixing the Go2's vertical speed estimate: what worked, and where it stopped</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="update">
+<aside style="border:1px solid currentColor;border-left-width:4px;border-radius:8px;padding:1rem 1.25rem">
+<h2 id="update">Update, 21 Dec</h2>
+<p>I’ve now tested the <a href="https://github.com/KaiserRichard/go2-delay-lab/blob/main/docs/estimator_bias.md">gated correction</a> in Simscape. The gap in mean body height between Simscape and MuJoCo was too large at 0.3 m/s (5.160 mm) and 0.5 m/s (5.040 mm). The test passed at 0.8 m/s (3.746 mm) and at 0.5 m/s with a push (4.513 mm).</p>
+<p>Every case must pass, so <strong>both the correction and its gate stay off by default.</strong></p>
+</aside>
+</section>
 <section class="shell section prose" aria-labelledby="climb">
 <h2 id="climb">Why did the Go2 think it was climbing?</h2>
 <p>At a steady 0.5 m/s trot in Simscape, the Go2 barely changed height. Yet its estimator reported a climb of about <strong>54 mm/s</strong>. In MuJoCo, at the same walking speed, the estimate pointed down.</p>

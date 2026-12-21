@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulink and Simscape | Robotics Portfolio</title>
+<meta name="description" content="Trace one signal on the canvas. Simulink shows its destinations. Simscape shows the body, joint or sensor behind it.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cheatsheets/index.html" aria-current="page">Cheat sheets</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading">
+<a class="back" href="index.html">← All cheat sheets</a>
+<p class="eyebrow">Simulation tools · Cheat sheet</p>
+<h1>Simulink and Simscape</h1>
+<p class="lede">Trace one signal on the canvas. Simulink shows its destinations. Simscape shows the body, joint or sensor behind it.</p>
+</header>
+<section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary>
+<nav class="reading-toc" aria-label="On this page">
+<a href="#principle">Follow the feedback</a>
+<a href="#practice">How to use it in practice</a>
+<a href="#project">Where I used it</a>
+</nav></details></aside>
+<article class="reading-body longform">
+<section id="principle" class="reading-section">
+<h2><a class="anchor" href="#principle" aria-label="Link to Follow the feedback">#</a>Follow the feedback</h2>
+<p>f<sub>s</sub> = 1/T<sub>s</sub>. A 2 ms controller updates at 500 Hz, even when the solver takes smaller steps.</p>
+<div class="table-wrap"><table class="evidence-table">
+<thead><tr><th scope="col">Start at</th><th scope="col">Follow</th><th scope="col">Look for</th></tr></thead>
+<tbody>
+<tr><td>Plant</td><td>Feedback</td><td>Mux input order</td></tr>
+<tr><td>Torso</td><td>Sensor</td><td>Frame and output units</td></tr>
+<tr><td>Controller</td><td>Effort</td><td>Driven joint and sign</td></tr>
+</tbody></table></div>
+</section>
+<section id="practice" class="reading-section">
+<h2><a class="anchor" href="#practice" aria-label="Link to How to use it in practice">#</a>How to use it in practice</h2>
+<ul>
+<li>Use Trace to Source on the feedback line. Follow its branches to the controller and logger.</li>
+<li>Inside Plant, follow Orientation torso through the PS-Simulink Converter. Its rotation matrix has no units.</li>
+<li>Check joint actuation. The four hips and two wheels are driven. The knees are passive.</li>
+<li>Align time axes in Simulation Data Inspector before comparing runs.</li>
+</ul>
+</section>
+<section id="project" class="reading-section">
+<h2><a class="anchor" href="#project" aria-label="Link to Where I used it">#</a>Where I used it</h2>
+<p>I followed the WBR torso orientation into the feedback vector and traced shaft torques back to the plant.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

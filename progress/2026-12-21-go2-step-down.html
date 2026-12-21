@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How far can the Go2 step down? | Robotics Portfolio</title>
+<meta name="description" content="Walking blind in simulation, the Go2 managed a 10 cm drop at 0.3 m/s and a 14 cm drop at 0.5 m/s at every edge position tested.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-21">2026-12-21</time></p><h1 id="post-title">How far can the Go2 step down?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="edge">
+<h2 id="edge">What if the edge comes a little sooner?</h2>
+<p>The Go2 stepped down <strong>10 cm at 0.3 m/s</strong> and <strong>14 cm at 0.5 m/s</strong> at every edge position I tried. The stock controller couldn’t see the drop. Moving the edge changed when the feet reached it during a stride.</p>
+<p>I picked the deepest drop that passed at all seven original positions for each speed. Then I moved the edge to five new positions and tested the same drop and a deeper one.</p>
+</section>
+<section class="shell section"><img class="progress-media" src="../media/showcase/go2-step-down.png" alt="At 0.3 m/s, 10 cm passed at all five new positions and 12 cm passed at two. At 0.5 m/s, 14 cm passed at all five and 16 cm passed at two. Every failure at the new positions began with nose-down pitch." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"><p>Each column shows where I put the edge, measured in fractions of a stride. A letter marks the first limit the robot crossed.</p></section>
+<section class="shell section prose" aria-labelledby="deeper">
+<h2 id="deeper">What changed with another 2 cm?</h2>
+<p>At both speeds, the Go2 passed at <strong>5 of 5</strong> new positions on the shallower drop and just <strong>2 of 5</strong> on the deeper one. In all six failed walks, the nose dipped past the pitch limit. The Go2 still got all four feet past the edge and kept moving.</p>
+<div class="table-wrap" style="margin-bottom:2rem"><table class="evidence-table"><thead><tr><th>Speed</th><th>Drop</th><th>Original positions</th><th>New positions</th></tr></thead><tbody><tr><td>0.3 m/s</td><td>10 cm</td><td>7 of 7</td><td>5 of 5</td></tr><tr><td>0.3 m/s</td><td>12 cm</td><td>5 of 7</td><td>2 of 5</td></tr><tr><td>0.5 m/s</td><td>14 cm</td><td>7 of 7</td><td>5 of 5</td></tr><tr><td>0.5 m/s</td><td>16 cm</td><td>2 of 7</td><td>2 of 5</td></tr></tbody></table></div>
+<h2>Why did the clearance jump?</h2>
+<p>Across all drops, nose-down pitch came first in 30 of 49 failures. Another 16 walks failed because the body appeared too high above the ground. In 13 of those, the reading jumped just as the centre of the body crossed the edge. The measurement uses the ground directly below the body. At the edge that reference drops by the full step height, so the reading can jump even if the body barely moves.</p>
+<h2>Limits</h2>
+<p>These were blind walks in MuJoCo with the same starting pose as the <a href="https://github.com/KaiserRichard/go2-delay-lab/blob/main/docs/terrain_limits.md">earlier terrain tests</a>. I didn’t test the heights in between or try this on hardware. The deeper drop at the faster speed doesn’t tell us that speeding up is safer.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>

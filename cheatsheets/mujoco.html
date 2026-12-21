@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MuJoCo simulation loop | Robotics Portfolio</title>
+<meta name="description" content="The compiled model holds the mechanism and its parameters. The data object holds the current state and controls. A control update can span several physics steps, which matters when reading a delayed command.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cheatsheets/index.html" aria-current="page">Cheat sheets</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading">
+<a class="back" href="index.html">← All cheat sheets</a>
+<p class="eyebrow">Simulation tools · Cheat sheet</p>
+<h1>MuJoCo simulation loop</h1>
+<p class="lede">The compiled model holds the mechanism and its parameters. The data object holds the current state and controls. A control update can span several physics steps, which matters when reading a delayed command.</p>
+</header>
+<section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary>
+<nav class="reading-toc" aria-label="On this page">
+<a href="#principle">Count the right ticks</a>
+<a href="#practice">How to use it in practice</a>
+<a href="#project">Where I used it</a>
+</nav></details></aside>
+<article class="reading-body longform">
+<section id="principle" class="reading-section">
+<h2><a class="anchor" href="#principle" aria-label="Link to Count the right ticks">#</a>Count the right ticks</h2>
+<p>T<sub>control</sub> = N h &nbsp; · &nbsp; delay = D T<sub>control</sub><br>Here h is the physics step and D counts queued control updates.</p>
+<div class="table-wrap"><table class="evidence-table">
+<thead><tr><th scope="col">WBR clock</th><th scope="col">Count</th><th scope="col">Elapsed time</th></tr></thead>
+<tbody>
+<tr><td>Physics</td><td>1 step</td><td>2 ms</td></tr>
+<tr><td>Control</td><td>2 steps</td><td>4 ms</td></tr>
+<tr><td>Queue</td><td>2 updates</td><td>8 ms</td></tr>
+</tbody></table></div>
+</section>
+<section id="practice" class="reading-section">
+<h2><a class="anchor" href="#practice" aria-label="Link to How to use it in practice">#</a>How to use it in practice</h2>
+<ul>
+<li>Compare the compiled body masses with the assembly totals. Check joint names before indexing <code>qpos</code> or <code>qvel</code>.</li>
+<li>After editing the initial pose, call <code>mj_forward</code> to refresh derived quantities without advancing time.</li>
+<li>At each control tick, clip the request and queue it. Hold the due command in <code>ctrl</code> across both calls to <code>mj_step</code>.</li>
+</ul>
+</section>
+<section id="project" class="reading-section">
+<h2><a class="anchor" href="#project" aria-label="Link to Where I used it">#</a>Where I used it</h2>
+<p>I read the WBR stand and drop traces with these clocks. In that model, body pitch is the sum of leg tilt and relative pitch.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

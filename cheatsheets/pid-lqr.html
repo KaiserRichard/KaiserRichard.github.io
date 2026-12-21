@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PID and LQR balance control | Robotics Portfolio</title>
+<meta name="description" content="PID uses the present error, its integral and its rate of change. LQR combines several states so a pitch correction can account for wheel motion.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cheatsheets/index.html" aria-current="page">Cheat sheets</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading">
+<a class="back" href="index.html">← All cheat sheets</a>
+<p class="eyebrow">Control · Cheat sheet</p>
+<h1>PID and LQR balance control</h1>
+<p class="lede">PID uses the present error, its integral and its rate of change. LQR combines several states so a pitch correction can account for wheel motion.</p>
+</header>
+<section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary>
+<nav class="reading-toc" aria-label="On this page">
+<a href="#principle">From error to effort</a>
+<a href="#practice">How to use it in practice</a>
+<a href="#project">Where I used it</a>
+</nav></details></aside>
+<article class="reading-body longform">
+<section id="principle" class="reading-section">
+<h2><a class="anchor" href="#principle" aria-label="Link to From error to effort">#</a>From error to effort</h2>
+<p>PID &nbsp; e = r − y, &nbsp; u = K<sub>p</sub>e + K<sub>i</sub>∫e dt + K<sub>d</sub>ė<br>LQR &nbsp; Δu = −KΔx, &nbsp; u = u<sub>0</sub> + Δu</p>
+<div class="table-wrap"><table class="evidence-table">
+<thead><tr><th scope="col">Loop</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
+<tbody>
+<tr><td>Leg PID</td><td>Length error</td><td>Support correction</td></tr>
+<tr><td>Balance LQR</td><td>Six deviations</td><td>Wheel torque and hip moment</td></tr>
+</tbody></table></div>
+</section>
+<section id="practice" class="reading-section">
+<h2><a class="anchor" href="#practice" aria-label="Link to How to use it in practice">#</a>How to use it in practice</h2>
+<ul>
+<li>Check whether the derivative code divides by the sample time. A per-tick gain changes meaning with loop rate.</li>
+<li>Compare requested and limited effort. Freeze integration if it would drive the output further into saturation.</li>
+<li>Check state order and radians first. In LQR, Q weights state error and R weights effort.</li>
+</ul>
+</section>
+<section id="project" class="reading-section">
+<h2><a class="anchor" href="#project" aria-label="Link to Where I used it">#</a>Where I used it</h2>
+<p>I traced the leg PID in the WBR jump logic. In the separate balance simulation, a 500 Hz LQR used a 130 mm stance and direct model feedback.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

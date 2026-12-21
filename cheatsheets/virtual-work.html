@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jacobian and virtual work | Robotics Portfolio</title>
+<meta name="description" content="The leg Jacobian maps hip speeds to changes in length and angle. Its transpose maps a desired axial force and turning moment back to motor torques. The same motion must give the same instantaneous power on both sides.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cheatsheets/index.html" aria-current="page">Cheat sheets</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading">
+<a class="back" href="index.html">← All cheat sheets</a>
+<p class="eyebrow">Robot modelling · Cheat sheet</p>
+<h1>Jacobian and virtual work</h1>
+<p class="lede">The leg Jacobian maps hip speeds to changes in length and angle. Its transpose maps a desired axial force and turning moment back to motor torques. The same motion must give the same instantaneous power on both sides.</p>
+</header>
+<section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary>
+<nav class="reading-toc" aria-label="On this page">
+<a href="#principle">Check the power balance</a>
+<a href="#practice">How to use it in practice</a>
+<a href="#project">Where I used it</a>
+</nav></details></aside>
+<article class="reading-body longform">
+<section id="principle" class="reading-section">
+<h2><a class="anchor" href="#principle" aria-label="Link to Check the power balance">#</a>Check the power balance</h2>
+<p>[L̇, α̇]ᵀ = J q̇ &nbsp; · &nbsp; τ = Jᵀ [F<sub>L</sub>, T<sub>α</sub>]ᵀ<br>τᵀ q̇ = F<sub>L</sub> L̇ + T<sub>α</sub> α̇</p>
+<div class="table-wrap"><table class="evidence-table">
+<thead><tr><th scope="col">Row of J</th><th scope="col">Units</th><th scope="col">Paired effort</th></tr></thead>
+<tbody>
+<tr><td>Length L</td><td>m/rad</td><td>Axial force in N</td></tr>
+<tr><td>Angle α</td><td>rad/rad</td><td>Moment in N·m</td></tr>
+</tbody></table></div>
+</section>
+<section id="practice" class="reading-section">
+<h2><a class="anchor" href="#practice" aria-label="Link to How to use it in practice">#</a>How to use it in practice</h2>
+<ul>
+<li>Perturb one hip by ±ε radians. Divide the difference in the two axle solutions expressed as (L, α) by 2ε to check that column of J.</li>
+<li>Keep the assembly branch fixed and unwrap the angle before differencing.</li>
+<li>Compare both powers in watts before clipping torques. A sign mismatch often points to a reversed joint axis.</li>
+</ul>
+</section>
+<section id="project" class="reading-section">
+<h2><a class="anchor" href="#project" aria-label="Link to Where I used it">#</a>Where I used it</h2>
+<p>I used this check on the WBR five-bar. For the conditioning check, the model scaled the length row by dividing by the 0.079 m hip spacing.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>

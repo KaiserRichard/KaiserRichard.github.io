@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mass and inertia audit | Robotics Portfolio</title>
+<meta name="description" content="Two assemblies can weigh the same and respond differently to torque. A mass far from the pivot adds more rotational inertia. Compare each quantity about the same point and in the same axes.">
+
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Giới thiệu</a>
+      <a href="../projects.html">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cheatsheets/index.html" aria-current="page">Cheat sheets</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading">
+<a class="back" href="index.html">← All cheat sheets</a>
+<p class="eyebrow">Robot modelling · Cheat sheet</p>
+<h1>Mass and inertia audit</h1>
+<p class="lede">Two assemblies can weigh the same and respond differently to torque. A mass far from the pivot adds more rotational inertia. Compare each quantity about the same point and in the same axes.</p>
+</header>
+<section class="shell section reading-shell" id="write-up">
+<div class="reading-layout">
+<aside class="reading-aside"><details open><summary>On this page</summary>
+<nav class="reading-toc" aria-label="On this page">
+<a href="#principle">Combine rigid parts</a>
+<a href="#practice">How to use it in practice</a>
+<a href="#project">Where I used it</a>
+</nav></details></aside>
+<article class="reading-body longform">
+<section id="principle" class="reading-section">
+<h2><a class="anchor" href="#principle" aria-label="Link to Combine rigid parts">#</a>Combine rigid parts</h2>
+<p>M = Σmᵢ &nbsp; · &nbsp; r<sub>cm</sub> = Σ(mᵢ rᵢ) / M<br>For parallel axes, I<sub>pivot</sub> = I<sub>cm</sub> + md², where d is the perpendicular distance between axes.</p>
+<div class="table-wrap"><table class="evidence-table">
+<thead><tr><th scope="col">Quantity</th><th scope="col">CAD unit</th><th scope="col">Convert to SI</th></tr></thead>
+<tbody>
+<tr><td>Mass</td><td>g</td><td>× 10⁻³ → kg</td></tr>
+<tr><td>Position</td><td>mm</td><td>× 10⁻³ → m</td></tr>
+<tr><td>Inertia</td><td>g·mm²</td><td>× 10⁻⁹ → kg·m²</td></tr>
+</tbody></table></div>
+</section>
+<section id="practice" class="reading-section">
+<h2><a class="anchor" href="#practice" aria-label="Link to How to use it in practice">#</a>How to use it in practice</h2>
+<ul>
+<li>In SOLIDWORKS, open Evaluate → Mass Properties. Record the configuration, material and reference frame.</li>
+<li>Group parts that move together. Rotate each centred tensor into common axes before shifting and adding it.</li>
+<li>Check the total mass, centre of mass and principal moments against the full assembly. Count each fastener once.</li>
+</ul>
+</section>
+<section id="project" class="reading-section">
+<h2><a class="anchor" href="#project" aria-label="Link to Where I used it">#</a>Where I used it</h2>
+<p>I checked how 212 WBR parts became 11 rigid bodies. The CAD total was 3.6155 kg. The 5.10 kg variant included an assumed replacement mass.</p>
+</section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
