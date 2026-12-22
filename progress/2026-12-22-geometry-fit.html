@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fitting the arm and camera together | Robotics Portfolio</title>
+<meta name="description" content="Fitting the arm geometry and camera transform together cut the median camera position error on unseen simulated poses from 1.17 mm to 0.35 mm.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Arm calibration <span aria-hidden="true">/</span> <time datetime="2026-12-22">2026-12-22</time></p><h1 id="post-title">Fitting the arm and camera together</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>Fitting the arm geometry and camera transform together cut the median camera position error on unseen simulated poses from <strong>1.17 mm to 0.35 mm</strong>.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/geometry-fit.png" alt="Median camera position error on unseen poses was 1.17 mm with fixed arm geometry and 0.35 mm with fitted arm geometry." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>Both fits used the same images and allowed for joint reading error. The simulator added effects the fit did not model.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>Use images of a flat board from different poses of a six-joint arm. Match the board corners to the joint readings.</li>
+  <li>First fit the camera mount and the board pose with the arm geometry fixed. That gives the comparison a starting point.</li>
+  <li>Then let link lengths, link angles and joint zeros vary with the camera and board. Hold inseparable parameters at their starting values. For example, a change after the last joint can look like a shifted camera mount.</li>
+  <li>Refuse pose sets that leave any remaining direction unconstrained. Score the camera centre in the board frame on poses left out of the fit.</li>
+</ol>
+<div class="table-wrap"><table class="evidence-table"><thead><tr><th scope="col">Fit</th><th scope="col">Median error</th><th scope="col">95th percentile</th></tr></thead><tbody>
+<tr><td>Fixed arm geometry</td><td>1.17 mm</td><td>1.98 mm</td></tr>
+<tr><td>Fitted arm geometry</td><td>0.35 mm</td><td>0.56 mm</td></tr>
+</tbody></table></div>
+<h2>Why allow for joint reading error?</h2>
+<p>The table compares fits made with 20 random poses on each of 40 simulated arms. Treating the joint readings as exact made the baseline look worse. Allowing for their uncertainty improved the baseline before any arm geometry was fitted. The table uses that stronger comparison, so the gain is not measured against the weaker fit.</p>
+<h2>Limits</h2>
+<p>Simulation only. A cheaper common step, fitting only the joint zeros with the camera, reached 0.99 mm on the same arms. The sizes of sag, backlash and other effects were assumed. There were no camera images from hardware, and lens distortion and wrong corner detections were not tested. The fit calibrates the camera path, not the flange or a tool tip.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
