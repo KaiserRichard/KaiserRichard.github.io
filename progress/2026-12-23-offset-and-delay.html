@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>When a weight shift breaks prediction | Robotics Portfolio</title>
+<meta name="description" content="In simulation, a 10 mm centre of mass shift broke the balance predictor. It recovered from 0/192 pushes without correction. With a disturbance observer inside the predictor, it recovered from 192/192 on the same tests.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Balance with delayed commands <span aria-hidden="true">/</span> <time datetime="2026-12-23">2026-12-23</time></p><h1 id="post-title">When a weight shift breaks prediction</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>In simulation, a 10 mm centre of mass shift broke the balance predictor. It recovered from 0/192 pushes without correction. With a disturbance observer inside the predictor, it recovered from 192/192 on the same tests.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-23-offset-and-delay.png" alt="Without a correction and with the observer, respectively: 0/192 and 192/192 for the isolated shift; 0/96 and 0/96 in the harder case." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>Held-out push recoveries. The main tests pool fore and aft shifts and exclude the shortest delay. The 192 runs cover 16 conditions with 12 push sizes each.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>Move the centre of mass forward or back without telling the controller. The model needs a different holding effort even when nearly upright.</li>
+  <li>Replay commands still in flight to predict the state when a new command takes effect. Assuming the weight is centred makes gravity turn the model by the wrong amount during replay.</li>
+  <li>Use a disturbance observer to estimate the missing turning effect from the difference between predicted and observed motion. Feed that estimate into the prediction itself as well as adjusting the balance target.</li>
+  <li>Compare recovery with and without the observer on the same pushes and delay patterns. Keep the success rules fixed.</li>
+</ol>
+<div class="table-wrap"><table class="evidence-table">
+<caption>Recoveries with and without an observer in the predictor.</caption>
+<thead><tr><th scope="col">Test case</th><th scope="col">No correction</th><th scope="col">Observer</th></tr></thead><tbody>
+<tr><th scope="row">Isolated 10 mm shift</th><td>0/192</td><td>192/192</td></tr>
+<tr><th scope="row">15 mm shift at 25 and 60 ms</th><td>0/96</td><td>0/96</td></tr>
+<tr><th scope="row">10 mm shift with other errors</th><td>0/96</td><td>74/96</td></tr>
+<tr><th scope="row">Harder case</th><td>0/96</td><td>0/96</td></tr>
+</tbody></table></div>
+<h2>Where the fix stops working</h2>
+<p>Neither version recovered with the larger shift at the long constant delays shown above. Extra weight, older readings and command loss also cut recoveries with the smaller shift.</p>
+<p>The harder case combined more errors, including noisier readings and slower motors. It still had no recoveries. Estimating the effect of a weight shift did not remove those other errors.</p>
+<h2>Limits</h2>
+<p>Simulation only. The isolated-shift runs had no sensor noise, and each of the 16 conditions either passed or failed every time, so 192/192 is less evidence than 192 independent tests. These runs tested forward pushes on flat ground. They do not show that the observer can identify the true weight shift or would work on hardware.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
