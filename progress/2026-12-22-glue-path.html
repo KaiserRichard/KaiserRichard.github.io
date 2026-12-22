@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where a glue bead gets wider | Robotics Portfolio</title>
+<meta name="description" content="On the simulated bracket, by volume balance, joint limits slowed the needle near tight corners and widened a target 1 mm glue bead to 4.73 mm with constant flow.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Dispensing <span aria-hidden="true">/</span> <time datetime="2026-12-22">2026-12-22</time></p><h1 id="post-title">Where a glue bead gets wider</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>On the simulated bracket, by volume balance, joint limits slowed the needle near tight corners and widened a target <strong>1 mm glue bead to 4.73 mm</strong> with constant flow.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/glue-path.png" alt="The calculated bead width rises above the 1 mm target near several bends, with a 4.73 mm peak late in the bracket path." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>Width along the bracket path at a target needle speed of 20 mm/s. The curve uses the saved samples; the peak label comes from the run summary.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>Find the outer edge of the flat face in the CAD mesh. Offset the loop inwards and leave clearance from holes and walls.</li>
+  <li>Round the corners without letting the path stray past the chosen tolerance. Keep the straight runs straight.</li>
+  <li>Solve the joint angles for a six-joint arm with the needle normal to the face. Time the motion against joint speed and acceleration limits.</li>
+  <li>Estimate width from the glue delivered per length of travel. With a fixed gap and flow, a slower tip leaves more material along the same length.</li>
+</ol>
+<div class="table-wrap"><table class="evidence-table"><thead><tr><th scope="col">Rounding tolerance</th><th scope="col">Widest at target speed</th><th scope="col">Advised speed</th></tr></thead><tbody>
+<tr><td>0.2 mm</td><td>4.73 mm</td><td>4.4 mm/s</td></tr>
+<tr><td>1.0 mm</td><td>2.09 mm</td><td>10.1 mm/s</td></tr>
+</tbody></table></div>
+<h2>Can the needle go faster?</h2>
+<p>On the bracket, the tight tolerance made the needle slow to 4.23 mm/s. The model put the edge of the bead past the available clearance. Rounding more lets the needle carry more speed through the corners, but it moves the path farther from the sharp outline. The advised speeds are for keeping width growth within 10%, not for holding the requested speed.</p>
+<h2>Limits</h2>
+<p>Simulation only. The width comes from volume balance at a fixed 0.8 mm gap, not from a model of how glue spreads. It does not account for valve delay or glue piling up when the loop closes. Collisions, other part placements, and dispensing on hardware were not tested.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
