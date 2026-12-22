@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>When the gripper link drops | Robotics Portfolio</title>
+<meta name="description" content="The simulated gripper client recovered in 30 of 30 trials for each timed Modbus TCP outage, without a manual reset.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Gripper communications <span aria-hidden="true">/</span> <time datetime="2026-12-22">2026-12-22</time></p><h1 id="post-title">When the gripper link drops</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/telecom.html">Telecommunications</a></li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>The simulated gripper client recovered in <strong>30 of 30 trials</strong> for each timed Modbus TCP outage, without a manual reset.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/gripper-recovery.png" alt="Median recovery was 18.4 ms after a cut alone, 214.1 ms when the port accepted and closed connections, and 245.3 ms when nothing was listening." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>Recovery runs from the cut to the first successful state read sent after it. It does not measure how long a jaw move takes.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>Give each reply a deadline for the whole message. A late reply on a discarded socket cannot answer a later request.</li>
+  <li>After a broken connection, wait briefly and reconnect. Cap connection attempts separately from request retries.</li>
+  <li>Return a gripper error to the caller without retrying it. If the request budget runs out, the next request can reconnect; if the connection budget runs out, the caller must reset the client.</li>
+  <li>Poll the gripper state after the cut to find out when requests work again. A connection that opens and closes before replying is not a recovery.</li>
+</ol>
+<div class="table-wrap"><table class="evidence-table"><thead><tr><th scope="col">After the cut</th><th scope="col">Recovered</th><th scope="col">Median</th></tr></thead><tbody>
+<tr><td>Replies resume</td><td>30 of 30</td><td>18.4 ms</td></tr>
+<tr><td>Accepts, then closes for 200 ms</td><td>30 of 30</td><td>214.1 ms</td></tr>
+<tr><td>No listener for 200 ms</td><td>30 of 30</td><td>245.3 ms</td></tr>
+</tbody></table></div>
+<h2>Did a retry move the jaws again?</h2>
+<p>A missing reply does not say whether the gripper acted. The simulator accepted a repeated close while the jaws were still moving without starting another move. After the move finished, a repeat could start another close. The client does not promise that a write happens exactly once.</p>
+<h2>Limits</h2>
+<p>Simulation only, over a local loopback connection. The timing runs did not cover a silent cable pull, a shared network, or a physical gripper. Dropped-reply tests exercised the timeout path separately.</p>
+<p>The 18.4 ms figure depends on the computer: earlier runs that day had a median of about 32 ms. All timed runs allowed five connection attempts. With the default of three, a single 1.5 s restart ended in a failed state that needed a reset; with 20 attempts the client recovered.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
