@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comparing controllers with delay | Robotics Portfolio</title>
+<meta name="description" content="After the quadratic-program solver was fixed, model predictive control (MPC) and delay-aware LQR were roughly level on the simulated tests, while plain LQR failed under delay.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Delayed control <span aria-hidden="true">/</span> <time datetime="2026-12-22">2026-12-22</time></p><h1 id="post-title">Comparing controllers with delay</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>After the quadratic-program solver was fixed, model predictive control (MPC) and delay-aware LQR were roughly level on the simulated tests, while plain LQR failed under delay.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/optimizer-comparison.png" alt="On the new push tests, MPC recovered 121/180, delay-aware LQR recovered 118/180, and plain LQR recovered 57/180." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>Push recoveries on the new test batch. The bars pool runs with and without delay; plain LQR recovered none of the delayed pushes.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>Ask each controller to recover from a push or move the model to a target and stop. Vary how much torque it can use and how long commands take to arrive.</li>
+  <li>Use a linear-quadratic regulator (LQR) for feedback. Give delay-aware LQR the queue of commands still in flight. Plain LQR uses the current state without that queue.</li>
+  <li>Let MPC plan ahead within the torque limit. Replace the solver that stopped too early with one that can finish the quadratic program, then check the plans against a separate solver.</li>
+  <li>Score the controllers on new cases left out of tuning. Compare the results on the same cases rather than treating their scores as independent.</li>
+</ol>
+<div class="table-wrap"><table class="evidence-table">
+<caption>New test batch: successes and 95% bootstrap intervals for the success rates.</caption>
+<thead><tr><th scope="col">Controller</th><th scope="col">Push recoveries</th><th scope="col">Moves stopped</th></tr></thead><tbody>
+<tr><th scope="row">MPC</th><td>121/180 [58.3% to 76.1%]</td><td>180/180 [100% to 100%]</td></tr>
+<tr><th scope="row">Delay-aware LQR</th><td>118/180 [56.1% to 75.0%]</td><td>180/180 [100% to 100%]</td></tr>
+<tr><th scope="row">Plain LQR</th><td>57/180 [30.0% to 33.3%]</td><td>60/180 [33.3% to 33.3%]</td></tr>
+</tbody></table></div>
+<h2>What changed after the fix?</h2>
+<p>MPC scored 0 on both tasks in the first run because its solver stopped too early. On the new batch, the paired push advantage over delay-aware LQR was 1.7 percentage points (95% interval: 0.0 to 3.3). Both stopped on every move. The all-success intervals mean that every resampled block succeeded, not that future moves are certain to pass.</p>
+<p>MPC had lower mean cost, which broke the tie on stopping. The cost differences for MPC minus delay-aware LQR were &minus;3.50 on pushes (95% interval: &minus;7.26 to &minus;0.05) and &minus;0.15 on moves (95% interval: &minus;0.26 to &minus;0.06). Plain LQR scored 0/120 on each task when commands were delayed.</p>
+<h2>Limits</h2>
+<p>Simulation only. The first and new test batches contain different cases, so their scores are not a paired before-and-after comparison. The tests did not check hardware or guarantee that a future solve would finish before the next command.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
