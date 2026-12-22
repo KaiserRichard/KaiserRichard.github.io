@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>When do control limits matter? | Robotics Portfolio</title>
+<meta name="description" content="MPC showed no clear recovery win in the simulated model: LQR tuned for motor saturation was enough to match or beat it on the held-out groups.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Control under limits <span aria-hidden="true">/</span> <time datetime="2026-12-22">2026-12-22</time></p><h1 id="post-title">When do control limits matter?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>MPC showed no clear recovery win in the simulated model: LQR tuned for motor saturation was enough to match or beat it on the held-out groups.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/when-limits-matter.png" alt="MPC versus saturation-tuned LQR recovered 45/128 versus 49/128 inside the candidate region, 49/128 versus 51/128 outside, and 63/128 each on the adverse replay." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>Recovery counts on held-out pushes. The adverse replay uses the inside pushes with a heavier body and underestimated command delays.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>Simulate pushes on a balancing model whose wheels can slip and whose motors can reach their torque limits. Also track leg travel and wheel speed.</li>
+  <li>Use the same upright prediction model, measurements and command history for each controller. Compare simple torque clipping, a governor that adjusts the position target, LQR tuned on pushes with clipped torque, and MPC.</li>
+  <li>Let MPC plan ahead with hard torque bounds and penalties for exceeding the other limits. Score recovery only if the model balances, settles and stays within the drift, travel, speed and slip limits.</li>
+  <li>Use development pushes to find a region that might favor MPC. Freeze the test groups and the rule for a win before scoring new pushes.</li>
+</ol>
+<div class="table-wrap"><table class="evidence-table">
+<caption>Paired recovery gaps are MPC minus saturation-tuned LQR, in percentage points.</caption>
+<thead><tr><th scope="col">Held-out group</th><th scope="col">MPC</th><th scope="col">Tuned LQR</th><th scope="col">Gap [95% interval]</th></tr></thead><tbody>
+<tr><th scope="row">Inside</th><td>45/128</td><td>49/128</td><td>&minus;3.13 [&minus;9.38 to +3.13]</td></tr>
+<tr><th scope="row">Outside</th><td>49/128</td><td>51/128</td><td>&minus;1.56 [&minus;6.25 to +3.13]</td></tr>
+<tr><th scope="row">Adverse replay</th><td>63/128</td><td>63/128</td><td>0.00 [&minus;5.47 to +5.47]</td></tr>
+</tbody></table></div>
+<h2>The comparison depends on the baseline</h2>
+<p>Just clipping the motor command was a weaker baseline. Inside the candidate region, MPC led that version by 11.72 percentage points (95% interval: +7.03 to +16.41). The preset rule required at least 10 points and an interval above zero against each LQR variant. MPC did not clear it. Tuning LQR while the motors could saturate was enough for the comparison, not enough to recover from every push.</p>
+<p>The limits were active even where MPC did not win. Inside the candidate region it crossed the slip limit less often than tuned LQR, but it exceeded leg travel more often and was more likely to fall or lose contact. Avoiding one kind of failure did not guarantee recovery.</p>
+<h2>Limits</h2>
+<p>Simulation only. The result applies to this model, these push cases and this tuning budget. No hardware was tested, and the study does not show what would happen with other contact models or more tuning.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
