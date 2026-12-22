@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A small residual can hide a bad pose set | Robotics Portfolio</title>
+<meta name="description" content="In simulated hand-eye calibration, turning about one axis gave a median fit residual of 0.45 mm but a median point error of 1340 mm.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Hand-eye calibration <span aria-hidden="true">/</span> <time datetime="2026-12-22">2026-12-22</time></p><h1 id="post-title">A small residual can hide a bad pose set</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>In simulated hand-eye calibration, turning about one axis gave a median fit residual of <strong>0.45 mm but a median point error of 1340 mm</strong>.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/pose-coverage.png" alt="Varied poses gave a median residual of 0.14 mm and a point error of 0.13 mm; one-axis poses gave 0.45 mm and 1340 mm, respectively." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>The residual measures agreement among fitted poses. The point error measures where the fitted transform puts a point compared with the known simulation answer.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>Pair arm poses with views of a calibration board. Use the pairs to estimate the transform that ties the camera to the arm or its base.</li>
+  <li>Refine the estimate by weighting the measurements by their expected noise. Compare how well the resulting transform explains the observed poses.</li>
+  <li>Check whether the motions constrain the transform in all directions. Use the noise model to predict point error, rather than accepting a set just because its residual is small.</li>
+  <li>Score the fitted transform against the known answer at a point 0.45 m in front of the camera.</li>
+</ol>
+<div class="table-wrap"><table class="evidence-table"><thead><tr><th scope="col">Pose set</th><th scope="col">Median residual</th><th scope="col">Median point error</th></tr></thead><tbody>
+<tr><td>Varied poses</td><td>0.14 mm</td><td>0.13 mm</td></tr>
+<tr><td>Turns about one axis</td><td>0.45 mm</td><td>1340 mm</td></tr>
+</tbody></table></div>
+<h2>What did the check catch?</h2>
+<p>The check refused 160 of 160 sets with motions that left part of the transform undetermined and accepted 40 of 40 healthy sets. Of the refused sets, 40 had fewer than three poses and were stopped by a fixed rule, so the noise-based check itself was tested on 120. Two pass rules were amended after they failed as first written: the solver comparison matched the reference implementation choices, and the near-half-turn check compared each method with itself instead of the refined baseline. The amended checks are weaker evidence.</p>
+<h2>Limits</h2>
+<p>Simulation only. Sets with only three varied poses sometimes passed the check; their worst real error was 2.2 mm. The study used the true noise level in the check. It did not test an incorrect noise estimate, lens distortion, bad board detections, or hardware.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
