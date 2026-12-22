@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finding parts with stereo depth | Robotics Portfolio</title>
+<meta name="description" content="On new simulated piles, a part finder made more correct first choices after its depth checks were adjusted for stereo errors.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Stereo depth <span aria-hidden="true">/</span> <time datetime="2026-12-22">2026-12-22</time></p><h1 id="post-title">Finding parts with stereo depth</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/ai.html">AI</a></li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>On new simulated piles, a part finder made more correct first choices after its depth checks were adjusted for stereo errors.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/stereo-part-finding.png" alt="On 16 new piles, correct first choices rose from 4/16 to 15/16 with textured stereo and from 0/16 to 10/16 with projected dots." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>Both versions saw the same new piles and stereo maps. A first choice counts only if its pose matches a visible part under the unchanged rule.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>Render left and right images of a pile and match pixels to make a depth map. Keep exact depth and depth with added formula noise as controls.</li>
+  <li>Run the old finder. It proposes part poses, refines them against the depth map and checks whether the rendered shape agrees with the measured surface.</li>
+  <li>Raise the noise floor for the fine depth check because neighboring stereo errors do not average away. Check for a continuing surface at the rendered silhouette, and require its orientation and depth to agree.</li>
+  <li>Freeze the new settings before trying new piles. Run both versions on the same depth maps without changing what counts as a correct pose.</li>
+</ol>
+<div class="table-wrap"><table class="evidence-table">
+<caption>Correct first choices on new piles, with 95% Wilson intervals for the rates.</caption>
+<thead><tr><th scope="col">Depth input</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
+<tr><th scope="row">Textured stereo</th><td>4/16 [10% to 49%]</td><td>15/16 [72% to 99%]</td></tr>
+<tr><th scope="row">Projected dots</th><td>0/16 [0% to 19%]</td><td>10/16 [39% to 82%]</td></tr>
+<tr><th scope="row">Each formula and exact depth</th><td>16/16 [81% to 100%]</td><td>Not rerun with the stereo settings</td></tr>
+</tbody></table></div>
+<h2>Why formula noise was too easy</h2>
+<p>In the earlier study, each formula gave 16/16 correct first choices, while the textured stereo pipeline used in the follow-up got 4/16. The formulas removed depth near edges but did not reproduce the bands of wrong depth seen in stereo. Lower depth error from projected dots did not by itself lead to better part choices.</p>
+<p>The new settings were used only on stereo depth; the formula and exact-depth controls kept the old ones. The stereo changes improved the first choice without making every detection reliable. With projected dots, the new finder still recovered only 19 of 164 visible copies.</p>
+<h2>Limits</h2>
+<p>Simulation only. The before-and-after test covered only 16 piles. A later batch of 32 piles gave a lower projected-dot score with the same finder, 10/32, so the two batches together give 20/48 (42%). Part of the first-batch gain was luck. The settings fit one simulated camera and its stereo pipeline. No other camera, real depth data or physical picks were tested.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
