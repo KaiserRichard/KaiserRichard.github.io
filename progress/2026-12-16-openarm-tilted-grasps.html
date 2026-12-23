@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OpenArm tilted grasps in crowded scenes | Robotics Portfolio</title>
-<meta name="description" content="In simulation, adding gripper tilt passed the lift-and-hold test in 61/80 crowded scenes, compared with 6/80 for extra flat rotations.">
+<meta name="description" content="In simulation, with exact part positions given to the planner, adding gripper tilt passed the lift-and-hold test in 61/80 crowded scenes, compared with 6/80 for extra flat rotations.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -36,7 +36,7 @@
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">OpenArm <span aria-hidden="true">/</span> <time datetime="2026-12-16">2026-12-16</time></p><h1>OpenArm tilted grasps in crowded scenes</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
 <section class="shell section prose" aria-labelledby="openarm-grasping">
 <h2 id="openarm-grasping">Gripper tilt versus flat rotation</h2>
-<p>We pre-registered a simulation-only comparison on 80 fresh paired layouts at 58.7 x 45.3 mm spacing, where grasping gets much harder. With an equal number of extra grasp candidates, adding gripper tilt lifted the part at least 45 mm and held it there for 1 s in 61/80 scenes, compared with 6/80 for extra flat rotations.</p>
+<p>We pre-registered a simulation-only comparison on 80 fresh paired layouts at 58.7 x 45.3 mm spacing, where grasping gets much harder. The planner was given exact part positions from the simulator. With an equal number of extra grasp candidates, adding gripper tilt lifted the part at least 45 mm and held it there for 1 s in 61/80 scenes, compared with 6/80 for extra flat rotations.</p>
 <p>Only tilt worked in 55 scenes; only flat rotation worked in 0. The exact one-sided paired test gave p about 3e-17. The 95% interval for the difference was 59 to 79 percentage points.</p>
 <p>The first run was invalid because its frozen audit script was altered. We reran the study on new layouts with a locked audit and did not use the first run in this result.</p>
 <p><a href="../projects/openarm.html#crowded-scene-grasps">OpenArm project results</a></p>
