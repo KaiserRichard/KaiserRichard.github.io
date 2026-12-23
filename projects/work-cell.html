@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robot work cell tools | Robotics Portfolio</title>
+<meta name="description" content="Simulation studies of part finding, camera and arm calibration, path timing, glue dispensing, and gripper communication.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="../assets/work-cell.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a>
+      <a href="../projects.html" aria-current="true">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">Computer vision</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell project-header work-cell-header">
+<div><a class="back" href="../projects.html#projects">&larr; All projects</a>
+<p class="eyebrow">Simulation only</p>
+<h1>Robot work cell tools</h1>
+<p class="lede">Tools for finding parts, setting up cameras, planning arm moves and checking gripper communication. Every result shown here comes from simulation or offline analysis of simulated data.</p></div>
+<nav class="section-nav" aria-label="On this page">
+<a href="#part-finding">Part finding</a>
+<a href="#path-timing">Path timing</a>
+<a href="#hand-eye-calibration">Hand-eye calibration</a>
+<a href="#arm-geometry-calibration">Arm geometry</a>
+<a href="#dispensing-path">Dispensing</a>
+<a href="#gripper-link">Gripper link</a>
+<a href="#stereo-part-finding">Stereo</a>
+<a href="#reuse">Methods and models</a>
+<a href="#in-progress">In progress</a>
+</nav>
+</header>
+<section class="shell section work-cell-section" id="part-finding" aria-labelledby="part-finding-title">
+<div class="prose">
+<h2 id="part-finding-title">Finding parts from depth</h2>
+<p>The finder matches a CAD shape to a depth image and ranks the possible positions and orientations of parts in a pile.</p>
+<p>On simulated scans, it found 95.2% of parts that were at least 70% visible, up from 62.8%.</p>
+<p>Those same piles were used to tune the finder.</p>
+</div>
+<figure class="project-cover work-cell-figure">
+<a href="../media/showcase/work-cell-depth-piles.png"><img src="../media/showcase/work-cell-depth-piles.png" width="1414" height="836" alt="False-color depth views of simulated piles of brackets, blocks, tees and shafts" loading="lazy" decoding="async"></a>
+<figcaption>Depth images from the development piles</figcaption>
+</figure>
+</section>
+<section class="shell section work-cell-section" id="path-timing" aria-labelledby="path-timing-title">
+<div class="prose">
+<h2 id="path-timing-title">Timing arm motion</h2>
+<p>The path timer sets how fast the arm can follow a planned route within its joint speed and acceleration limits.</p>
+<p>In an offline comparison using recorded simulated moves and the same limits, retiming saved 1.06 seconds of arm motion per pick.</p>
+<p>The retimed paths were checked offline without a collision test.</p>
+</div>
+<figure class="project-cover work-cell-figure">
+<a href="../media/showcase/work-cell-path-timing.png"><img src="../media/showcase/work-cell-path-timing.png" width="1260" height="644" alt="The path speed follows the joint speed limit for most of the descent, then drops as the arm brakes" loading="lazy" decoding="async"></a>
+<figcaption>Speed limits through a descent</figcaption>
+</figure>
+</section>
+<section class="shell section work-cell-section" id="hand-eye-calibration" aria-labelledby="hand-eye-calibration-title">
+<div class="prose">
+<h2 id="hand-eye-calibration-title">Hand-eye calibration</h2>
+<p>Hand-eye calibration uses images of a target and joint readings to find where the camera sits relative to the robot.</p>
+<p>In the simulated one-axis pose sets, the median fit error was 0.45 mm while the median error of a point located using the fitted camera transform was 1,340 mm.</p>
+<p>The study used synthetic image measurements without lens distortion.</p>
+<p class="work-cell-post"><a class="text-link" href="../progress/2026-12-22-pose-coverage.html">Read the pose coverage post</a></p>
+</div>
+<figure class="project-cover work-cell-figure">
+<a href="../media/showcase/pose-coverage.png"><img src="../media/showcase/pose-coverage.png" width="680" height="465" alt="The fit error can stay small even when a point located with the fitted transform is far off" loading="lazy" decoding="async"></a>
+<figcaption>Fit error and point error for varied and one-axis poses</figcaption>
+</figure>
+</section>
+<section class="shell section work-cell-section" id="arm-geometry-calibration" aria-labelledby="arm-geometry-calibration-title">
+<div class="prose">
+<h2 id="arm-geometry-calibration-title">Arm geometry calibration</h2>
+<p>This fit adjusts the arm geometry along with the camera and target board poses.</p>
+<p>On unseen simulated poses, median camera position error was 1.17 mm with fixed geometry, 0.99 mm when also fitting joint zero offsets, and 0.35 mm when fitting the full geometry.</p>
+<p>The simulator used assumed amounts of sag, backlash and other errors.</p>
+<p class="work-cell-post"><a class="text-link" href="../progress/2026-12-22-geometry-fit.html">Read the arm geometry post</a></p>
+</div>
+<figure class="project-cover work-cell-figure">
+<a href="../media/showcase/geometry-fit.png"><img src="../media/showcase/geometry-fit.png" width="680" height="335" alt="The median camera position error is smaller after the arm geometry is fitted" loading="lazy" decoding="async"></a>
+<figcaption>Camera position error with fixed and fitted geometry</figcaption>
+</figure>
+</section>
+<section class="shell section work-cell-section" id="dispensing-path" aria-labelledby="dispensing-path-title">
+<div class="prose">
+<h2 id="dispensing-path-title">Glue dispensing paths</h2>
+<p>The planner traces the edge of a flat face and uses the arm speed to estimate how much glue lands along the path.</p>
+<p>At constant flow and a fixed gap, the calculated width on the bracket path peaked at 4.73 mm for a 1 mm target.</p>
+<p>The calculation leaves out how glue spreads after deposition.</p>
+<p class="work-cell-post"><a class="text-link" href="../progress/2026-12-22-glue-path.html">Read the glue path post</a></p>
+</div>
+<figure class="project-cover work-cell-figure">
+<a href="../media/showcase/glue-path.png"><img src="../media/showcase/glue-path.png" width="680" height="460" alt="Calculated width rises above the target where the needle slows" loading="lazy" decoding="async"></a>
+<figcaption>Calculated glue width along the bracket path</figcaption>
+</figure>
+</section>
+<section class="shell section work-cell-section" id="gripper-link" aria-labelledby="gripper-link-title">
+<div class="prose">
+<h2 id="gripper-link-title">Gripper link recovery</h2>
+<p>A Modbus TCP simulator tests whether a gripper client can reconnect and read the gripper state after a link cut.</p>
+<p>In each tested outage scenario the client recovered in all 30 trials without a reset.</p>
+<p>The recovery times apply to a client and simulator running on the same computer.</p>
+<p class="work-cell-post"><a class="text-link" href="../progress/2026-12-22-gripper-recovery.html">Read the gripper recovery post</a></p>
+</div>
+<figure class="project-cover work-cell-figure">
+<a href="../media/showcase/gripper-recovery.png"><img src="../media/showcase/gripper-recovery.png" width="680" height="365" alt="Median times from a link cut to the next successful gripper state read" loading="lazy" decoding="async"></a>
+<figcaption>Recovery times in the logged loopback tests</figcaption>
+</figure>
+</section>
+<section class="shell section work-cell-section" id="stereo-part-finding" aria-labelledby="stereo-part-finding-title">
+<div class="prose">
+<h2 id="stereo-part-finding-title">Finding parts with stereo</h2>
+<p>This study makes depth maps from simulated stereo images and adjusts the finder for errors that affect neighboring pixels together.</p>
+<p>With textured stereo on fresh piles, correct first choices rose from 4 of 16 to 15 of 16.</p>
+<p>The results cover a single simulated camera setup, and the original dot pattern had a lower success rate on a later batch.</p>
+<p class="work-cell-post"><a class="text-link" href="../progress/2026-12-22-stereo-part-finding.html">Read the stereo depth post</a></p>
+</div>
+<figure class="project-cover work-cell-figure">
+<a href="../media/showcase/stereo-part-finding.png"><img src="../media/showcase/stereo-part-finding.png" width="640" height="424" alt="Correct first choices before and after changing the depth checks for textured and projected-dot stereo" loading="lazy" decoding="async"></a>
+<figcaption>First-choice results from the first test batch</figcaption>
+</figure>
+</section>
+<section class="shell section prose" id="reuse" aria-labelledby="reuse-title">
+<h2 id="reuse-title">Reused methods and models</h2>
+<ul>
+<li>The path timer implements the reachability method described in the TOPP-RA paper, <cite>A New Approach to Time-Optimal Path Parameterization Based on Reachability Analysis</cite>. The recorded simulation plans used MoveIt's time parameterization.</li>
+<li>The pick-cell timing and camera studies use the public OpenArm robot description under the <a href="../licenses/openarm.txt">Apache 2.0 license</a>. The dispensing study reuses the simulated cell's joint geometry.</li>
+<li>The part finder, stereo study and dispensing study share original part shapes made for the simulation. The figures show simulated depth or plots of saved simulation results.</li>
+</ul>
+</section>
+<section class="shell section prose" id="in-progress" aria-labelledby="in-progress-title">
+<h2 id="in-progress-title">In progress</h2>
+<ul>
+<li>Peg insertion</li>
+<li>Grasp planning</li>
+<li>3D inspection</li>
+<li>Trajectory optimization</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
