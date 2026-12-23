@@ -50,7 +50,7 @@
 </tbody></table></div>
 <h2>Where the fix stops working</h2>
 <p>Neither version recovered with the larger shift at the long constant delays shown above. Extra weight, older readings and command loss also cut recoveries with the smaller shift.</p>
-<p>The harder case combined more errors, including noisier readings and slower motors. It still had no recoveries. Estimating the effect of a weight shift did not remove those other errors.</p>
+<p>The harder case combined more errors, including noisier readings and slower motors. It still had no recoveries. Estimating the effect of a weight shift did not remove those other errors.</p><p><strong>Update, 23 December 2026.</strong> The leg-balance gain used in these runs was too strong when commands were held for 10 ms. In a new test of the harder case with small pushes and the weight-shift correction on, halving that gain raised recoveries from 0/32 to 17/32. At a constant 25 ms delay it was only 2/16. The other results on this page have not been rerun with the softer gain.</p>
 <h2>Limits</h2>
 <p>Simulation only. The isolated-shift runs had no sensor noise, and each of the 16 conditions either passed or failed every time, so 192/192 is less evidence than 192 independent tests. These runs tested forward pushes on flat ground. They do not show that the observer can identify the true weight shift or would work on hardware.</p>
 </section>
