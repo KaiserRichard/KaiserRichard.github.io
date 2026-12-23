@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Measuring delay helps a robot recover | Robotics Portfolio</title>
+<meta name="description" content="Using past command arrivals to estimate delay helped a simulated balancing robot recover from more pushes than assuming a fixed delay in every pattern. It recovered about as often as holding each command until a fixed time after sending. Holding added about 10 ms of waiting after arrival.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Delayed control <span aria-hidden="true">/</span> <time datetime="2026-12-23">2026-12-23</time></p><h1 id="post-title">Measuring delay helps a robot recover</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>Using past command arrivals to estimate delay helped a simulated balancing robot recover from more pushes than assuming a fixed delay in every pattern. It recovered about as often as holding each command until a fixed time after sending. Holding added about 10 ms of waiting after arrival.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-23-measured-delay.png" alt="Measured delay beats assumed delay in every pattern. Measured delay and holding have similar recovery counts." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>A recovery means the robot regained balance and settled.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>Push the robot as commands travel to its motors. Their travel time changes in slow steps, drifts with bursts of extra delay, or switches rapidly.</li>
+  <li>Assumed delay predicts when a command will take effect using a fixed travel time. Measured delay estimates that time from past arrivals, allowing for gaps between arrivals. Both can act as commands arrive.</li>
+  <li>Holding waits until the same time has elapsed since sending each command. All methods face the same pushes.</li>
+</ol>
+<div class="table-wrap"><table class="evidence-table">
+<caption>Recoveries by delay pattern.</caption>
+<thead><tr><th scope="col">Delay pattern</th><th scope="col">Assumed delay</th><th scope="col">Measured delay</th><th scope="col">Holding</th></tr></thead><tbody>
+<tr><th scope="row">Slow changes</th><td>18/72</td><td>67/72</td><td>68/72</td></tr>
+<tr><th scope="row">Slow drift with bursts</th><td>25/72</td><td>69/72</td><td>68/72</td></tr>
+<tr><th scope="row">Fast switching</th><td>36/72</td><td>69/72</td><td>68/72</td></tr>
+</tbody></table></div>
+<h2>What changed in the fast test</h2>
+<p>An earlier test gave the opposite result for fast switching. The leg-balance gain, which sets how strongly the controller corrects differences between the legs, was too high. The delay estimate also handled arrival gaps poorly. The new run changed both, so it cannot separate their effects.</p>
+<p>Measured delay and holding showed no clear recovery difference. A real difference could still exist.</p>
+<h2>Limits</h2>
+<p>Simulation only. The tests covered one robot model, one difference between the robot and the controller&#x27;s model, and three constructed delay patterns. Every command that arrived did so by its fixed release time.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
