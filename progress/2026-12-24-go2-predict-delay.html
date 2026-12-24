@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Predicting ahead keeps a walking robot up | Robotics Portfolio</title>
+<meta name="description" content="In simulation, a Go2 robot whose controller predicts past delay and sensor age fell in 45 of 150 sideways pushes at 0.5 m/s, against 82 without prediction. The cost is speed: asked for 1.5 m/s, it walked at about 1.14 m/s instead of 1.22 m/s.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-24">2026-12-24</time></p><h1 id="post-title">Predicting ahead keeps a walking robot up</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>C++</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>In simulation, a Go2 robot whose controller predicts past delay and sensor age fell in 45 of 150 sideways pushes at 0.5 m/s, against 82 without prediction. The cost is speed: asked for 1.5 m/s, it walked at about 1.14 m/s instead of 1.22 m/s.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/go2-predict-delay.png" alt="Left: falls out of 30 at five push strengths, lower with prediction except at 300 N, where both fell once. Right: mean speed when asked for 1.5 m/s, 1.22 without and 1.14 with prediction." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>Commands act 10 ms late, motors add 5 ms of lag, and the noisy sensor values are 4 ms old. The right chart is the mean of 5 straight walks.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>A command computed now acts about 10 ms later, and it is based on sensor values that are already old.</li>
+  <li>The controller knows which forces it has already sent. It uses them to move the estimated body state forward to the moment when the new command will act.</li>
+  <li>It also holds the last measured outside push constant over that short time. Then it plans the leg forces from the predicted state.</li>
+</ol>
+<p>Both versions faced the same 150 pushes, with the same noise. The rules and settings were fixed before these runs.</p>
+<div class="table-wrap"><table class="evidence-table">
+<caption>Falls out of 150 pushes at 0.5 m/s.</caption>
+<thead><tr><th scope="col">Condition</th><th scope="col">Without prediction</th><th scope="col">With prediction</th></tr></thead><tbody>
+<tr><th scope="row">10 ms delay (main test)</th><td>82</td><td>45</td></tr>
+<tr><th scope="row">Controller told 5 ms too little</th><td>82</td><td>47</td></tr>
+<tr><th scope="row">Controller told 5 ms too much</th><td>82</td><td>46</td></tr>
+<tr><th scope="row">20 ms delay</th><td>136</td><td>62</td></tr>
+<tr><th scope="row">5 ms delay (no clear difference)</th><td>45</td><td>37</td></tr>
+</tbody></table></div>
+<h2>What it costs</h2>
+<p>Both versions were too slow at 1.5 m/s, and prediction made this worse. One of 5 walks failed the speed check. With a delay value that was 5 ms wrong, all 5 failed it. The cause is not known yet.</p>
+<p>Prediction also needs a landing point that can move during the step. With the landing point fixed at lift-off, the robot fell in all 5 walks at 1.5 m/s, without any push.</p>
+<h2>Limits</h2>
+<p>Simulation only, with one robot model, a constant delay and correct foot-contact signals. Pushes were sideways and only at 0.5 m/s, so nothing is shown for pushes at higher speed. The gain belongs to the whole method, including the correction for sensor age and the held push, not to delay prediction alone.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
