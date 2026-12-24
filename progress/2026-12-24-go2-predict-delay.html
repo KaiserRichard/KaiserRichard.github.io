@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Predicting ahead keeps a walking robot up | Robotics Portfolio</title>
-<meta name="description" content="In simulation, a Go2 robot whose controller predicts past delay and sensor age fell in 45 of 150 sideways pushes at 0.5 m/s, against 82 without prediction. Prediction also made this model slower at 1.5 m/s, but a later check traced that to simulated leg joints that are slower than the published ones.">
+<title>A delay fix for a walking robot that did not hold up | Robotics Portfolio</title>
+<meta name="description" content="In simulation, predicting past delay first cut falls of a Go2 robot from 82 to 45 of 150 sideways pushes. That model had leg joints slower than the published ones. With the published joint limits and new pushes, it fell 92 times with prediction and 103 times without, out of 300: no clear difference.">
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
@@ -24,13 +24,13 @@
   </div>
 </header>
 <main id="main">
-<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-24">2026-12-24</time></p><h1 id="post-title">Predicting ahead keeps a walking robot up</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>C++</li></ul></header>
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-24">2026-12-24</time></p><h1 id="post-title">A delay fix for a walking robot that did not hold up</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>C++</li></ul></header>
 <section class="shell section prose" aria-label="Result">
-<p>In simulation, a Go2 robot whose controller predicts past delay and sensor age fell in 45 of 150 sideways pushes at 0.5 m/s, against 82 without prediction. Prediction also made this model slower at 1.5 m/s, but a later check traced that to simulated leg joints that are slower than the published ones.</p>
+<p>In simulation, predicting past delay first cut falls of a Go2 robot from 82 to 45 of 150 sideways pushes. That model had leg joints slower than the published ones. With the published joint limits and new pushes, it fell 92 times with prediction and 103 times without, out of 300: no clear difference.</p>
 </section>
 <figure class="shell section">
-<img class="progress-media" src="../media/showcase/go2-predict-delay.png" alt="Left: falls out of 30 at five push strengths, lower with prediction except at 300 N, where both fell once. Right: mean speed when asked for 1.5 m/s, 1.22 without and 1.14 with prediction." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
-<figcaption>Commands act 10 ms late, motors add 5 ms of lag, and the noisy sensor values are 4 ms old. The right chart is the mean of 5 straight walks with the original joint model; see the correction below.</figcaption>
+<img class="progress-media" src="../media/showcase/go2-predict-delay.png" alt="Falls out of 300 pushes, without and with prediction. Original model: 190 and 144. Published joint limits, motor curve 1: 103 and 92. Motor curve 2: 104 and 96." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff">
+<figcaption>300 new sideways pushes at 0.5 m/s; every version faced the same ones. Commands act 10 ms late, motors add 5 ms of lag, and the noisy sensor values are 4 ms old.</figcaption>
 </figure>
 <section class="shell section prose" aria-labelledby="method">
 <h2 id="method">How it works</h2>
@@ -39,6 +39,7 @@
   <li>The controller knows which forces it has already sent. It uses them to move the estimated body state forward to the moment when the new command will act.</li>
   <li>It also holds the last measured outside push constant over that short time. Then it plans the leg forces from the predicted state.</li>
 </ol>
+<h2>First result, with the original model</h2>
 <p>Both versions faced the same 150 pushes, with the same noise. The rules and settings were fixed before these runs.</p>
 <div class="table-wrap"><table class="evidence-table">
 <caption>Falls out of 150 pushes at 0.5 m/s.</caption>
@@ -49,12 +50,12 @@
 <tr><th scope="row">20 ms delay</th><td>136</td><td>62</td></tr>
 <tr><th scope="row">5 ms delay (no clear difference)</th><td>45</td><td>37</td></tr>
 </tbody></table></div>
-<h2>Correction, 25 December: the slower walk</h2>
-<p>Both versions were too slow at 1.5 m/s, and prediction made this worse. One of 5 walks failed the speed check. With a delay value that was 5 ms wrong, all 5 failed it.</p>
-<p>A later check found the cause in the simulation model. Its joint damping stops the thigh joint at about 11.9 rad/s, while the robot&#x27;s published description lists 30.1 rad/s. The check repeated 40 walks at 1.5 m/s, now with a changing delay. With joint speeds matched to the published values, the mean speed error was 0.01 m/s with prediction and 0.22 m/s without it. So the slower walk is a property of this model, not a shown cost of prediction.</p>
-<p>Prediction also needs a landing point that can move during the step. In the original model, with the landing point fixed at lift-off, the robot fell in all 5 walks at 1.5 m/s, without any push.</p>
+<h2>Correction, 25 December</h2>
+<p>The first version of this post presented these numbers as a benefit of prediction. A later check found a problem in the model: its joint damping stops the thigh joint at about 11.9 rad/s, while the robot&#x27;s published description lists 30.1 rad/s.</p>
+<p>The comparison was repeated on 300 new pushes with the published torque and speed limits. The rules were again fixed first. The robot fell 92 times with prediction and 103 times without (p = 0.23), so no difference is shown. A second motor curve gave 96 and 104. On the same pushes the original model still showed its gain, 144 against 190.</p>
+<p>At 1.5 m/s the picture is the same: 101 falls with prediction and 104 without. The slower walk that the original model showed at this speed also disappears.</p>
 <h2>Limits</h2>
-<p>Simulation only, with one robot model, a constant delay and correct foot-contact signals. Pushes were sideways and only at 0.5 m/s, so nothing is shown for pushes at higher speed. The push tests used the slower joints and have not been repeated with the published joint speeds. The gain belongs to the whole method, including the correction for sensor age and the held push, not to delay prediction alone.</p>
+<p>Simulation only, with one robot model, a constant delay and correct foot-contact signals. Only the end points of the motor limits are published, so both curves between them are assumptions. The controllers were not tuned again for the new limits, and only the 10 ms delay was repeated. The result does not prove that prediction never helps.</p>
 </section>
 </main>
 <footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
