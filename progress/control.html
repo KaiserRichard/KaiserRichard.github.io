@@ -194,14 +194,14 @@
 <div class="progress-card-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/go2-high-step.mp4" poster="../media/showcase/go2-high-step.webp" aria-labelledby="card-2026-12-18-go2-foot-height"><span>Two simulated Go2 robots at an 8 cm step: a 4.5 cm foot lift fails, a 10 cm lift clears it.</span></video></div>
 <div class="progress-card-copy"><p class="progress-meta"><time datetime="2026-12-18">2026-12-18</time><span>Simulation only</span></p>
 <p class="eyebrow">Go2 quadruped</p>
-<h3 id="card-2026-12-18-go2-foot-height"><a href="../progress/2026-12-18-go2-foot-height.html">Go2 lifts its feet higher when commands arrive late</a></h3><p>Choosing the foot height from the measured delay raised step crossings from 62/144 to 91/144 simulated walks.</p>
+<h3 id="card-2026-12-18-go2-foot-height"><a href="../progress/2026-12-18-go2-foot-height.html">Go2 lifts its feet higher when commands arrive late</a></h3><p>Simulation only. Choosing the foot height from the measured delay raised step crossings from 62 to 91 of 144 in an old model. With low joint damping and the published motor limits, the gain was smaller and not shown.</p>
 <ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>MPC</li></ul><p class="progress-links"><a href="../progress/2026-12-18-go2-foot-height.html">Evidence</a></p>
 </div>
 </article><article class="progress-card" data-entry="2026-12-18-go2-push-lost-packets" data-project="go2" data-majors="control" data-tools="MuJoCo|MPC">
 <div class="progress-card-media"><img class="progress-media" src="../media/showcase/go2-push-loss.png" alt="Line chart: walks passed out of five against push force at 24 ms delay. Prediction passes all five up to 200 N; plain MPC never passes all five." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></div>
 <div class="progress-card-copy"><p class="progress-meta"><time datetime="2026-12-18">2026-12-18</time><span>Simulation only</span></p>
 <p class="eyebrow">Go2 quadruped</p>
-<h3 id="card-2026-12-18-go2-push-lost-packets"><a href="../progress/2026-12-18-go2-push-lost-packets.html">Go2 takes a 200 N push while packets are being lost</a></h3><p>At 24 ms each way, only prediction with a 25-step plan and a watchdog on the robot passed all five simulated walks, up to 200 N.</p>
+<h3 id="card-2026-12-18-go2-push-lost-packets"><a href="../progress/2026-12-18-go2-push-lost-packets.html">Go2 under packet loss: prediction with a short plan usually keeps it walking, but not after a 200 N push</a></h3><p>Simulation only. With low joint damping, no controller survived a 200 N push at 24 ms each way with bursts of lost packets. Prediction with a 25-step plan and a watchdog walked in 9 of 10 trials without a push.</p>
 <ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>MPC</li></ul><p class="progress-links"><a href="../progress/2026-12-18-go2-push-lost-packets.html">Evidence</a></p>
 </div>
 </article><article class="progress-card" data-entry="2026-12-18-go2-speed-estimate" data-project="go2" data-majors="control" data-tools="MuJoCo|MPC|InEKF">
@@ -278,7 +278,7 @@
 <div class="progress-card-media"><img class="progress-media" src="../media/showcase/go2-robustness.png" alt="Simulation charts: largest jitter, step height and payload each controller handles, and heavy-load pass counts." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></div>
 <div class="progress-card-copy"><p class="progress-meta"><time datetime="2026-12-18">2026-12-18</time><span>Simulation only</span></p>
 <p class="eyebrow">Go2 quadruped</p>
-<h3 id="card-2026-12-18-go2-payload"><a href="../progress/2026-12-18-go2-payload.html">Go2 carries an unannounced load with ideal motors</a></h3><p>Both controllers carried a 14 kg payload in simulation with ideal motors. Neither controller was told about the added mass.</p>
+<h3 id="card-2026-12-18-go2-payload"><a href="../progress/2026-12-18-go2-payload.html">Go2 carries an unannounced load with ideal motors</a></h3><p>Simulation only. With low joint damping and the published motor limits, MPC with prediction carried 14 kg at up to 24 ms delay each way. Plain MPC carried it without delay, but at 24 ms it could not walk even without a load.</p>
 <ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>MPC</li></ul><p class="progress-links"><a href="../progress/2026-12-18-go2-payload.html">Evidence</a></p>
 </div>
 </article><article class="progress-card" data-entry="2026-12-17-go2-push-under-delay" data-project="go2" data-majors="control|ai" data-tools="MuJoCo|MPC|PPO">

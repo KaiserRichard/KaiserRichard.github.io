@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Go2 carries an unannounced load with ideal motors | Robotics Portfolio</title>
-<meta name="description" content="Both controllers carried a 14 kg payload in simulation with ideal motors. Neither controller was told about the added mass.">
+<meta name="description" content="Simulation only. With low joint damping and the published motor limits, MPC with prediction carried 14 kg at up to 24 ms delay each way. Plain MPC carried it without delay, but at 24 ms it could not walk even without a load.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -34,6 +34,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">Go2 carries an unannounced load with ideal motors</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 25 December</h2>
+<p>The model used here has a joint damping of 2 and full motor torque at any speed; the maker's own simulation file uses 0.1. I repeated the test with 0.1 and the published torque and speed limits. Without delay, both controllers still carried 14 kg in 3 of 3 walks. At 24 ms each way, MPC with prediction carried it in 3 of 3 walks. Plain MPC passed none, but it also failed without a load, so the delay is the cause and not the payload. At 36 ms, prediction carried 8 kg but not 14 kg, in the old model as well. This says nothing about the load a real robot can carry. Simulation only.</p>
+<p>The pictures, tables and text below belong to the older model. The real joint damping is unknown.</p>
+</section>
 <section class="shell section"><img class="progress-media" src="../media/showcase/go2-robustness.png" alt="Simulation charts: largest jitter, step height and payload each controller handles, and heavy-load pass counts." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
 <section class="shell section prose" aria-labelledby="go2-limits">
 <h2 id="go2-limits">Adding a load to the body</h2>

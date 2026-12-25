@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Go2 takes a 200 N push while packets are being lost | Robotics Portfolio</title>
-<meta name="description" content="At 24 ms each way, only prediction with a 25-step plan and a watchdog on the robot passed all five simulated walks, up to 200 N.">
+<title>Go2 under packet loss: prediction with a short plan usually keeps it walking, but not after a 200 N push | Robotics Portfolio</title>
+<meta name="description" content="Simulation only. With low joint damping, no controller survived a 200 N push at 24 ms each way with bursts of lost packets. Prediction with a 25-step plan and a watchdog walked in 9 of 10 trials without a push.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -33,7 +33,13 @@
   </div>
 </header>
 <main id="main">
-<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">Go2 takes a 200 N push while packets are being lost</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">Go2 under packet loss: prediction with a short plan usually keeps it walking, but not after a 200 N push</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 25 December</h2>
+<p>This table comes from a model with a joint damping of 2; the maker's own simulation file uses 0.1. I repeated the main rows on 10 new starts with 0.1 and the published torque and speed limits. No walk survived 200 N, with any protection; a second motor curve gave the same. MPC with prediction, a 25-step plan and a watchdog passed 9 of 10 walks without a push, 8 at 50 N and 4 at 100 N. With no protection it passed 5, 6 and 5. The test fixed beforehand therefore shows no gain from the protection (p = 0.69), although it may still help when there is no push. Plain MPC with the same protection passed none, so prediction is still needed at this delay (p = 0.02).</p>
+<p>The old table also promised too much for the old model. On the same new starts that model passed 200 N in 7 of 10 walks with the plan and watchdog and in 8 of 10 with no protection. An earlier check on 20 other starts gave 20 of 20 and 15 of 20. Together that is 27 against 23 of 30, a less clear gain than the five walks in the table suggest. The damping is the likely cause of the lost push margin, not the joint speed limit: in an extra test with low damping and no speed limit, 1 of 5 walks with the plan and watchdog survived 200 N. Simulation only.</p>
+<p>The pictures, tables and text below belong to the older model. The real joint damping is unknown.</p>
+</section>
 <section class="shell section"><img class="progress-media" src="../media/showcase/go2-push-loss.png" alt="Line chart: walks passed out of five against push force at 24 ms delay. Prediction passes all five up to 200 N; plain MPC never passes all five." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
 <section class="shell section prose" aria-labelledby="t">
 <h2 id="t">Three protections compared</h2>

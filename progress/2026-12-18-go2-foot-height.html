@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Go2 lifts its feet higher when commands arrive late | Robotics Portfolio</title>
-<meta name="description" content="Choosing the foot height from the measured delay raised step crossings from 62/144 to 91/144 simulated walks.">
+<meta name="description" content="Simulation only. Choosing the foot height from the measured delay raised step crossings from 62 to 91 of 144 in an old model. With low joint damping and the published motor limits, the gain was smaller and not shown.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -34,6 +34,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">Go2 lifts its feet higher when commands arrive late</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 25 December</h2>
+<p>These counts come from a model with a joint damping of 2; the maker's own simulation file uses 0.1. I repeated the comparison at 16, 24 and 36 ms with 0.1 and the published torque and speed limits, on new starts. The delay-based height crossed 25 of 72 steps and the fixed height 13 of 72. That points the same way, and it was better in 6 of 12 groups and worse in none, but the gain is smaller than in the old model on the same cases (43 against 23) and did not pass the test fixed beforehand (p = 0.09). A second motor curve gave 22 against 14 (p = 0.06). So a gain is likely smaller and is not shown. All of it came from MPC with prediction. Plain MPC crossed no step at 24 or 36 ms, and the chosen height did not help it at 16 ms. In a small extra test with low damping and no speed limit, the count was 10 against 7 of 36, so the damping is the likely cause of the smaller gain, but that test is too small to prove it. Simulation only.</p>
+<p>The pictures, tables and text below belong to the older model. The real joint damping is unknown.</p>
+</section>
 <section class="shell section"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/go2-high-step.mp4" poster="../media/showcase/go2-high-step.webp" aria-labelledby="post-title"><span>Two simulated Go2 robots at an 8 cm step: a 4.5 cm foot lift fails, a 10 cm lift clears it.</span></video></section>
 <section class="shell section prose" aria-labelledby="t">
 <h2 id="t">Late commands make the feet trip</h2>

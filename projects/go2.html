@@ -70,7 +70,7 @@
 </ul></section>
 <section class="shell section" id="results"><h2>Results</h2>
 <p class="section-intro">Simulation only. Delays are measured each way. Each comparison uses the conditions in its linked test.</p>
-<p class="section-intro">Correction, 25 December: the tests first used a joint damping of 2, which makes the simulated legs too slow. The delay, push, speed, step and changing-delay tests marked “repeated” now use a damping of 0.1 and the published motor limits. Many of the other results still use the older joint model. The real damping is unknown.</p>
+<p class="section-intro">Correction, 25 December: the tests first used a joint damping of 2. The robot maker’s own simulation file uses 0.1, and the lower value changes several results. The tests marked “repeated” now use a damping of 0.1 and the published motor limits. Many of the other results still use the older joint model. The real damping is unknown.</p>
 <dl class="metrics"><div class="metric" data-metric><dt><a href="../progress/2026-12-18-go2-delay-limits.html">Flat-ground delay</a></dt>
 <dd><strong>36 ms</strong><span>Repeated. At 0.5 m/s, plain MPC passed through 16 ms. Prediction passed through the largest delay tested, with the controller told the delay.</span></dd></div>
 <div class="metric" data-metric><dt><a href="../progress/2026-12-17-go2-push-under-delay.html">Walks at 36 ms delay</a></dt>
@@ -113,11 +113,11 @@ Only mean trot height missed the 5 mm limit. Simscape trotted 10.56 mm lower tha
 <p><a href="../progress/2026-12-17-go2-walking-baseline.html">Walking baseline</a>. MPC and the learned policy each passed 10/10 flat-ground trials under the same motor limits.</p>
 <p><a href="../progress/2026-12-18-go2-speed-estimate.html">Speed estimation</a>. The filter initially rejected almost every foot-contact correction. Fixing the noise setting cut speed error from 0.91 to 0.03 m/s.</p>
 <p><a href="../progress/2026-12-18-go2-speed-limits.html">Faster walking</a>. Repeated: at 1.0 m/s, plain MPC tolerated 8 ms and prediction tolerated 24 ms.</p>
-<p><a href="../progress/2026-12-18-go2-payload.html">Unannounced payload</a>. With ideal motors, both controllers carried 14 kg without being told about the load. This test cannot establish hardware capacity.</p>
+<p><a href="../progress/2026-12-18-go2-payload.html">Unannounced payload</a>. Repeated: without delay, both controllers carried 14 kg without being told about the load. At 24 ms each way only prediction did. This test cannot establish hardware capacity.</p>
 </section>
 <section id="contact" class="reading-section"><h2><a class="anchor" href="#contact" aria-label="Link to Foot contact and motor response">#</a>Foot contact and motor response</h2>
 <p><a href="../progress/2026-12-18-go2-step-limits.html">Step height</a>. Repeated: at 24 ms each way, plain MPC could not walk and prediction cleared 4 cm. The controller had no view of the step.</p>
-<p><a href="../progress/2026-12-18-go2-foot-height.html">Foot lift</a>. Choosing foot lift from measured delay raised successful crossings from 62/144 to 91/144.</p>
+<p><a href="../progress/2026-12-18-go2-foot-height.html">Foot lift</a>. Repeated: choosing foot lift from measured delay gave 25/72 crossings against 13/72 with a fixed lift. This gain is not shown clearly (p = 0.09).</p>
 <p><a href="../progress/2026-12-18-go2-motor-lag.html">Motor response</a>. With low joint damping, a 5 ms motor lag cut the communication delay plain MPC could tolerate from 16 to 8 ms.</p>
 <p><a href="../progress/2026-12-18-go2-push-limits.html">Sideways force</a>. Repeated: at 24 ms, plain MPC could not walk. With prediction, all 12 walks survived a 50 N push over 0.1 s, and 6 of 12 survived 100 N.</p>
 </section>
@@ -125,7 +125,7 @@ Only mean trot height missed the 5 mm limit. Simscape trotted 10.56 mm lower tha
 <p><a href="../progress/2026-12-18-go2-jitter.html">Changing delay</a>. Repeated: when delay varied by ±8 ms around 24 ms, plain MPC failed all 10 walks and prediction passed all 10.</p>
 <p><a href="../progress/2026-12-18-go2-burst-loss.html">Bursts of lost packets</a>. Sending a short plan raised the predicting controller’s score from 22 to 30 of 30 walks in the burst test.</p>
 <p><a href="../progress/2026-12-18-go2-lost-packets.html">Plan length on rough ground</a>. At 40 ms each way, the plan covering 25 steps passed 4/10 development walks. Extending it to 50 steps raised the score to 10/10. The gallery shows the simpler flat-ground test at 24 ms each way.</p>
-<p><a href="../progress/2026-12-18-go2-push-lost-packets.html">Push during packet loss</a>. With a 200 N push and burst losses, prediction with a 25-step plan and watchdog passed all five walks.</p>
+<p><a href="../progress/2026-12-18-go2-push-lost-packets.html">Push during packet loss</a>. Repeated: with burst losses, prediction with a 25-step plan and watchdog passed 9 of 10 walks without a push and none with a 200 N push.</p>
 <p><a href="../progress/2026-12-18-go2-ros2-supervisor.html">ROS 2 supervision</a>. A late command triggers a hold. If the controller goes silent or robot data stops, the supervisor switches to damping and requires a reset.</p>
 <p><a href="../progress/2026-12-19-go2-safety-logic.html">Safety logic replay</a>. The Simulink supervisor matched the reference mode across 20 traces and 10,187 ticks. Changing the timeout by one tick produced a mismatch at the expected tick.</p>
 <p><a href="../progress/2026-12-19-go2-reconnect.html">Continuous mission</a>. In a 44 s walk with a turn, rough ground, a step, a push and link outages, the full system stayed upright on all 3 starts. The basic controller fell on all 3 during the final outage.</p>
