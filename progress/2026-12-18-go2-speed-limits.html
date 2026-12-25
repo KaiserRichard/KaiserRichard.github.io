@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Go2 delay limits at different walking speeds | Robotics Portfolio</title>
-<meta name="description" content="Simulation only. At 0.75 and 1.0 m/s, plain MPC tolerated 16 ms each way. Prediction kept the Go2 walking at 36 ms, even while turning.">
+<meta name="description" content="Simulation only. With low joint damping and the published motor limits, plain MPC tolerated 16 ms each way at 0.5 m/s and 8 ms at 1.0 m/s. Prediction raised this to at least 36 ms and to 24 ms.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -34,6 +34,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">Go2 delay limits at different walking speeds</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 25 December</h2>
+<p>The model used here had a joint damping of 2, a value that stops the thigh joint at about 11.9 rad/s; the published limit is 30.1 rad/s. I repeated the straight walks at 0.5 and 1.0 m/s with a damping of 0.1 and the published torque and speed limits. At 0.5 m/s, plain MPC walked up to 16 ms each way, and MPC with prediction still walked at 36 ms, the largest delay tested. At 1.0 m/s, plain MPC walked up to 8 ms instead of 16 ms, and MPC with prediction up to 24 ms instead of 36 ms.</p>
+<p>So prediction still helps at both speeds, but faster walking now lowers its delay limit too. Three walks per case; the other rows were not repeated. The real joint damping is unknown. The chart and the table below belong to the old model.</p>
+</section>
 <section class="shell section"><img class="progress-media" src="../media/showcase/go2-delay-limits.png" alt="Simulation chart: largest delay each controller tolerates on each ground, speed and motor lag, and the largest push it survives." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
 <section class="shell section prose" aria-labelledby="go2-limits">
 <h2 id="go2-limits">Walking faster, turning and moving sideways</h2>

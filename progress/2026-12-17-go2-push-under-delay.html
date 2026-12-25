@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Go2 keeps its balance under delay when MPC predicts ahead | Robotics Portfolio</title>
-<meta name="description" content="With 28 ms delay each way and a 200 N sideways push, plain MPC fell in 21/30 simulated walks. With prediction it fell in none.">
+<title>Go2 under delay: prediction keeps it walking, but not after a 200 N push | Robotics Portfolio</title>
+<meta name="description" content="Simulation only. In an early test, MPC with prediction saved a delayed Go2 from a 200 N push. With low joint damping and the published motor limits this did not hold. Prediction still kept the robot walking at 36 ms delay without a push.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -33,7 +33,13 @@
   </div>
 </header>
 <main id="main">
-<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-17">2026-12-17</time></p><h1>Go2 keeps its balance under delay when MPC predicts ahead</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/ai.html">AI</a></li></ul></header>
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-17">2026-12-17</time></p><h1>Go2 under delay: prediction keeps it walking, but not after a 200 N push</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/ai.html">AI</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 25 December</h2>
+<p>The model used here had a joint damping of 2, a value that stops the thigh joint at about 11.9 rad/s; the published limit is 30.1 rad/s. I repeated the MPC tests on 30 new pushes per case with a damping of 0.1 and the published torque and speed limits. With a 200 N push at 28 or 36 ms each way, every walk now fell, with and without prediction. A second assumed motor curve gave one survivor in 120 walks. On the same pushes the old model still showed the gain, 25 falls against 0 at 28 ms.</p>
+<p>Without a push at 36 ms, all 30 walks stayed up with prediction and all 30 fell without it. So prediction still helps the robot to walk under delay, but these tests no longer show that it saves it from a 200 N push.</p>
+<p>The joint damping decides the push result, and its real value is unknown. In a small check with a damping of 1.0, prediction survived 9 of 10 pushes and plain MPC 2 of 10. The learned policy and the firm-feet check were not repeated. The table, the video and the conclusions below belong to the old model.</p>
+</section>
 <section class="shell section"><video class="progress-media" style="width:100%;border-radius:12px" autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/go2-push.mp4" poster="../media/showcase/go2-push.webp" aria-label="Simulated Go2 pushed sideways with 200 N: plain MPC falls, MPC with prediction keeps walking."></video></section>
 <section class="shell section prose" aria-labelledby="go2-push">
 <h2 id="go2-push">The same push, with late messages</h2>

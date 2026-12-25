@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How much sideways force can Go2 withstand under delay? | Robotics Portfolio</title>
-<meta name="description" content="Simulation only. At 24 ms each way, plain MPC survived a 100 N sideways push and MPC with prediction survived 250 N.">
+<meta name="description" content="Simulation only. With low joint damping and the published motor limits, plain MPC could not walk at 24 ms each way. MPC with prediction survived a 50 N sideways push in every walk, but not 100 N.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -34,6 +34,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">How much sideways force can Go2 withstand under delay?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 25 December</h2>
+<p>The model used here had a joint damping of 2, a value that stops the thigh joint at about 11.9 rad/s; the published limit is 30.1 rad/s. I repeated the push test with a damping of 0.1 and the published torque and speed limits. Plain MPC no longer walked at 24 ms each way, so it survived no push. With prediction, all 12 new walks survived 50 N, and only 6 of 12 survived 100 N (2 of 12 with a second assumed motor curve).</p>
+<p>The new pushes came from both sides and at different moments of the step. The real joint damping is unknown. The chart and the table below belong to the old model.</p>
+</section>
 <section class="shell section"><img class="progress-media" src="../media/showcase/go2-delay-limits.png" alt="Simulation chart: largest delay each controller tolerates on each ground, speed and motor lag, and the largest push it survives." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
 <section class="shell section prose" aria-labelledby="go2-limits">
 <h2 id="go2-limits">A push lasting 0.1 s</h2>

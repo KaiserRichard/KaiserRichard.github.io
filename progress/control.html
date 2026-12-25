@@ -48,7 +48,7 @@
 <div class="progress-card-copy"><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h3 id="progress-2026-12-18-go2-delay-limits"><a href="../progress/2026-12-18-go2-delay-limits.html">Go2 delay limits on uneven ground</a></h3></div>
 </article><article class="progress-latest-card" data-entry="2026-12-17-go2-push-under-delay">
 <div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/go2-push.mp4" poster="../media/showcase/go2-push.webp" aria-labelledby="progress-2026-12-17-go2-push-under-delay"><span>Simulated Go2 pushed sideways with 200 N: plain MPC falls, MPC with prediction keeps walking.</span></video></div>
-<div class="progress-card-copy"><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-17">2026-12-17</time></p><h3 id="progress-2026-12-17-go2-push-under-delay"><a href="../progress/2026-12-17-go2-push-under-delay.html">Go2 keeps its balance under delay when MPC predicts ahead</a></h3></div>
+<div class="progress-card-copy"><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-17">2026-12-17</time></p><h3 id="progress-2026-12-17-go2-push-under-delay"><a href="../progress/2026-12-17-go2-push-under-delay.html">Go2 under delay: prediction keeps it walking, but not after a 200 N push</a></h3></div>
 </article><article class="progress-latest-card" data-entry="2026-12-17-go2-walking-baseline">
 <div class="progress-latest-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/go2.mp4" poster="../media/showcase/go2.webp" aria-labelledby="progress-2026-12-17-go2-walking-baseline"><span>Simulated Go2 walking with MPC on the left and the learned policy on the right.</span></video></div>
 <div class="progress-card-copy"><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-17">2026-12-17</time></p><h3 id="progress-2026-12-17-go2-walking-baseline"><a href="../progress/2026-12-17-go2-walking-baseline.html">Go2 quadruped walks with MPC and with a learned policy</a></h3></div>
@@ -215,21 +215,21 @@
 <div class="progress-card-media"><img class="progress-media" src="../media/showcase/go2-terrain.png" alt="The four simulated grounds: flat, a row of steps, random bumps and a ramp." loading="lazy" style="width:100%;height:auto;border-radius:12px"></div>
 <div class="progress-card-copy"><p class="progress-meta"><time datetime="2026-12-18">2026-12-18</time><span>Simulation only</span></p>
 <p class="eyebrow">Go2 quadruped</p>
-<h3 id="card-2026-12-18-go2-delay-limits"><a href="../progress/2026-12-18-go2-delay-limits.html">Go2 delay limits on uneven ground</a></h3><p>On bumps and ramps, plain MPC walked at 24 ms each way and MPC with prediction at 36 ms. On a row of steps the limits fell to 16 ms and 28 ms.</p>
+<h3 id="card-2026-12-18-go2-delay-limits"><a href="../progress/2026-12-18-go2-delay-limits.html">Go2 delay limits on uneven ground</a></h3><p>On flat ground with low joint damping and the published motor limits, plain MPC walked at up to 16 ms each way and MPC with prediction at 36 ms. The rough-ground limits come from the older joint model.</p>
 <ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>MPC</li></ul><p class="progress-links"><a href="../progress/2026-12-18-go2-delay-limits.html">Evidence</a></p>
 </div>
 </article><article class="progress-card" data-entry="2026-12-18-go2-speed-limits" data-project="go2" data-majors="control" data-tools="MuJoCo|MPC">
 <div class="progress-card-media"><img class="progress-media" src="../media/showcase/go2-delay-limits.png" alt="Simulation chart: largest delay each controller tolerates on each ground, speed and motor lag, and the largest push it survives." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></div>
 <div class="progress-card-copy"><p class="progress-meta"><time datetime="2026-12-18">2026-12-18</time><span>Simulation only</span></p>
 <p class="eyebrow">Go2 quadruped</p>
-<h3 id="card-2026-12-18-go2-speed-limits"><a href="../progress/2026-12-18-go2-speed-limits.html">Go2 delay limits at different walking speeds</a></h3><p>At 0.75 and 1.0 m/s, plain MPC tolerated 16 ms each way. Prediction kept the Go2 walking at 36 ms, even while turning.</p>
+<h3 id="card-2026-12-18-go2-speed-limits"><a href="../progress/2026-12-18-go2-speed-limits.html">Go2 delay limits at different walking speeds</a></h3><p>With low joint damping and the published motor limits, plain MPC tolerated 16 ms each way at 0.5 m/s and 8 ms at 1.0 m/s. Prediction raised this to at least 36 ms and to 24 ms.</p>
 <ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>MPC</li></ul><p class="progress-links"><a href="../progress/2026-12-18-go2-speed-limits.html">Evidence</a></p>
 </div>
 </article><article class="progress-card" data-entry="2026-12-18-go2-push-limits" data-project="go2" data-majors="control" data-tools="MuJoCo|MPC">
 <div class="progress-card-media"><img class="progress-media" src="../media/showcase/go2-delay-limits.png" alt="Simulation chart: largest delay each controller tolerates on each ground, speed and motor lag, and the largest push it survives." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></div>
 <div class="progress-card-copy"><p class="progress-meta"><time datetime="2026-12-18">2026-12-18</time><span>Simulation only</span></p>
 <p class="eyebrow">Go2 quadruped</p>
-<h3 id="card-2026-12-18-go2-push-limits"><a href="../progress/2026-12-18-go2-push-limits.html">How much sideways force can Go2 withstand under delay?</a></h3><p>At 24 ms each way, plain MPC survived a 100 N sideways push and MPC with prediction survived 250 N.</p>
+<h3 id="card-2026-12-18-go2-push-limits"><a href="../progress/2026-12-18-go2-push-limits.html">How much sideways force can Go2 withstand under delay?</a></h3><p>With low joint damping and the published motor limits, plain MPC could not walk at 24 ms each way. MPC with prediction survived a 50 N sideways push in every walk, but not 100 N.</p>
 <ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>MPC</li></ul><p class="progress-links"><a href="../progress/2026-12-18-go2-push-limits.html">Evidence</a></p>
 </div>
 </article><article class="progress-card" data-entry="2026-12-18-go2-motor-lag" data-project="go2" data-majors="control|electronics" data-tools="MuJoCo|MPC">
@@ -271,7 +271,7 @@
 <div class="progress-card-media"><img class="progress-media" src="../media/showcase/go2-robustness.png" alt="Simulation charts: largest jitter, step height and payload each controller handles, and heavy-load pass counts." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></div>
 <div class="progress-card-copy"><p class="progress-meta"><time datetime="2026-12-18">2026-12-18</time><span>Simulation only</span></p>
 <p class="eyebrow">Go2 quadruped</p>
-<h3 id="card-2026-12-18-go2-step-limits"><a href="../progress/2026-12-18-go2-step-limits.html">How high a step can Go2 climb under delay?</a></h3><p>Both controllers crossed a 6 cm step without delay. At 24 ms each way, plain MPC managed 3 cm and prediction 4 cm.</p>
+<h3 id="card-2026-12-18-go2-step-limits"><a href="../progress/2026-12-18-go2-step-limits.html">How high a step can Go2 climb under delay?</a></h3><p>With low joint damping and the published motor limits, both controllers crossed a 5 cm step without delay. At 24 ms each way, plain MPC could not walk and prediction managed 4 cm.</p>
 <ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>MPC</li></ul><p class="progress-links"><a href="../progress/2026-12-18-go2-step-limits.html">Evidence</a></p>
 </div>
 </article><article class="progress-card" data-entry="2026-12-18-go2-payload" data-project="go2" data-majors="control" data-tools="MuJoCo|MPC">
@@ -285,7 +285,7 @@
 <div class="progress-card-media"><video class="progress-media" autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/go2-push.mp4" poster="../media/showcase/go2-push.webp" aria-labelledby="card-2026-12-17-go2-push-under-delay"><span>Simulated Go2 pushed sideways with 200 N: plain MPC falls, MPC with prediction keeps walking.</span></video></div>
 <div class="progress-card-copy"><p class="progress-meta"><time datetime="2026-12-17">2026-12-17</time><span>Simulation only</span></p>
 <p class="eyebrow">Go2 quadruped</p>
-<h3 id="card-2026-12-17-go2-push-under-delay"><a href="../progress/2026-12-17-go2-push-under-delay.html">Go2 keeps its balance under delay when MPC predicts ahead</a></h3><p>With 28 ms delay each way and a 200 N sideways push, plain MPC fell in 21/30 simulated walks. With prediction it fell in none.</p>
+<h3 id="card-2026-12-17-go2-push-under-delay"><a href="../progress/2026-12-17-go2-push-under-delay.html">Go2 under delay: prediction keeps it walking, but not after a 200 N push</a></h3><p>Simulation only. In an early test, MPC with prediction saved a delayed Go2 from a 200 N push. With low joint damping and the published motor limits this did not hold. Prediction still kept the robot walking at 36 ms delay without a push.</p>
 <ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/ai.html">AI</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>MPC</li><li>PPO</li></ul><p class="progress-links"><a href="../progress/2026-12-17-go2-push-under-delay.html">Evidence</a></p>
 </div>
 </article><article class="progress-card" data-entry="2026-12-17-go2-walking-baseline" data-project="go2" data-majors="control|ai" data-tools="MuJoCo|MPC|PPO|PyTorch">
