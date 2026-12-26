@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Go2 command plans during bursts of packet loss | Robotics Portfolio</title>
-<meta name="description" content="Simulation only. Sending a plan for the next 25 control ticks raised the predicting controller’s score from 22 to 29 of 30 burst-loss walks; 50 ticks gave 30 of 30.">
+<meta name="description" content="Simulation only. With low joint damping and a motor torque that falls with speed, a plan for the next 50 control steps raised the predicting controller’s score from 30 to 50 of 60 walks with bursts of lost packets. It helps, but it no longer passes every walk.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -34,6 +34,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">Go2 command plans during bursts of packet loss</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li><li><a href="../progress/telecom.html">Telecommunications</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 26 December</h2>
+<p>The model used here has a joint damping of 2; the maker's own simulation file uses 0.1. I repeated the test on 20 new starts with 0.1 and a motor torque that falls with speed, at 16, 24 and 32 ms each way. With one command per packet, MPC with prediction passed 30 of 60 walks. A 25-step plan passed 43 of 60 and a 50-step plan 50 of 60. The 50-step plan was better on 13 starts and worse on none (p = 0.0002). So the plan still helps, but it does not make every walk pass: at 32 ms it passed 14 of 20. On the same new starts the old model passed 55 of 60 with one command and 60 of 60 with the 50-step plan. The test with random loss was not repeated. Simulation only.</p>
+<p>The pictures, tables and text below belong to the older model. The real joint damping is unknown.</p>
+</section>
 <section class="shell section prose" aria-labelledby="go2-limits">
 <h2 id="go2-limits">Random loss and bursts</h2>
 <p>Random loss of 5-20% of messages did not disrupt walking. During bursts of lost packets, the simulated Go2 kept applying a command up to about 0.2 s old.</p><p>Sending a short plan for the next 25 control ticks in each packet instead of one command raised the predicting controller’s score from 22 to 29 of 30 walks. A plan for 50 ticks gave 30 of 30.</p>

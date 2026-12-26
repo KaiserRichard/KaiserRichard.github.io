@@ -76,9 +76,9 @@
 <div class="metric" data-metric><dt><a href="../progress/2026-12-17-go2-push-under-delay.html">Walks at 36 ms delay</a></dt>
 <dd><strong>30/30</strong><span>Repeated. Without a push, MPC with prediction stayed up in 30/30 walks and plain MPC in 0/30. After a 200 N push, every walk fell with both.</span></dd></div>
 <div class="metric" data-metric><dt><a href="../progress/2026-12-18-go2-lost-packets.html">Packet loss on new starts</a></dt>
-<dd><strong>19/20</strong><span>At 40 ms each way on rough ground with jitter, packet loss and sensor noise, prediction with a plan of 50 steps passed 19/20 walks. A single command passed 9/20.</span></dd></div>
+<dd><strong>13/20</strong><span>Repeated. At 24 ms each way on rough ground with jitter, packet loss and sensor noise, prediction with a plan of 50 steps passed 13/20 walks. A single command passed 4/20. At 40 ms neither passed a walk (0/20 each).</span></dd></div>
 <div class="metric" data-metric><dt><a href="../progress/2026-12-19-go2-reconnect.html">Guarded reconnection</a></dt>
-<dd><strong>90/90</strong><span>Waiting for fresh plans and limiting torque changes passed every check after link outages. Immediate handover passed all checks in 0/90 trials.</span></dd></div>
+<dd><strong>90/90</strong><span>Waiting for fresh plans and limiting torque changes passed every check after link outages. Immediate handover passed all checks in 0/90 trials. With low joint damping and a motor torque that falls with speed: 30/30 and 0/30 on new starts.</span></dd></div>
 <div class="metric" data-metric><dt><a href="../progress/2026-12-18-go2-simscape.html">Closed-loop comparison</a></dt>
 <dd><strong>36 ms</strong><span>With prediction and known constant delay, both MuJoCo and Simscape walked at 28 and 36 ms each way. Simscape alone also walked at 44 and 56 ms.</span></dd></div>
 <div class="metric" data-metric><dt><a href="../progress/2026-12-19-go2-battery.html">Battery energy saved</a></dt>
@@ -96,7 +96,7 @@ With 0.5 A of added load during zero calibration, it passed 45 of 54.</p>
 <p><a href="../progress/2026-12-19-go2-brake-limit.html">Torque brake limits</a>. Even with earlier braking, a leg exceeded 30 rad/s in 36 of 47 low-damping falls.
 In 30 of those 36 falls, the leg was still at or below 24 rad/s just 2 ms earlier.</p>
 <p><a href="../progress/2026-12-19-go2-safety-logic.html">Safety logic</a>. The six-mode supervisor matched the reference on 20 traces and 10,187 ticks; a one-tick timeout change mismatched at the expected tick.</p>
-<p><a href="../progress/2026-12-19-go2-reconnect.html">Safe reconnect</a>. The guarded robot stood within about 150 ms and tracked commands again within 0.75 s; the full 44 s mission stayed upright on all 3 starts.</p>
+<p><a href="../progress/2026-12-19-go2-reconnect.html">Guarded reconnect</a>. The guarded robot stood within about 150 ms and tracked commands again within 0.75 s; the full 44 s mission stayed upright on all 3 starts. These times and the mission used the older joint model and were not repeated with low damping.</p>
 <p><a href="../progress/2026-12-19-go2-sim-crosscheck.html">Simulator cross-check</a>. The two base positions separated by 1 cm at 0.250 s, and Simscape crossed the 0.20 m height limit at 1.020 s.</p>
 <p><a href="../progress/2026-12-19-go2-closed-loop-check.html">Closed-loop trot</a>. With the same controller, MuJoCo and Simscape passed 25 of 26 comparison checks in one flat-ground trial.
 Only mean trot height missed the 5 mm limit. Simscape trotted 10.56 mm lower than MuJoCo.</p>
@@ -123,12 +123,12 @@ Only mean trot height missed the 5 mm limit. Simscape trotted 10.56 mm lower tha
 </section>
 <section id="link" class="reading-section"><h2><a class="anchor" href="#link" aria-label="Link to Changing delay and missing commands">#</a>Changing delay and missing commands</h2>
 <p><a href="../progress/2026-12-18-go2-jitter.html">Changing delay</a>. Repeated: when delay varied by ±8 ms around 24 ms, plain MPC failed all 10 walks and prediction passed all 10.</p>
-<p><a href="../progress/2026-12-18-go2-burst-loss.html">Bursts of lost packets</a>. Sending a plan for 25 steps raised the predicting controller’s score from 22 to 29 of 30 walks in the burst test; 50 steps gave 30 of 30.</p>
-<p><a href="../progress/2026-12-18-go2-lost-packets.html">Plan length on rough ground</a>. At 40 ms each way, the plan covering 25 steps passed 4/10 development walks. Extending it to 50 steps raised the score to 10/10. The gallery shows the simpler flat-ground test at 24 ms each way.</p>
+<p><a href="../progress/2026-12-18-go2-burst-loss.html">Bursts of lost packets</a>. With low joint damping and a motor torque that falls with speed, a 50-step plan raised the predicting controller’s score from 30 to 50 of 60 walks in the burst test.</p>
+<p><a href="../progress/2026-12-18-go2-lost-packets.html">Plan length on rough ground</a>. With low joint damping and a motor torque that falls with speed, no version passed a walk at 40 ms each way (0/20 each). At 24 ms, a 50-step plan passed 13/20 walks and a single command 4/20. The gallery shows the simpler flat-ground test at 24 ms each way.</p>
 <p><a href="../progress/2026-12-18-go2-push-lost-packets.html">Push during packet loss</a>. Repeated: with burst losses, prediction with a 25-step plan and watchdog passed 9 of 10 walks without a push and none with a 200 N push.</p>
 <p><a href="../progress/2026-12-18-go2-ros2-supervisor.html">ROS 2 supervision</a>. A late command triggers a hold. If the controller goes silent or robot data stops, the supervisor switches to damping and requires a reset.</p>
 <p><a href="../progress/2026-12-19-go2-safety-logic.html">Safety logic replay</a>. The Simulink supervisor matched the reference mode across 20 traces and 10,187 ticks. Changing the timeout by one tick produced a mismatch at the expected tick.</p>
-<p><a href="../progress/2026-12-19-go2-reconnect.html">Continuous mission</a>. In a 44 s walk with a turn, rough ground, a step, a push and link outages, the full system stayed upright on all 3 starts. The basic controller fell on all 3 during the final outage.</p>
+<p><a href="../progress/2026-12-19-go2-reconnect.html">Continuous mission</a>. In a 44 s walk with a turn, rough ground, a step, a push and link outages, the full system stayed upright on all 3 starts. The basic controller fell on all 3 during the final outage. This used the older joint model and was not repeated with low damping.</p>
 </section>
 </article></div></section>
 <section class="shell section prose" id="code"><h2>Code</h2><p>The C++ controller runs in both simulators. The supervisor has separate tests for command timeouts, missing robot data and emergency stops.</p>

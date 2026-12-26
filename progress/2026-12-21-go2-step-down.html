@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How far can the Go2 step down? | Robotics Portfolio</title>
-<meta name="description" content="Walking blind in simulation, the Go2 managed a 10 cm drop at 0.3 m/s and a 14 cm drop at 0.5 m/s at every edge position tested.">
+<meta name="description" content="Simulation only. With low joint damping and a motor torque that falls with speed, the Go2 walking blind managed a 10 cm drop at both 0.3 and 0.5 m/s at every edge position tested. The earlier 14 cm at 0.5 m/s did not hold.">
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
@@ -25,6 +25,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-21">2026-12-21</time></p><h1 id="post-title">How far can the Go2 step down?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 26 December</h2>
+<p>The 14 cm drop at 0.5 m/s does not hold with low joint damping and a motor torque that falls with speed. The model used here has a joint damping of 2; the maker's own simulation file uses 0.1. I repeated the test at 8 new edge positions with 0.1 and a motor torque that falls with speed. At both speeds the robot passed 10 cm at 8 of 8 positions. At 12 cm it passed 3 of 8 at 0.3 m/s and 4 of 8 at 0.5 m/s, and at 14 cm and 0.5 m/s only 1 of 8. So in this test the faster walk no longer takes a deeper drop at every position. Simulation only.</p>
+<p>The pictures, tables and text below belong to the older model. The real joint damping is unknown.</p>
+</section>
 <section class="shell section prose" aria-labelledby="edge">
 <h2 id="edge">What if the edge comes a little sooner?</h2>
 <p>The Go2 stepped down <strong>10 cm at 0.3 m/s</strong> and <strong>14 cm at 0.5 m/s</strong> at every edge position I tried. The stock controller couldn’t see the drop. Moving the edge changed when the feet reached it during a stride.</p>

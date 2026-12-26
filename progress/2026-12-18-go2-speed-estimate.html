@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Go2 walks on an estimated speed | Robotics Portfolio</title>
-<meta name="description" content="Simulation only. One wrong noise setting made the filter ignore almost every foot contact. Fixing it cut the speed error from 0.91 to 0.03 m/s.">
+<meta name="description" content="Simulation only. One wrong noise setting made the filter ignore almost every foot contact. After the fix the speed error is about 0.03 m/s, also with low joint damping and a motor torque that falls with speed. The largest tested delays that every walk passed are then 16 ms for plain MPC and 36 ms with prediction.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -34,6 +34,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-18">2026-12-18</time></p><h1 id="post-title">Go2 walks on an estimated speed</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 26 December</h2>
+<p>The model used here has a joint damping of 2; the maker's own simulation file uses 0.1. I repeated the test on 4 new starts with 0.1 and a motor torque that falls with speed. The speed error without delay stayed at 0.03 m/s, so the repair of the filter holds. MPC with prediction still passed all walks at 36 ms each way, the largest delay tested. Plain MPC passed all walks at 16 ms and none at 24 ms, so the largest tested delay it passed is 16 ms, not 24 ms. The old limit was already weak: on the same new starts the old model passed only 2 of 4 walks at 24 ms. Simulation only.</p>
+<p>The pictures, tables and text below belong to the older model. The real joint damping is unknown.</p>
+</section>
 <section class="shell section"><img class="progress-media" src="../media/showcase/go2-speed-estimate-18dec.png" alt="Bar chart: speed error in three simulated walks, 0.65 to 1.10 m/s before the filter fix and about 0.03 m/s after it." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
 <section class="shell section prose" aria-labelledby="t">
 <h2 id="t">One setting broke the estimate</h2>
