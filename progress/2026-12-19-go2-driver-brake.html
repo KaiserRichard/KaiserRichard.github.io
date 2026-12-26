@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can a Go2 motor driver brake a falling leg in time? | Robotics Portfolio</title>
-<meta name="description" content="Ramped braking cut overspeed to 48 of 103 simulated falls. Every fall with low passive damping still exceeded the speed limit.">
+<meta name="description" content="Simulation only. A ramped motor brake cut the time over the speed limit from 250 to 7 ms per fall with low joint damping and a motor torque that falls with speed, but 24 of 45 falls still crossed the limit, so it missed the target of half.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -34,6 +34,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-19">2026-12-19</time></p><h1 id="post-title">Can a Go2 motor driver brake a falling leg in time?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 26 December</h2>
+<p>The total of 48 in 103 below mixes two models: 1 of 56 falls with a joint damping of 2, and 47 of 47 with 0.1, the value in the maker's own simulation file. I repeated the test on 20 new starts in each of three cases (pushes of 200 and 280 N, and lost commands) with 0.1 and a motor torque that falls with speed. Without the brake 46 of 46 falls crossed 30 rad/s; with the ramp 24 of 45 did (53 %). The target was at most half, so the ramp missed it narrowly. It did shorten the time over the limit, from 250 to 7 ms per fall. Counted over all 60 runs, falls or not, it was 60 without and 25 with the ramp, which would meet the target; the rule set before the test counts falls. The clamp, and the walking and push recovery checks with the brake on, were not repeated. Simulation only.</p>
+<p>The pictures, tables and text below belong to the older tests. The real joint damping is unknown.</p>
+</section>
 <section class="shell section"><img class="progress-media" src="../media/showcase/go2-driver-brake.png" alt="Ramped damping limited overspeed to 1 of 56 stock falls. All 47 falls with low damping exceeded the limit. The clamp shortened the time over the limit." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
 <section class="shell section prose" aria-labelledby="t">
 <h2 id="t">The problem</h2>

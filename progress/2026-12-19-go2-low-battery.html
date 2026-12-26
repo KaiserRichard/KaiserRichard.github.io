@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can the Go2 tell a low battery from a push? | Robotics Portfolio</title>
-<meta name="description" content="At 25.5 V a voltage dip would have stopped every simulated push recovery. Accounting for motor current avoided those trips and caught every drain on time.">
+<meta name="description" content="Simulation only. With high joint damping, a push looked like a low battery to a simple voltage rule. With low joint damping and a motor torque that falls with speed, that false warning did not appear. The current-corrected rule was still the only one on time.">
 
 <script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/style.css?v=editorial">
@@ -34,6 +34,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-19">2026-12-19</time></p><h1 id="post-title">Can the Go2 tell a low battery from a push?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="correction">
+<h2 id="correction">Correction, 26 December</h2>
+<p>The false warnings below come from a model with a joint damping of 2; the maker's own simulation file uses 0.1. I repeated the test on 20 new starts with 0.1 and a motor torque that falls with speed. The mean battery current was 0.8 A instead of 5.9 A, and no rule gave a false warning during a push at 25.5 or 25.0 V. So the problem in the title did not appear. On the draining battery, rule C was still the only one on time, 48 to 50 ms after the crossing in 20 of 20 runs. Rule A warned 1.1 s early, D 0.7 s early and B 3.1 s late. The starts differ very little, so these are close to single results. The battery model leaves out the heat in the motor windings, so the real current is probably higher than 0.8 A, and a false warning on a real robot is not ruled out. The 24.5 V starts were not repeated. Simulation only.</p>
+<p>The pictures, tables and text below belong to the older model. The real joint damping is unknown.</p>
+</section>
 <section class="shell section"><img class="progress-media" src="../media/showcase/go2-low-battery.png" alt="At 25.5 V the raw voltage trips after the push. At 25.0 V both raw and filtered voltage trip during ordinary walking. The green estimate stays above the limit in both runs." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
 <section class="shell section prose" aria-labelledby="t">
 <h2 id="t">The problem</h2>

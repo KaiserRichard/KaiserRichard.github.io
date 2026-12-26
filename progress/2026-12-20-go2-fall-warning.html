@@ -25,6 +25,11 @@
 </header>
 <main id="main">
 <header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-20">2026-12-20</time></p><h1 id="post-title">An earlier fall warning helps, but it must not take over</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul></header>
+<section class="shell section prose" aria-labelledby="model-note">
+<h2 id="model-note">Note, 26 December</h2>
+<p>The 322 falls mix two robot models, one with a joint damping of 2 and one with 0.1, the value in the maker's own simulation file. The number of crossings avoided by the earlier warning, and the two recoveries it interrupted, were not counted again with low joint damping and a motor torque that falls with speed. Simulation only.</p>
+<p>The real joint damping is unknown.</p>
+</section>
 <section class="shell section"><img class="progress-media" src="../media/showcase/go2-fall-warning.png" alt="Among 36 trials that stayed upright, immediate damping caused 26 falls and confirmation caused 2. The limit was one. Among 320 original falls, 287 exceeded 30 rad/s with present detection, 212 with immediate damping and 220 with confirmation." loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff"></section>
 <section class="shell section prose" aria-labelledby="t">
 <h2 id="t">Could the robot tell sooner?</h2>
