@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One jump plan, or one for each situation? | Robotics Portfolio</title>
+<meta name="description" content="A simulated wheel-legged robot jumps onto a 9 cm ledge. The best single plan passed 323 of 384 new trials. Choosing the plan that suits each condition passed 354. The gap is 8.1 points (95% interval 4.4 to 11.7), but this choice assumes that the condition is already known.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-12-30">2026-12-30</time></p><h1 id="post-title">One jump plan, or one for each situation?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>Python</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>A simulated wheel-legged robot jumps onto a 9 cm ledge. The best single plan passed 323 of 384 new trials. Choosing the plan that suits each condition passed 354. The gap is 8.1 points (95% interval 4.4 to 11.7), but this choice assumes that the condition is already known.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-30-jump-plan-choice.png" alt="Passed jumps out of 48 per condition, single plan and chosen plan. As planned 46 and 46. Ledge 10 mm higher 23 and 43. Ledge 15 mm lower 45 and 46. Commands 3 ms later 41 and 41. Low grip 48 and 48. 10 mm higher and 3 ms later 39 and 37. 15 mm lower, 3 ms later and low grip 38 and 47. Edge believed 20 mm nearer 43 and 46." loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:12px;background:#fff">
+<figcaption>48 new trials per condition. Both choices faced the same trials. For the planned condition and for low grip, both use the same plan.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>An optimiser plans the push, the flight and the landing before the jump, with the motor limits included.</li>
+  <li>The plan is then tried in eight conditions. In seven of them something is wrong: the ledge height, the timing of the commands, the grip, or where the robot believes the edge is.</li>
+  <li>Development trials pick one plan for everything, and one plan for each condition. Both choices are then fixed and scored on new trials with simulated sensors.</li>
+</ol>
+<p>A trial passes only if the robot clears the edge in the air, lands on top, stays within its motor, joint and leg limits, and comes to rest near the target.</p>
+<h2>Where one plan falls short</h2>
+<p>Most of the gap comes from two conditions. With the ledge 10 mm higher than planned, the single plan passed 23 of 48 and the chosen plan 43. With a lower ledge, late commands and low grip together, it was 38 against 47. In the other six conditions the two were within three passes of each other.</p>
+<p>The rule was fixed before the runs: a gap of at most 5 points would have meant that one good plan is enough. The measured gap is larger, but its interval reaches just below 5, so the result is not certain.</p>
+<h2>Limits</h2>
+<ul>
+  <li>Simulation only. No jump was tried on a real robot.</li>
+  <li>The chosen plans know the condition in advance, which a robot would have to measure. Choosing a plan from a measured ledge height is the next test.</li>
+  <li>The eight conditions count equally. How often each would happen in practice is not known.</li>
+  <li>The search for the single plan was small, so a better one may exist. The study has had no independent review.</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>

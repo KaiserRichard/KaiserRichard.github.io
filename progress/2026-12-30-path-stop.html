@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stopping a robot arm without leaving its path | Robotics Portfolio</title>
+<meta name="description" content="When a motion is cancelled, each joint of an arm can brake on its own, and the tool drifts off the planned path. I built a ROS 2 controller that brakes along the path instead. On 192 simulated motions the standard cancel hit something 26 times and the new stop never did. It takes longer to stop: 303 ms against 205 ms (median).">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Robot arm <span aria-hidden="true">/</span> <time datetime="2026-12-30">2026-12-30</time></p><h1 id="post-title">Stopping a robot arm without leaving its path</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>ROS 2</li><li>C++</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>When a motion is cancelled, each joint of an arm can brake on its own, and the tool drifts off the planned path. I built a ROS 2 controller that brakes along the path instead. On 192 simulated motions the standard cancel hit something 26 times and the new stop never did. It takes longer to stop: 303 ms against 205 ms (median).</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-30-path-stop.png" alt="One stop. Top: the standard cancel ends 108 mm off the path, the other two stay below 0.001 mm. Bottom: the 300 ms ramp goes over the acceleration limit, the new stop stays at or below it." loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:12px;background:#fff">
+<figcaption>One example stop. Top: distance of the tool from its path. Bottom: the largest joint acceleration, divided by its limit. &ldquo;path_stop&rdquo; is the new controller. The standard controller repeats one command when the cancel arrives; that peak in the first 5 ms is left out.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2>
+<ol>
+  <li>The new controller sits in front of the standard ROS 2 trajectory controller and passes each motion on to it.</li>
+  <li>To stop, it lowers one common speed factor for all joints. The joints slow down together, so the arm stays on its planned path.</li>
+  <li>It computes the factor again in every control step, so that joint speed and acceleration stay inside their limits. In the test they never went more than 1% over. The arm can then resume and finish the motion.</li>
+</ol>
+<h2>Result</h2>
+<p>Each motion was stopped at a random moment, once with each method. The pass rules were fixed before the runs, and the paths had not been used before. The standard cancel ran with its option to slow down on cancel.</p>
+<div class="table-wrap"><table class="evidence-table">
+<caption>192 simulated motions, the same ones for each method.</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Standard cancel</th><th scope="col">Fixed 300 ms ramp</th><th scope="col">New stop</th></tr></thead><tbody>
+<tr><th scope="row">Collisions</th><td>26</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Largest distance of the tool from its path</th><td>121 mm</td><td>0.0006 mm</td><td>0.0010 mm</td></tr>
+<tr><th scope="row">Motions more than 1% over the acceleration limit</th><td>0</td><td>135</td><td>0</td></tr>
+<tr><th scope="row">Median time to stop</th><td>205 ms</td><td>300 ms</td><td>303 ms</td></tr>
+</tbody></table></div>
+<p>A simple ramp also stays on the path, and it stops about as fast as the new controller. Its problem is the acceleration limit, which it broke in 135 of 192 motions.</p>
+<h2>Earlier versions failed</h2>
+<p>The first version broke the acceleration limit on a normal computer clock. Later ones failed stress tests, or let an old motion move the arm slightly after a restart. Version 1.4.1 gave the results above and ran 7,510 random cycles of stopping, resuming, cancelling and switching off without a failure.</p>
+<p>It still had a fault that those tests missed. It accepted some motions that turn back on their own path, and a stop close to the turn could make the commanded position jump by up to 4 rad in one control step. Version 1.4.2 refuses such motions and limits how far one step can move a joint. On the 192 paths above it gives exactly the same commands as 1.4.1, so the table did not change.</p>
+<h2>Earlier work</h2>
+<p>Stopping on the path is not a new idea. It was requested in <a href="https://github.com/ros-controls/ros2_controllers/issues/2111">ros2_controllers issue 2111</a>, and <a href="https://github.com/pastoriomarco/ros2_controllers">pastoriomarco</a> published a soft stop for the standard controller first. That one uses a fixed stop time and needs no joint limits and no preparation. On the same 192 paths, the shortest stop time that kept the acceleration limit in 99% of the cases gave a median stop of 598 ms, against 303 ms here. Keeping that limit was not a goal of that project.</p>
+<h2>Limits</h2>
+<ul>
+  <li>Simulation only. It has never run on a real arm, and it is not a safety function.</li>
+  <li>It took longer to stop than the standard cancel in all 192 motions.</li>
+  <li>On an ordinary computer clock the motion is rougher than with the standard controller. The change of acceleration is planned but not guaranteed.</li>
+  <li>It needs time to prepare each motion before it starts: about 0.5 to 0.9 s for a motion of 5 s.</li>
+  <li>Motions with a pause, a sharp corner or a turn back must be sent in parts.</li>
+  <li>Switching the controllers off during a motion is still a hard stop.</li>
+  <li>Two strict tests of a tiny movement after a restart (about 0.00000003 rad) still fail. The last changes have had no independent review.</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
