@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which stepping rule crossed the most courses with missing tiles? | Robotics Portfolio</title>
+<meta name="description" content="In simulation, the simple nearest-tile rule crossed 140 of 150 courses. It had no limit on how far a foot could swing. With the same limit on both rivals, planning two steps ahead beat the waiting rule 120 to 108, but the gain of 8 points missed the 10-point target.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-25">2026-12-25</time></p><h1 id="post-title">Which stepping rule crossed the most courses with missing tiles?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>C++</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>In simulation, the simple nearest-tile rule crossed 140 of 150 courses. It had no limit on how far a foot could swing. With the same limit on both rivals, planning two steps ahead beat the waiting rule 120 to 108, but the gain of 8 points missed the 10-point target.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-25-go2-missing-tiles.png" alt="Courses crossed out of 150: nearest tile at constant speed, 140 with no swing limit. With a 0.32 m limit, the waiting rule crossed 108, planning two steps ahead crossed 120 and planning four steps ahead crossed 126." loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:12px;background:#fff">
+<figcaption>The main test compared two steps ahead with the waiting rule. The four-step plan was an extra comparison.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2><p>The simulated Go2 walks across 3 m of level tiles. On each new course, 40% of the tiles are missing. A crossing counts only if the body passes the end mark and all feet clear the last gap without a fall or a stop.</p><p>The simplest rule keeps a constant speed and picks the available tile nearest the usual landing point. Another rule can slow down or wait. The planner chooses where to land and how fast to move by looking several steps ahead.</p><h2>Looking ahead helped, but by too little</h2><p>The waiting rule and the planner could move a foot at most 0.32 m in a swing. Planning two steps ahead crossed 15 courses that the waiting rule missed. The reverse happened on 3 courses. The gain was 8 percentage points. The test required at least 10, so it failed.</p><p>Planning four steps ahead crossed 126 courses. That extra comparison was outside the main test.</p><h2>Limits</h2><p>This study used an older joint model with a high joint drag of 2, which makes the legs slow. It has not been repeated with low drag. Faster legs may change which rule wins.</p><p>The rule that crossed most could take longer steps. Its lead cannot tell us whether looking ahead helps under equal limits. Some feet landed off a tile but could rest across neighbouring edges. Wider gaps might change the result. The simulation supplied a map with small errors and exact body motion, without a camera or delay.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>

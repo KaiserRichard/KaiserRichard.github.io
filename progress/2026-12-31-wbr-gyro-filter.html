@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How much delay can a gyro filter afford? | Robotics Portfolio</title>
+<meta name="description" content="In simulation, a 25 Hz gyro filter raised the vibration the balancing robot could tolerate from 10.8 to 64.2 degrees per second. It helped without much loss of push resistance only at tested motor command delays up to 8 ms. At 12 ms the largest push it could recover from fell from 6.1 to 2.3 N s.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-12-31">2026-12-31</time></p><h1 id="post-title">How much delay can a gyro filter afford?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>Python</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>In simulation, a 25 Hz gyro filter raised the vibration the balancing robot could tolerate from 10.8 to 64.2 degrees per second. It helped without much loss of push resistance only at tested motor command delays up to 8 ms. At 12 ms the largest push it could recover from fell from 6.1 to 2.3 N s.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-31-wbr-gyro-filter.png" alt="Largest push resisted on the weaker side, in newton seconds. With the current setting, 40 Hz and 25 Hz filters, all gave 9.0 at 4 ms and 8.7 at 8 ms of command delay. At 12 ms they gave 6.1, 2.9 and 2.3 respectively." loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:12px;background:#fff">
+<figcaption>I made the motor command delay table after the scored run. Each bar shows the smaller of the forward and backward pushes the model could recover from.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2><ol><li>A gyro measures how fast the robot tips. Vibration can look like a change in lean and make the wheels push back when they need not.</li><li>A low-pass filter lets slow changes through and reduces fast ones. Its setting in hertz (Hz) marks the frequency where it cuts the signal down. A lower setting also delays the reading.</li><li>I tried vibrations from 60 to 500 Hz. At each frequency I found the vibration that made a wheel motor use 10% of its turning effort limit. I took the lowest of those readings.</li></ol><h2>What happens when the command arrives late?</h2><p>With no added command delay, the filter had to double the vibration tolerance and keep at least 95% of the largest push. Both 40 and 25 Hz passed. They tolerated 26.8 and 64.2 degrees per second. The rule picked 25 Hz.</p><p>At 25 Hz the gyro reading already lagged by 11.9 ms. I then delayed just the motor commands. At 8 ms of added delay all settings in the chart still held 8.7 newton seconds (N s). This measures the force of a push times how long it lasts. At 12 ms the 25 Hz setting held less than half as much as the current one.</p><h2>Limits</h2><ul><li>I tested a standing model and pushes along the driving direction. The simulation supplied the exact lean angle. I assumed how the sensor filters vibration.</li><li>The vibration level and total delay are unknown. The 8 ms result applies only to the command delays tried. I left the control software unchanged.</li></ul>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>

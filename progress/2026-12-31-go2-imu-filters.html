@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>When does filtering foot impacts help a walk? | Robotics Portfolio</title>
+<meta name="description" content="With strong shaking assumed at 20 to 45 Hz, a filter aimed at that band cut falls from 146 to 32 in 240 simulated walks. Without added shaking, falls rose from 15 to 31 in 480 walks. The filter failed the test for keeping that cost below 5 percentage points.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-31">2026-12-31</time></p><h1 id="post-title">When does filtering foot impacts help a walk?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>C++</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>With strong shaking assumed at 20 to 45 Hz, a filter aimed at that band cut falls from 146 to 32 in 240 simulated walks. Without added shaking, falls rose from 15 to 31 in 480 walks. The filter failed the test for keeping that cost below 5 percentage points.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-31-go2-imu-filters.png" alt="With strong 20 to 45 Hz ringing, falls in 240 walks were 146 with no extra filter, 138 with a 40 Hz low-pass filter and 32 with a notch. Without shaking the counts were 15, 41 and 31 in 480 walks." loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:12px;background:#fff">
+<figcaption>Frequency in hertz (Hz) counts vibrations per second. Compare filters within each group, since the quiet test used more walks.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2><p>Each time a foot lands, the simulation adds a fading vibration to the sensors that measure body rotation and acceleration. This ringing can look like body motion to the program that estimates speed.</p><p>A low-pass filter softens changes above a chosen frequency. The 40 Hz filter lets much of the assumed ringing through and delays the readings. A notch filter cuts a narrow band around a chosen frequency instead. The test set its centre 10% below the ringing frequency on purpose.</p><h2>The cost on quiet walks</h2><p>With strong ringing and no extra filter, 105 of the 146 falls came before the planned push. On quiet walks the notch added 3.3 percentage points to the fall rate. The 95% range for that cost ran from 1.5 to 5.4 points. Its upper end had to stay below 5, so the test failed.</p><h2>Limits</h2><p>The shaking level was an assumption. The test used about 80 m/s² at a typical landing because the unfiltered walk struggled there during development. Only sensor readings shook. The legs did not. At a weaker setting the study counted falls without an extra filter but did not compare filters. It leaves open how much shaking would justify adding the notch.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>

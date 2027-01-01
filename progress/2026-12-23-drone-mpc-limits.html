@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>When does planning around motor limits help a drone? | Robotics Portfolio</title>
+<meta name="description" content="In my own quadrotor simulation, not PX4, planning with motor limits met the rule in 4 of 20 cases. Only the figure eight showed a clear gain from the limits: 20% less tracking error than the same planner without them. On the square that rival crashed in all 60 flights.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Quadrotor <span aria-hidden="true">/</span> <time datetime="2026-12-23">2026-12-23</time></p><h1 id="post-title">When does planning around motor limits help a drone?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>C++</li><li>Python</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>In my own quadrotor simulation, not PX4, planning with motor limits met the rule in 4 of 20 cases. Only the figure eight showed a clear gain from the limits: 20% less tracking error than the same planner without them. On the square that rival crashed in all 60 flights.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-23-drone-mpc-limits.png" alt="Figure eight at 11.5 m/s²: typical errors were 4.4 cm for the best simpler controller, 0.6 cm for the planner without limits and 0.5 cm with limits. Square crashes out of 12 at 2, 3, 4, 5 and 6 m/s: without limits 12 at every speed; with limits 0, 3, 0, 0 and 5." loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:12px;background:#fff">
+<figcaption>The figure eight compares errors on completed flights. On the square there was no completed flight to measure for the planner without limits.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2><ol><li>Model predictive control (MPC) looks ahead along the path, tries commands in a model and sends the next command. I also tried the same planner without motor limits. It could ask for more thrust than the motors could give. A separate step adjusted the commands afterwards.</li><li>Each controller faced the same 12 flights per case. For completed flights I squared the distance to the moving target, averaged it and took the square root. The chart shows the middle result across flights.</li><li>MPC had to beat both the best simpler controller and the planner without limits. Fewer crashes counted as a win. With equal crashes, the error had to fall by a clear margin. The calculation also had to meet a time limit.</li></ol><h2>Why the square counts but tells us little</h2><p>At 2, 4 and 5 m/s on the square, MPC beat a broken rival. The target speed changed abruptly at the start. The planner without limits tipped over in all 60 square flights, usually within 0.2 seconds. It reused the other planner's settings. Separate tuning might change that result.</p><p>On the figure eight, the target accelerated at up to 11.5 m/s². Comparing matching flights gave a 20% reduction in error. That comparison uses the individual flights, not the rounded chart values.</p><h2>Limits</h2><ul><li>Even with limits, MPC crashed in 3 of 12 square flights at 3 m/s and 5 of 12 at 6 m/s. A simpler controller that looked just as far ahead crashed in neither set.</li><li>My model passed only 7 of 13 checks against saved PX4 simulation runs. It understated the square error. The distances apply only to my simulation.</li></ul>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>

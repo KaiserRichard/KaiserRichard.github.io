@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What helped a wheel-legged robot jump with sensors? | Robotics Portfolio</title>
+<meta name="description" content="On a simulated 10 cm ledge, a new estimate of the robot&#x27;s motion and new plans raised passes from 24 to 91 of 100 up and from 16 to 99 down. The old controller was never tuned for sensors. The simulated motion sensor had almost no constant offset.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Wheel-biped <span aria-hidden="true">/</span> <time datetime="2026-12-25">2026-12-25</time></p><h1 id="post-title">What helped a wheel-legged robot jump with sensors?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>Python</li><li>C++</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>On a simulated 10 cm ledge, a new estimate of the robot&#x27;s motion and new plans raised passes from 24 to 91 of 100 up and from 16 to 99 down. The old controller was never tuned for sensors. The simulated motion sensor had almost no constant offset.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-25-wbr-sensed-jump.png" alt="Passed jumps out of 100, up and down a 10 cm ledge. Old estimate and plans: 24 up and 16 down. New plans alone: 20 and 28. New estimate alone: 78 and 97. Both changes: 91 and 99." loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:12px;background:#fff">
+<figcaption>Each version faced the same 100 new trials each way. Changing how the robot reads its sensors made most of the difference.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2><ol><li>The simulated robot has a wheel at the end of each leg. To time the push, it needs to know how far it leans and how fast it moves.</li><li>The old controller corrected the lean only while nearly still. An early error could last until take-off. The new estimator, the code that turns readings into motion estimates, uses wheel speed to correct the lean while the wheels touch the floor.</li><li>I also changed the jump plans to leave room before the hips hit their stops. Both controllers got the same sensor readings, not the simulator's exact position and speed.</li></ol><h2>Which change helped?</h2><p>With the old plans, the new estimator alone passed 78 jumps up and 97 down out of 100. That still left the jump up below the 80% target. Adding the new plans brought it to 91. Down, the change from 97 to 99 was too small to tell whether the plan helped.</p><p>On 160 new trials up, asking the legs to reach farther for landing raised passes from 132 to 143. That missed the target of 144. The hips hit their stops more often.</p><h2>Limits</h2><ul><li>With that longer reach, the robot passed 13 of 16 jumps up when the ledge was 2.5 mm higher than planned. At 5 mm higher, only 8 passed. An extra 2 ms of command delay gave 9 of 16. I changed each condition separately.</li><li>These are rough checks, not exact cutoffs. The simulation assumes a ceiling camera, wheel load readings and a measured edge position. The estimator does not correct a constant offset in the motion sensor.</li></ul>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>

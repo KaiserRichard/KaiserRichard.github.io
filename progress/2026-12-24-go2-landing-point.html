@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Should a foot change its target on the way down? | Robotics Portfolio</title>
+<meta name="description" content="With exact, on-time sensors and a 10 ms command delay, the simulated Go2 fell in 59 of 150 side pushes with a moving target and 82 with a fixed one. That test used high joint damping. With less damping, the counts were 65 and 198 of 300 in a later test.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-24">2026-12-24</time></p><h1 id="post-title">Should a foot change its target on the way down?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>C++</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>With exact, on-time sensors and a 10 ms command delay, the simulated Go2 fell in 59 of 150 side pushes with a moving target and 82 with a fixed one. That test used high joint damping. With less damping, the counts were 65 and 198 of 300 in a later test.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-24-go2-landing-point.png" alt="Falls in 150 side pushes per setting with 5 ms motor lag. At command delays of 0, 5, 10 and 20 ms, fixed targets gave 63, 73, 82 and 130 falls. Moving targets gave 17, 34, 59 and 90." loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:12px;background:#fff">
+<figcaption>The main comparison used a 10 ms delay. All bars use the older model with more resistance to joint motion.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2><p>A sideways push can change the speed of the body while a foot is in the air. One rule keeps the landing point chosen at lift-off. The other updates it during the swing using the latest estimate of speed.</p><p>The controller plans motion in five short stages. Both rules use the same settings and face the same pushes at 0.5 m/s. The simulator holds back the whole joint command for 10 ms. Motor torque, the turning force at the joint, then builds up gradually with a response time of 5 ms. Neither rule knows the delay.</p><h2>Which pushes changed the outcome?</h2><p>In 33 trials the Go2 fell only with the fixed target. In 10 it fell only with the moving target. At the strongest push, 360 N, both rules fell in all 30 trials.</p><p>Joint damping is drag that resists a turning joint. A later check used less drag and different motor limits. With another assumed motor response at that lower drag, the moving target gave 101 falls against 166 in 300 pushes.</p><h2>Limits</h2><p>These were side pushes on flat ground. The sensors had no noise or delay. Each motor still used the current joint position and speed. The main model did not reduce available torque as motor speed rose. The later tests changed more than damping, so the size of the gain cannot be attributed to drag alone.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>

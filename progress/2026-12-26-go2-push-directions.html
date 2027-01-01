@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can the same walk take pushes from all sides? | Robotics Portfolio</title>
+<meta name="description" content="In simulation, a lower walk with different foot placements fell in 114 of 1,440 new pushes from eight directions. The earlier walk fell in 219. The new walk also fell less often in a separate test of strong front pushes, but at 1.5 m/s it had more falls there.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a><a href="../projects.html">Projects</a>
+      <div class="nav-progress"><a href="../progress.html" aria-current="page">Progress</a><div class="nav-majors" aria-label="Progress by major"><a href="../progress/control.html">Control</a><a href="../progress/ai.html">AI</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a></div></div>
+      <a href="../roadmap.html">Roadmap</a><a href="../notes/index.html">Notes</a><a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell page-heading progress-entry-heading"><a class="back" href="../progress.html">&larr; All progress</a><p class="eyebrow">Go2 quadruped <span aria-hidden="true">/</span> <time datetime="2026-12-26">2026-12-26</time></p><h1 id="post-title">Can the same walk take pushes from all sides?</h1><p class="progress-meta">Simulation only</p><ul class="tags major-badges" aria-label="Majors"><li><a href="../progress/control.html">Control</a></li></ul><ul class="tags" aria-label="Tools"><li>MuJoCo</li><li>C++</li></ul></header>
+<section class="shell section prose" aria-label="Result">
+<p>In simulation, a lower walk with different foot placements fell in 114 of 1,440 new pushes from eight directions. The earlier walk fell in 219. The new walk also fell less often in a separate test of strong front pushes, but at 1.5 m/s it had more falls there.</p>
+</section>
+<figure class="shell section">
+<img class="progress-media" src="../media/showcase/2026-12-26-go2-push-directions.png" alt="Falls for the two-speed walk and the all-round walk: 219 and 114 in 1,440 pushes overall, 72 and 33 in 180 from behind, 44 and 15 in 360 from the side, and 0 and 0 in 180 from the front. In 180 extra strong front pushes the counts were 96 and 24." loading="lazy" style="width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;border-radius:12px;background:#fff">
+<figcaption>Both walks faced the same pushes, from 360 to 520 N. The extra front pushes of 560 to 600 N do not count towards the total.</figcaption>
+</figure>
+<section class="shell section prose" aria-labelledby="method">
+<h2 id="method">How it works</h2><p>The simulated Go2 walks straight on flat ground. A push can leave its body moving faster or slower than planned. The walk uses that speed error to decide where each foot should land.</p><p>An earlier test used side pushes at 0.5 and 1.5 m/s. A wider stance and quicker steps were part of a change that cut falls from 159 to 10 in 800 trials. The old walk had been tuned at the slower speed alone. It never had the wider stance.</p><p>The all-round walk kept that width and lowered the requested body height from 0.30 to 0.285 m. When the body runs ahead, the front feet now make the larger correction. When it falls behind, the rear feet do.</p><h2>What changed from behind?</h2><p>A small follow-up to the side test showed no clear gain from behind at 1.5 m/s. With speeds pooled in the larger test, the original walk fell in 95 of 180 pushes from behind. The two-speed walk fell in 72 and the all-round walk in 33.</p><h2>Limits</h2><p>Neither newer walk fell in the main front pushes. In the stronger set at 1.5 m/s, the all-round walk fell in 24 of 60 trials against 16. That count alone does not establish a disadvantage. The totals depend on the chosen speeds, directions and forces.</p>
+</section>
+</main>
+<footer class="site-footer shell"><span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span><a href="../about.html#provenance">Sources &amp; credits</a></footer>
+</body>
+</html>
