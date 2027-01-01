@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KUKA iiwa: Following Gear Vibration with DSP | Robotics Portfolio</title>
+<meta name="description" content="A digital signal processing project on a KUKA iiwa arm: vibration source, speed-following notch filter, filter delay in the control loop and touch detection.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css?v=editorial">
+<link rel="stylesheet" href="../assets/work-cell.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell masthead">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true"></span>Robotics Portfolio</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Introduction</a>
+      <a href="../projects.html" aria-current="true">Projects</a>
+      <div class="nav-progress">
+        <a href="../progress.html">Progress</a>
+        <div class="nav-majors" aria-label="Progress by major">
+          <a href="../progress/control.html">Control</a><a href="../progress/ai.html">Computer vision</a><a href="../progress/electronics.html">Electronics</a><a href="../progress/telecom.html">Telecommunications</a>
+        </div>
+      </div>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="../notes/index.html">Notes</a>
+      <a href="../cv.html">CV</a>
+    </nav>
+    <label class="theme" hidden><span>Theme</span><select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+</header>
+<main id="main">
+<header class="shell project-header work-cell-header">
+<div><a class="back" href="../projects.html#projects">&larr; All projects</a>
+<p class="eyebrow">Digital signal processing project <span aria-hidden="true">/</span> Simulation and a public recording</p>
+<h1>KUKA iiwa: Following Gear Vibration with DSP</h1>
+<p class="lede">The robot arm is the test case. The subject is its signal: where the vibration at the tool comes from, which filter removes it, and how much delay that filter adds to the joint control.</p></div>
+<nav class="section-nav" aria-label="On this page">
+<a href="#studies">What it studies</a>
+<a href="#difference">Compared with the other arms</a>
+<a href="#source">Vibration source</a>
+<a href="#notch">Following notch</a>
+<a href="#loop">Filter in the loop</a>
+<a href="#meter">Vibration meter</a>
+<a href="#touch">Feeling a touch</a>
+<a href="#limits">Limits</a>
+<a href="#sources">Sources</a>
+</nav>
+</header>
+<section class="shell section work-cell-section" id="studies" aria-labelledby="studies-title">
+<div class="prose">
+<h2 id="studies-title">What it studies</h2>
+<ul>
+<li><strong>Finding the source.</strong> Short-time Fourier and order analysis of an acceleration recording from a KUKA arm.</li>
+<li><strong>Filtering a moving frequency.</strong> A notch filter whose frequency follows the joint speed, compared with a fixed notch.</li>
+<li><strong>Delay inside a control loop.</strong> How the order and cutoff of a low-pass filter change the overshoot of a joint.</li>
+<li><strong>Sampling.</strong> What aliasing does when the sensor is read too slowly.</li>
+<li><strong>Watching the gearbox.</strong> A meter that tracks the gear vibration and raises an alarm when it grows.</li>
+<li><strong>Feeling a touch.</strong> What gear ripple costs when joint torque sensors are used to detect a light push.</li>
+</ul>
+</div>
+<figure class="project-cover work-cell-figure">
+<video autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/kuka-dsp-normal.mp4" poster="../media/showcase/kuka-dsp-normal.webp" aria-label="Simulated KUKA arm turning while the filter removes the gear vibration"></video>
+<figcaption>Simulation in Simulink and Simscape. The dotted line is the notch frequency.</figcaption>
+</figure>
+</section>
+<section class="shell section prose" id="difference" aria-labelledby="difference-title">
+<h2 id="difference-title">How it differs from the other arm projects</h2>
+<p>The other arm projects ask how an arm should move, or what it should pick up. This one asks what its sensors are really saying.</p>
+<div class="table-wrap"><table class="evidence-table">
+<thead><tr><th scope="col">Project</th><th scope="col">Main question</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="openarm.html">OpenArm</a></th><td>How to model and control a torque-driven arm</td></tr>
+<tr><th scope="row">B601-RS</th><td>How to take a lab arm from simulation to the real robot</td></tr>
+<tr><th scope="row"><a href="work-cell.html">Robot work cell tools</a></th><td>How to find parts, calibrate the camera and time the motion</td></tr>
+<tr><th scope="row">KUKA iiwa (this project)</th><td>How to separate useful motion from vibration in a sensor signal, with little delay</td></tr>
+</tbody></table></div>
+</section>
+<section class="shell section work-cell-section" id="source" aria-labelledby="source-title">
+<div class="prose">
+<h2 id="source-title">Finding the vibration source</h2>
+<p>In the recording, the strongest vibration sits at 40 Hz while the joint turns steadily. It rises when the joint speeds up and falls when it slows down, so it is not a fixed frequency.</p>
+<p>Plotted against joint angle instead of time, it stays near 320 cycles per joint turn. This matches the gear ripple that earlier research reported for this type of arm.</p>
+</div>
+<figure class="project-cover work-cell-figure">
+<a href="../media/showcase/kuka-speed-following-notch.png"><img src="../media/showcase/kuka-speed-following-notch.png" width="1118" height="1066" alt="Three spectrograms. The vibration line rises, stays at 40 Hz and falls with joint speed. A fixed notch leaves the rising and falling parts. The following notch removes most of all three parts." loading="lazy" decoding="async"></a>
+<figcaption>The public recording, before and after each filter</figcaption>
+</figure>
+</section>
+<section class="shell section work-cell-section" id="notch" aria-labelledby="notch-title">
+<div class="prose">
+<h2 id="notch-title">A notch that follows the joint</h2>
+<p>A fixed 40 Hz notch works only while the speed is constant. The following notch takes the joint speed, works out the gear frequency and moves with it. Chawda and Niemeyer used this idea on the same type of arm in 2017. This project builds its own version and tests it on a public recording.</p>
+<p>On the recording, it cut the gear vibration by 68% while speeding up, 99% at steady speed and 65% while slowing down. The fixed notch managed 23%, 98% and 15%.</p>
+<p>One likely reason for the vibration left during speed changes is the delay in the speed estimate, about 61 ms.</p>
+</div>
+<figure class="project-cover work-cell-figure">
+<a href="../media/showcase/kuka-notch-comparison.png"><img src="../media/showcase/kuka-notch-comparison.png" width="1118" height="559" alt="Gear vibration in mg. Speeding up: 83 recorded, 64 with the fixed notch, 27 with the following notch. Steady: 84, 1.4 and 1.2. Slowing down: 105, 89 and 37." loading="lazy" decoding="async"></a>
+<figcaption>Gear vibration in the recording. 1 mg is one thousandth of gravity.</figcaption>
+</figure>
+</section>
+<section class="shell section prose" id="loop" aria-labelledby="loop-title">
+<h2 id="loop-title">The filter inside the control loop</h2>
+<p>A stronger low-pass filter gives a cleaner signal, but it also gives an older one. In the joint model, a fourth-order 9 Hz filter delays the signal by 46 ms and the joint overshoots by 42%. A second-order 13 Hz filter delays it by 17 ms and the overshoot is 18%.</p>
+<p>The full arm model shows the same choice. With an extra 2 kg load that the controller does not know about, the largest joint error is 2.33° with the fourth-order filter and 1.07° with the second-order one. The price is that the second-order filter leaves more vibration in the signal.</p>
+</section>
+<section class="shell section work-cell-section" id="meter" aria-labelledby="meter-title">
+<div class="prose">
+<h2 id="meter-title">Watching the gearbox</h2>
+<p>The same gear frequency can be measured instead of removed. In this simulated run the gear vibration is doubled at 3 seconds, and the alarm comes 0.17 seconds later. It stays quiet in the normal run.</p>
+<p>This checks the meter with a known change. It does not show that a real gearbox fault would be found.</p>
+</div>
+<figure class="project-cover work-cell-figure">
+<video autoplay loop muted playsinline controls preload="none" data-src="../media/showcase/kuka-dsp-wear.mp4" poster="../media/showcase/kuka-dsp-wear.webp" aria-label="Simulated KUKA arm. The vibration meter crosses its alarm line after the gear vibration doubles."></video>
+<figcaption>Simulation: gear vibration doubled at 3 seconds</figcaption>
+</figure>
+</section>
+<section class="shell section prose" id="touch" aria-labelledby="touch-title">
+<h2 id="touch-title">Feeling a touch</h2>
+<p>The iiwa has a torque sensor in every joint, so it can feel someone pushing it. A separate MuJoCo study asks what gear ripple does to that sense of touch.</p>
+<ul>
+<li>With an assumed ripple of 0.5 N m, the lightest push the arm can detect rises from 0.24 N to 1.39 N.</li>
+<li>A correction table based on joint angle makes the lightest detectable push 82% smaller than low-pass filtering alone.</li>
+<li>The following notch does not help here. Its result is 20% worse than the plain low-pass filter.</li>
+<li>For a 20 N push, the touched point is found within 1.2 cm in the median case. One touch in ten is more than 17 cm off.</li>
+</ul>
+</section>
+<section class="shell section prose" id="limits" aria-labelledby="limits-title">
+<h2 id="limits-title">Limits</h2>
+<ul>
+<li>I did not run anything on a real KUKA. The measured part is one public recording made by someone else.</li>
+<li>The arm model has rigid links, so the vibration is added at the sensor with a size fitted to the steady part of the recording. Its slowing-down vibration is 29.9% below the recording.</li>
+<li>The motor inertias in the arm model and the sensor errors in the touch study are assumed values.</li>
+</ul>
+</section>
+<section class="shell section prose" id="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">Sources</h2>
+<ul>
+<li>Recording: Aleksander Skrede, <a href="https://doi.org/10.5281/zenodo.11096791">KUKA acceleration and orientation data on Zenodo</a>, CC BY 4.0. The recording was filtered and plotted for this page.</li>
+<li>Gear ripple and the speed-following notch: V. Chawda and G. Niemeyer, <a href="https://doi.org/10.1109/IROS.2017.8206543">Toward torque control of a KUKA LBR iiwa</a>, IROS 2017.</li>
+<li>Arm geometry: the KUKA iiwa 14 model supplied with MATLAB Robotics System Toolbox, from the iiwa_stack project. <a href="../licenses/iiwa.txt">BSD 2-Clause license</a>. The touch study uses the iiwa 14 model from MuJoCo Menagerie.</li>
+<li>Tools: MATLAB, Simulink, Simscape Multibody, Python and MuJoCo. KUKA is a trademark of its owner, and this is an independent student project.</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer shell">
+  <span>Robotics Portfolio <span aria-hidden="true">/</span> Simulation &amp; design</span>
+  <a href="../about.html#provenance">Sources &amp; credits</a>
+</footer>
+</body>
+</html>
